@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://utteranc.es; frame-src https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="기재 효과 예제 모음: 보관 중인 시험용 효과">
+  <link rel="canonical" href="https://kamael-401.github.io/S8ModManagerDeveloper/docs/lua-trait-examples.html">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Song+Myung&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../doc.css">
+  <title>기재 효과 예제 모음 | 모드매니저 개발자 포털</title>
+</head>
+<body>
+  <a class="skip" href="#body">본문으로 건너뛰기</a>
+
+  <header class="doc-header">
+    <nav aria-label="문서">
+      <a class="home" href="../">모드매니저 개발자 포털</a>
+      <a href="mod-authoring.html">모드 제작 안내</a>
+      <a href="lua-trait-effects.html">기재 효과 만들기</a>
+      <a href="lua-api.html">API 사전</a>
+      <a href="lua-trait-examples.html" aria-current=page>기재 효과 예제 모음</a>
+      <a href="chronicle-authoring.html">연의전 작성</a>
+      <a href="mod-api-23.html">API 전체 사양</a>
+    </nav>
+    <p>Lua</p>
+    <h1>기재 효과 예제 모음</h1>
+    <p>보관 중인 시험용 효과</p>
+  </header>
+
+  <main>
+    <div class="doc">
+      
+      <article id="body">
+
+<p>이전 시험용 효과를 보관한 문서입니다. 이 문서의 코드는 게임에서 자동으로 실행되지 않습니다.</p>
+<p>풍운 에디터의 <strong>루아 효과 제작</strong>에서 발동 시점을 고르고 필요한 조건과 반환값을 연결하세요. 예를 들어 전의 70 이상일 때 공격력을 올리려면 다음과 같이 만듭니다.</p>
+<ol>
+<li>발동 시점에서 공격력을 고릅니다.</li>
+<li>전의와 숫자 70을 이상 비교에 연결합니다.</li>
+<li>비교 결과를 조건 분기에 연결합니다. 참이면 배정값을 효과 반환으로 보내고 거짓이면 변경 없이 종료합니다.</li>
+<li>저장한 뒤 기재 편집에서 효과를 선택하고 증가량을 지정합니다.</li>
+</ol>
+<p>기존 배정을 복구할 때는 아래에서 필요한 효과와 그 효과가 사용하는 공통 함수만 <code>main.lua</code>에 복사하고 식별자를 유지하세요. 새 효과를 만들 때는 별도 식별자를 사용하세요. 노드로 만든 블록은 직접 덮어쓰지 마세요.</p>
+<p>통합치트와 함께 쓸 때의 간파·면역 판정 순서는 <a href="lua-trait-effects.html">기재 효과 설명서</a>를 참고하세요.</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c"><span class="pl-c">--</span> Lua 기재 효과 모드.</span>
+<span class="pl-c"><span class="pl-c">--</span> 효과는 한 번 정의하고, 어느 기재의 몇 번째 칸에 얼마의 값으로 넣을지는 기재 편집기에서 고른다.</span>
+<span class="pl-c"><span class="pl-c">--</span> description 의 {value} 는 칸의 값으로 바뀌어 게임의 기재 설명에 붙는다.</span>
+<span class="pl-c"><span class="pl-c">--</span> 돌려준 문자열은 부대 대사로 뜬다.</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>부상병 회복<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>턴이 끝날 때 부상병의 {value}%를 회복한다, 단 최대 3000<span class="pl-pds">"</span></span>,
+
+  <span class="pl-en">turn_end</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">if</span> <span class="pl-en">unit</span>:<span class="pl-c1">heal</span>(<span class="pl-smi">unit</span>.<span class="pl-e">wounded</span> <span class="pl-k">*</span> <span class="pl-smi">value</span> <span class="pl-k">/</span> <span class="pl-c1">100</span>, <span class="pl-c1">3000</span>) <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>부상병을 치료하라!<span class="pl-pds">"</span></span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>자연치유<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.natural-recovery<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의가 70 이상이면 매일 최대 병력의 {value}%를 회복<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>daily_recovery<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">value</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">70</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">math.max</span>(<span class="pl-c1">1</span>, <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">capacity</span> <span class="pl-k">*</span> <span class="pl-c1">math.min</span>(<span class="pl-smi">value</span>, <span class="pl-c1">100</span>) <span class="pl-k">/</span> <span class="pl-c1">100</span>))
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>험로돌파<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.rough-terrain-movement<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>자신 차례에 이동 가능한 험지의 이동 비용을 평지와 같게 적용<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>move_cost<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">step_cost</span> <span class="pl-k">-</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>함정술사<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.trap-specialist<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>수비측 총대장·참군일 때 함정 사전 예측과 간파를 무시하고 함정의 전의 감소량 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>trap_preview<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>trap_detection<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>trap_morale<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>선수필승<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.initiative-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전투 선공치 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>initiative<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>오합지졸<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.initiative-down<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전투 선공치 {value} 감소<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>initiative<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>전투고양<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.nearby-allied-stats<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의가 70 이상이면 인접 아군의 공격력과 방어력 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> (<span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>nearby_attack<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>nearby_defense<span class="pl-pds">"</span></span>) <span class="pl-k">and</span>
+        <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">70</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">defending</span> <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">opponent</span>.<span class="pl-e">defending</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-smi">value</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>전율<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.nearby-enemy-stats<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의가 70 이상이면 인접 적군의 공격력과 방어력 {value} 감소<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> (<span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>nearby_attack<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>nearby_defense<span class="pl-pds">"</span></span>) <span class="pl-k">and</span>
+        <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">70</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">defending</span> <span class="pl-k">~=</span> <span class="pl-smi">e</span>.<span class="pl-e">opponent</span>.<span class="pl-e">defending</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 내정 효과. 달이 바뀔 때마다 이 효과를 가진 무장마다 불린다.</span>
+<span class="pl-c"><span class="pl-c">--</span> e.city 는 무장의 소속 도시다(다른 도시를 방문 중이어도 바뀌지 않는다).</span>
+<span class="pl-c"><span class="pl-c">--</span> 계절은 1·4·7·10월에 바뀐다.</span>
+<span class="pl-k">local</span> <span class="pl-k">function</span> <span class="pl-en">season_start</span>(<span class="pl-smi">e</span>)
+  <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">==</span> <span class="pl-c1">1</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">==</span> <span class="pl-c1">4</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">==</span> <span class="pl-c1">7</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">==</span> <span class="pl-c1">10</span>
+<span class="pl-k">end</span>
+
+<span class="pl-c"><span class="pl-c">--</span> 도시 값을 상한과 0 사이에서 더하고, 바꾼 양을 lua.log 에 남긴다.</span>
+<span class="pl-k">local</span> <span class="pl-k">function</span> <span class="pl-en">add_city</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">e</span>, <span class="pl-smi">field</span>, <span class="pl-smi">delta</span>)
+  <span class="pl-k">local</span> <span class="pl-smi">city</span> <span class="pl-k">=</span> <span class="pl-smi">e</span>.<span class="pl-e">city</span>
+  <span class="pl-k">local</span> <span class="pl-smi">before</span> <span class="pl-k">=</span> <span class="pl-smi">city</span>[<span class="pl-smi">field</span>]
+  <span class="pl-k">local</span> <span class="pl-smi">next</span> <span class="pl-k">=</span> <span class="pl-smi">before</span> <span class="pl-k">+</span> <span class="pl-smi">delta</span>
+  <span class="pl-k">if</span> <span class="pl-c1">next</span> <span class="pl-k">&lt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span> <span class="pl-smi">next</span> <span class="pl-k">=</span> <span class="pl-c1">0</span> <span class="pl-k">end</span>
+  <span class="pl-k">if</span> <span class="pl-c1">next</span> <span class="pl-k">&gt;</span> <span class="pl-smi">city</span>[<span class="pl-smi">field</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>_limit<span class="pl-pds">"</span></span>] <span class="pl-k">then</span> <span class="pl-smi">next</span> <span class="pl-k">=</span> <span class="pl-smi">city</span>[<span class="pl-smi">field</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>_limit<span class="pl-pds">"</span></span>] <span class="pl-k">end</span>
+  <span class="pl-smi">city</span>[<span class="pl-smi">field</span>] <span class="pl-k">=</span> <span class="pl-c1">next</span>
+  <span class="pl-k">if</span> <span class="pl-c1">next</span> <span class="pl-k">==</span> <span class="pl-smi">before</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+  <span class="pl-c1">log</span>(<span class="pl-c1">string.format</span>(<span class="pl-s"><span class="pl-pds">"</span>%d.%d 기재 %d (무장 %d): %s %s %d -&gt; %d<span class="pl-pds">"</span></span>,
+    <span class="pl-smi">e</span>.<span class="pl-e">year</span>, <span class="pl-smi">e</span>.<span class="pl-e">month</span>, <span class="pl-smi">e</span>.<span class="pl-e">id</span>, <span class="pl-smi">officer</span>.<span class="pl-e">id</span>, <span class="pl-smi">city</span>.<span class="pl-e">name</span>, <span class="pl-smi">field</span>, <span class="pl-smi">before</span>, <span class="pl-c1">next</span>))
+  <span class="pl-k">return</span> <span class="pl-c1">true</span>
+<span class="pl-k">end</span>
+
+<span class="pl-c"><span class="pl-c">--</span> 돌려준 대사는 기재 발동 화면(얼굴, 기재 음성)으로 뜬다.</span>
+<span class="pl-k">local</span> <span class="pl-smi">city_lines</span> <span class="pl-k">=</span> {
+  <span class="pl-smi">development</span> <span class="pl-k">=</span> { <span class="pl-s"><span class="pl-pds">"</span>올해 농사도 잘 되겠군!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>땅이 황폐해지고 있습니다...<span class="pl-pds">" </span></span>},
+  <span class="pl-smi">commerce</span> <span class="pl-k">=</span> { <span class="pl-s"><span class="pl-pds">"</span>장사가 번창하는구나!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>상인들이 떠나고 있습니다...<span class="pl-pds">" </span></span>},
+  <span class="pl-smi">defense</span> <span class="pl-k">=</span> { <span class="pl-s"><span class="pl-pds">"</span>성벽 보수를 마쳤다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>성벽이 무너지고 있습니다...<span class="pl-pds">" </span></span>},
+  <span class="pl-smi">public_order</span> <span class="pl-k">=</span> { <span class="pl-s"><span class="pl-pds">"</span>거리가 평온하구나!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>병사들의 행패가 심합니다...<span class="pl-pds">" </span></span>},
+}
+
+<span class="pl-k">local</span> <span class="pl-smi">seasonal</span> <span class="pl-k">=</span> {
+  { <span class="pl-s"><span class="pl-pds">"</span>개발<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>development<span class="pl-pds">" </span></span>},
+  { <span class="pl-s"><span class="pl-pds">"</span>상업<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>commerce<span class="pl-pds">" </span></span>},
+  { <span class="pl-s"><span class="pl-pds">"</span>방어<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span>},
+  { <span class="pl-s"><span class="pl-pds">"</span>치안<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>public_order<span class="pl-pds">" </span></span>},
+}
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">f</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">seasonal</span>) <span class="pl-k">do</span>
+  <span class="pl-k">local</span> <span class="pl-smi">label</span>, <span class="pl-smi">field</span> <span class="pl-k">=</span> <span class="pl-smi">f</span>[<span class="pl-c1">1</span>], <span class="pl-smi">f</span>[<span class="pl-c1">2</span>]
+  <span class="pl-c1">effect</span> (<span class="pl-s"><span class="pl-pds">"</span>계절 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> 상승<span class="pl-pds">"</span></span>) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.season-<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">field</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>-up<span class="pl-pds">"</span></span>,
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>계절마다 소속 도시의 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> {value} 상승<span class="pl-pds">"</span></span>,
+    <span class="pl-en">month_changed</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-c1">season_start</span>(<span class="pl-smi">e</span>) <span class="pl-k">and</span> <span class="pl-c1">add_city</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">e</span>, <span class="pl-smi">field</span>, <span class="pl-smi">value</span>) <span class="pl-k">then</span>
+        <span class="pl-k">return</span> <span class="pl-smi">city_lines</span>[<span class="pl-smi">field</span>][<span class="pl-c1">1</span>]
+      <span class="pl-k">end</span>
+    <span class="pl-k">end</span>,
+  }
+  <span class="pl-c1">effect</span> (<span class="pl-s"><span class="pl-pds">"</span>계절 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> 하락<span class="pl-pds">"</span></span>) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.season-<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">field</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>-down<span class="pl-pds">"</span></span>,
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>계절마다 소속 도시의 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> {value} 하락<span class="pl-pds">"</span></span>,
+    <span class="pl-en">month_changed</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-c1">season_start</span>(<span class="pl-smi">e</span>) <span class="pl-k">and</span> <span class="pl-c1">add_city</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">e</span>, <span class="pl-smi">field</span>, <span class="pl-k">-</span><span class="pl-smi">value</span>) <span class="pl-k">then</span>
+        <span class="pl-k">return</span> <span class="pl-smi">city_lines</span>[<span class="pl-smi">field</span>][<span class="pl-c1">2</span>]
+      <span class="pl-k">end</span>
+    <span class="pl-k">end</span>,
+  }
+<span class="pl-k">end</span>
+
+<span class="pl-c"><span class="pl-c">--</span> 풍작기원. 게임은 7월에 도시마다 한 번 풍작을 굴리고(게임 설정의 확률), 뽑힌 도시는</span>
+<span class="pl-c"><span class="pl-c">--</span> city.harvest 가 1이 되어 그해 군량 수입이 늘어난다. 여기서는 게임이 뽑지 않은 도시에</span>
+<span class="pl-c"><span class="pl-c">--</span> {value}% 확률로 한 번 더 굴린다(게임의 판정 뒤에 돈다, 2026-11-09 확인).</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>풍작기원<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.harvest-prayer<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>소속 도시 7월 풍작 확률 {value}% 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">month_changed</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">~=</span> <span class="pl-c1">7</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">local</span> <span class="pl-smi">city</span> <span class="pl-k">=</span> <span class="pl-smi">e</span>.<span class="pl-e">city</span>
+    <span class="pl-k">if</span> <span class="pl-smi">city</span>.<span class="pl-e">harvest</span> <span class="pl-k">==</span> <span class="pl-c1">1</span> <span class="pl-k">or</span> <span class="pl-c1">math.random</span>(<span class="pl-c1">100</span>) <span class="pl-k">&gt;</span> <span class="pl-smi">value</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-smi">city</span>.<span class="pl-e">harvest</span> <span class="pl-k">=</span> <span class="pl-c1">1</span>
+    <span class="pl-c1">log</span>(<span class="pl-c1">string.format</span>(<span class="pl-s"><span class="pl-pds">"</span>%d.%d 풍작기원 (무장 %d): %s 풍작으로 바꿈<span class="pl-pds">"</span></span>, <span class="pl-smi">e</span>.<span class="pl-e">year</span>, <span class="pl-smi">e</span>.<span class="pl-e">month</span>, <span class="pl-smi">officer</span>.<span class="pl-e">id</span>, <span class="pl-smi">city</span>.<span class="pl-e">name</span>))
+    <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>올해는 풍년이 들겠구나!<span class="pl-pds">"</span></span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 수입 효과. 게임이 도시 수입(금·군량·병사)을 자기 공식과 기재 보정으로 계산한 직후</span>
+<span class="pl-c"><span class="pl-c">--</span> city_income 이 불리고, 돌려준 값이 그 도시의 수입이 된다(nil 이면 그대로).</span>
+<span class="pl-c"><span class="pl-c">--</span> 분기 정산, 평정의 예상 수입, AI 판단이 모두 같은 계산을 쓰므로 화면 숫자도 함께 바뀐다.</span>
+<span class="pl-c"><span class="pl-c">--</span> e.kind = "gold" | "grain" | "troops", e.amount = 게임이 계산한 수입,</span>
+<span class="pl-c"><span class="pl-c">--</span> e.governor = 그 도시 태수인가, e.role = 직책 번호(4~6 이 군사).</span>
+<span class="pl-c"><span class="pl-c">--</span> 같은 효과를 가진 무장이 여럿이면 게임처럼 가장 크게 바꾼 하나만 적용된다.</span>
+<span class="pl-k">local</span> <span class="pl-k">function</span> <span class="pl-en">governor_or_strategist</span>(<span class="pl-smi">e</span>)
+  <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">governor</span> <span class="pl-k">or</span> (<span class="pl-smi">e</span>.<span class="pl-e">role</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">4</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">role</span> <span class="pl-k">&lt;=</span> <span class="pl-c1">6</span>)
+<span class="pl-k">end</span>
+
+<span class="pl-k">local</span> <span class="pl-smi">income</span> <span class="pl-k">=</span> {
+  { <span class="pl-s"><span class="pl-pds">"</span>금 수입 증가<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold-income-up<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>금 수입<span class="pl-pds">"</span></span>, <span class="pl-c1">1</span>, <span class="pl-c1">true</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>군량 수입 증가<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain-income-up<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>군량 수입<span class="pl-pds">"</span></span>, <span class="pl-c1">1</span>, <span class="pl-c1">true</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>금 수입 감소<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold-income-down<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>금 수입<span class="pl-pds">"</span></span>, <span class="pl-k">-</span><span class="pl-c1">1</span>, <span class="pl-c1">false</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>군량 수입 감소<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain-income-down<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>군량 수입<span class="pl-pds">"</span></span>, <span class="pl-k">-</span><span class="pl-c1">1</span>, <span class="pl-c1">false</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>병사 수입 감소<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>troop-income-down<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>troops<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>병사 수입<span class="pl-pds">"</span></span>, <span class="pl-k">-</span><span class="pl-c1">1</span>, <span class="pl-c1">false</span> },
+}
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">f</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">income</span>) <span class="pl-k">do</span>
+  <span class="pl-k">local</span> <span class="pl-smi">name</span>, <span class="pl-smi">id</span>, <span class="pl-smi">kind</span>, <span class="pl-smi">label</span>, <span class="pl-smi">sign</span>, <span class="pl-smi">governor_only</span> <span class="pl-k">=</span> <span class="pl-c1">table.unpack</span>(<span class="pl-smi">f</span>)
+  <span class="pl-c1">effect</span> (<span class="pl-smi">name</span>) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">id</span>,
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> (<span class="pl-smi">governor_only</span> <span class="pl-k">and</span> <span class="pl-s"><span class="pl-pds">"</span>태수, 군사일 경우 <span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>) <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>소속 도시 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> {value}% <span class="pl-pds">" </span></span><span class="pl-k">..</span>
+      (<span class="pl-smi">sign</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-s"><span class="pl-pds">"</span>증가<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-s"><span class="pl-pds">"</span>감소<span class="pl-pds">"</span></span>),
+    <span class="pl-en">city_income</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-smi">kind</span> <span class="pl-k">or</span> (<span class="pl-smi">governor_only</span> <span class="pl-k">and</span> <span class="pl-k">not</span> <span class="pl-c1">governor_or_strategist</span>(<span class="pl-smi">e</span>)) <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+      <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">*</span> (<span class="pl-c1">100</span> <span class="pl-k">+</span> <span class="pl-smi">sign</span> <span class="pl-k">*</span> <span class="pl-smi">value</span>) <span class="pl-k">/</span> <span class="pl-c1">100</span>)
+    <span class="pl-k">end</span>,
+  }
+<span class="pl-k">end</span>
+
+<span class="pl-c"><span class="pl-c">--</span> 지출 효과. e.kind 가 "salary" 이면 그 도시 무장 한 명의 봉록(금 지출은 이것을 더한 것),</span>
+<span class="pl-c"><span class="pl-c">--</span> "grain_upkeep" 이면 7월 정산 때 병사가 먹는 군량이다.</span>
+<span class="pl-k">local</span> <span class="pl-smi">upkeep</span> <span class="pl-k">=</span> {
+  { <span class="pl-s"><span class="pl-pds">"</span>금 지출 감소<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold-upkeep-down<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>salary<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>금 지출<span class="pl-pds">"</span></span>, <span class="pl-k">-</span><span class="pl-c1">1</span>, <span class="pl-c1">true</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>금 지출 증가<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>gold-upkeep-up<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>salary<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>금 지출<span class="pl-pds">"</span></span>, <span class="pl-c1">1</span>, <span class="pl-c1">false</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>군량 지출 감소<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain-upkeep-down<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain_upkeep<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>군량 지출<span class="pl-pds">"</span></span>, <span class="pl-k">-</span><span class="pl-c1">1</span>, <span class="pl-c1">true</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>군량 지출 증가<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain-upkeep-up<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>grain_upkeep<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>군량 지출<span class="pl-pds">"</span></span>, <span class="pl-c1">1</span>, <span class="pl-c1">false</span> },
+}
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">f</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">upkeep</span>) <span class="pl-k">do</span>
+  <span class="pl-k">local</span> <span class="pl-smi">name</span>, <span class="pl-smi">id</span>, <span class="pl-smi">kind</span>, <span class="pl-smi">label</span>, <span class="pl-smi">sign</span>, <span class="pl-smi">governor_only</span> <span class="pl-k">=</span> <span class="pl-c1">table.unpack</span>(<span class="pl-smi">f</span>)
+  <span class="pl-c1">effect</span> (<span class="pl-smi">name</span>) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">id</span>,
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> (<span class="pl-smi">governor_only</span> <span class="pl-k">and</span> <span class="pl-s"><span class="pl-pds">"</span>태수, 군사일 경우 <span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-s"><span class="pl-pds">"</span><span class="pl-pds">"</span></span>) <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span>소속 도시 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">label</span> <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> {value}% <span class="pl-pds">" </span></span><span class="pl-k">..</span>
+      (<span class="pl-smi">sign</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-s"><span class="pl-pds">"</span>증가<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-s"><span class="pl-pds">"</span>감소<span class="pl-pds">"</span></span>),
+    <span class="pl-en">city_income</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-smi">kind</span> <span class="pl-k">or</span> (<span class="pl-smi">governor_only</span> <span class="pl-k">and</span> <span class="pl-k">not</span> <span class="pl-c1">governor_or_strategist</span>(<span class="pl-smi">e</span>)) <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+      <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">*</span> (<span class="pl-c1">100</span> <span class="pl-k">+</span> <span class="pl-smi">sign</span> <span class="pl-k">*</span> <span class="pl-smi">value</span>) <span class="pl-k">/</span> <span class="pl-c1">100</span>)
+    <span class="pl-k">end</span>,
+  }
+<span class="pl-k">end</span>
+
+<span class="pl-c"><span class="pl-c">--</span> 전투 능력치 효과. 게임이 부대의 최종 공격력(e.kind = "attack")이나 방어력("defense")을</span>
+<span class="pl-c"><span class="pl-c">--</span> 자기 공식과 기재 보정으로 계산한 직후 battle_stat 이 불리고, 돌려준 수만큼 더해진다</span>
+<span class="pl-c"><span class="pl-c">--</span> (nil 이나 0 이면 그대로). 부대 하나에서 같은 효과는 한 번만 적용된다.</span>
+<span class="pl-c"><span class="pl-c">--</span> e.amount = 게임이 계산한 값, e.morale = 전의, e.soldiers / e.capacity = 병력 / 최대 병력.</span>
+<span class="pl-k">local</span> <span class="pl-k">function</span> <span class="pl-en">activated</span>(<span class="pl-smi">result</span>, <span class="pl-smi">e</span>, <span class="pl-smi">speech</span>, <span class="pl-smi">caption</span>)
+  <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">executing</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">result</span>, <span class="pl-smi">speech</span>, <span class="pl-smi">caption</span> <span class="pl-k">end</span>
+  <span class="pl-k">return</span> <span class="pl-smi">result</span>
+<span class="pl-k">end</span>
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>공격력 증가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.attack-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>출진시 공격력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>수비측 공격력 증가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.defending-attack-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>수비측으로 출진 시 공격력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">defending</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-smi">value</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>막기만 할 생각은 없다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>공격력 +<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">value</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>방어력 증가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.defense-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>출진시 방어력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>방어력 감소<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.defense-down<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>출진시 방어력 {value} 하락<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-k">-</span><span class="pl-smi">value</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>방어는 버려라! 몰아붙인다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>방어력 -<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">value</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>결사 방어<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.last-stand-defense<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>병력이 절반 이하일 경우 방어력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">soldiers</span> <span class="pl-k">*</span> <span class="pl-c1">100</span> <span class="pl-k">&lt;=</span> <span class="pl-smi">e</span>.<span class="pl-e">capacity</span> <span class="pl-k">*</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">50</span>) <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>고양 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.high-morale-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의 90 이상이면 공격력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">90</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-smi">value</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>내 기세를 막을 자가 있느냐!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>공격력 +<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">value</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> e.opponent: 교전 상대 부대(공격이면 맞는 쪽, 방어면 때리는 쪽). 상대가 없는 계산이면 nil.</span>
+<span class="pl-c"><span class="pl-c">--</span> e.opponent.officers[1] 이 상대 대장이고, 무장처럼 strength 같은 값을 읽을 수 있다.</span>
+<span class="pl-c"><span class="pl-c">--</span> 부대의 무력은 그 부대 무장 가운데 가장 높은 무력으로 본다.</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>약자 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.prey-on-weak<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>상대 부대 최고 무력이 85 미만이면 병종 전법 공격력 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">&lt;</span> <span class="pl-c1">1</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">&gt;</span> <span class="pl-c1">4</span> <span class="pl-k">or</span> <span class="pl-k">not</span> <span class="pl-smi">e</span>.<span class="pl-e">opponent</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">local</span> <span class="pl-smi">strongest</span>
+    <span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">member</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">e</span>.<span class="pl-e">opponent</span>.<span class="pl-e">officers</span>) <span class="pl-k">do</span>
+      <span class="pl-smi">strongest</span> <span class="pl-k">=</span> <span class="pl-c1">math.max</span>(<span class="pl-smi">strongest</span> <span class="pl-k">or</span> <span class="pl-c1">0</span>, <span class="pl-smi">member</span>.<span class="pl-e">strength</span>)
+    <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">strongest</span> <span class="pl-k">and</span> <span class="pl-smi">strongest</span> <span class="pl-k">&lt;</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">85</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-smi">value</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>적의 약점을 찔러라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>공격력 +<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">value</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 지형·병종·전법. e.terrain = 부대가 선 칸의 지형(1 가도 2 평지 3 황무지 4 초원 5 삼림 6 습지</span>
+<span class="pl-c"><span class="pl-c">--</span> 7 산 8 강 9 호수 10 다리 11 도하구 12 암석), e.troop = 병종(1~4 보병 5~8 기병 9~12 궁병</span>
+<span class="pl-c"><span class="pl-c">--</span> 13~16 함선), e.tactic = 이번 교전의 전법 번호(일반 공격이면 0), e.tactic_kind = 그 계통</span>
+<span class="pl-c"><span class="pl-c">--</span> (1 보병계 2 기병계 3 궁병계 4 함선계 5 군략계 6 보조계 7 둔갑계 8 병기계).</span>
+<span class="pl-c"><span class="pl-c">--</span> e.opponent 에도 terrain, troop 이 있다.</span>
+<span class="pl-k">local</span> <span class="pl-smi">rough</span> <span class="pl-k">=</span> { [<span class="pl-c1">5</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span>, [<span class="pl-c1">7</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span>, [<span class="pl-c1">12</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span> }
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>험지 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.rough-terrain-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>산지, 삼림, 암석에서 공격력 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">rough</span>[<span class="pl-smi">e</span>.<span class="pl-e">terrain</span>] <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>뱃멀미<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.seasick<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>함선 탑승시 방어력 {value} 감소<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">troop</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">13</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">troop</span> <span class="pl-k">&lt;=</span> <span class="pl-c1">16</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-k">local</span> <span class="pl-k">function</span> <span class="pl-en">weak_to</span>(<span class="pl-smi">kind</span>)
+  <span class="pl-k">return</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-smi">kind</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>
+<span class="pl-k">end</span>
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>궁병계 약점<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.weak-to-archers<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>궁병계 전법에 당할 때 방어력 {value} 하락<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">battle_stat</span> <span class="pl-k">=</span> <span class="pl-c1">weak_to</span>(<span class="pl-c1">3</span>),
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>군략계 약점<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.weak-to-strategy<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>군략계 전법에 당할 시 방어력 {value} 하락<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">battle_stat</span> <span class="pl-k">=</span> <span class="pl-c1">weak_to</span>(<span class="pl-c1">5</span>),
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 화시, 화전, 폭선, 열화.</span>
+<span class="pl-k">local</span> <span class="pl-smi">fire</span> <span class="pl-k">=</span> { [<span class="pl-c1">13</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span>, [<span class="pl-c1">16</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span>, [<span class="pl-c1">20</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span>, [<span class="pl-c1">21</span>] <span class="pl-k">=</span> <span class="pl-c1">true</span> }
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>불 약점<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.weak-to-fire<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>불계열 전법에 당할 때 방어력 {value} 하락<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">fire</span>[<span class="pl-smi">e</span>.<span class="pl-e">tactic</span>] <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> e.allies / e.enemies = 병력이 남은 아군(자신 포함) / 적군 부대 수, e.defending = 수비측인가.</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>수적 우세 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.outnumber-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>아군부대가 적부대 수 이상일 경우 공격력 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">enemies</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">allies</span> <span class="pl-k">&gt;=</span> <span class="pl-smi">e</span>.<span class="pl-e">enemies</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-smi">value</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>수적 우세를 살려 밀어붙여라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>공격력 +<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">value</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> e.weather = 날씨(0 맑음, 1 흐림, 2 비, 3 호우, 4 눈), e.wind = 바람 세기(0 없음 ~ 3),</span>
+<span class="pl-c"><span class="pl-c">--</span> e.wind_direction = 풍향(0 북, 1 북동, 2 남동, 3 남, 4 남서, 5 북서, 바람이 없으면 255).</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>강풍 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.wind-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>바람 2단계에서 공격 {value}, 3단계에서 더 크게 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">wind</span> <span class="pl-k">==</span> <span class="pl-c1">2</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">wind</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">3</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-c1">5</span> <span class="pl-k">/</span> <span class="pl-c1">3</span>) <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>우천 방어<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.rain-defense<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>비가 올때 방어력 {value}, 호우시 더 크게 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">weather</span> <span class="pl-k">==</span> <span class="pl-c1">2</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">weather</span> <span class="pl-k">==</span> <span class="pl-c1">3</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-c1">5</span> <span class="pl-k">/</span> <span class="pl-c1">3</span>) <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 전의 효과. unit.morale = 전의, unit:add_morale(n) = 전의를 바꾼다(게임처럼 증감 연출이 뜬다).</span>
+<span class="pl-c"><span class="pl-c">--</span> unit.destroyed = 지난 전투 사건 뒤로 병력이 0이 된 적 부대 수. 행동 끝(unit_action_end)</span>
+<span class="pl-c"><span class="pl-c">--</span> 에서는 이 부대의 행동이 격파한 적 부대 수다.</span>
+<span class="pl-c"><span class="pl-c">--</span> battle.units() = 전투의 모든 부대(ally 같은 편, self 자기 자신, distance 육각 칸 거리),</span>
+<span class="pl-c"><span class="pl-c">--</span> 저마다 add_morale 이 있다.</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>자신감<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.confidence<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>적 부대 격파 시 자신의 전의 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">unit_action_end</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">unit</span>.<span class="pl-e">destroyed</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-en">unit</span>:<span class="pl-c1">add_morale</span>(<span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-smi">unit</span>.<span class="pl-e">destroyed</span>) <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>이 기세로 밀어붙인다!<span class="pl-pds">"</span></span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>사기발호<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.rally<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>적 부대 격파 시 아군 전체 전의 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">unit_action_end</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">unit</span>.<span class="pl-e">destroyed</span> <span class="pl-k">==</span> <span class="pl-c1">0</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">local</span> <span class="pl-smi">raised</span> <span class="pl-k">=</span> <span class="pl-c1">0</span>
+    <span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">u</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">battle</span>.<span class="pl-c1">units</span>()) <span class="pl-k">do</span>
+      <span class="pl-k">if</span> <span class="pl-smi">u</span>.<span class="pl-e">ally</span> <span class="pl-k">and</span> <span class="pl-smi">u</span>.<span class="pl-e">soldiers</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span> <span class="pl-smi">raised</span> <span class="pl-k">=</span> <span class="pl-smi">raised</span> <span class="pl-k">+</span> <span class="pl-en">u</span>:<span class="pl-c1">add_morale</span>(<span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-smi">unit</span>.<span class="pl-e">destroyed</span>) <span class="pl-k">end</span>
+    <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">raised</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>모두 힘을 내라! 적이 무너진다!<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>난폭<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.brutal<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의가 70 미만이면 매 턴 주변 아군 전의 {value} 감소<span class="pl-pds">"</span></span>,
+  <span class="pl-en">turn_start</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">unit</span>.<span class="pl-e">soldiers</span> <span class="pl-k">==</span> <span class="pl-c1">0</span> <span class="pl-k">or</span> <span class="pl-smi">unit</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">70</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">local</span> <span class="pl-smi">lowered</span> <span class="pl-k">=</span> <span class="pl-c1">0</span>
+    <span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">u</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">battle</span>.<span class="pl-c1">units</span>()) <span class="pl-k">do</span>
+      <span class="pl-k">if</span> <span class="pl-smi">u</span>.<span class="pl-e">ally</span> <span class="pl-k">and</span> <span class="pl-k">not</span> <span class="pl-smi">u</span>.<span class="pl-e">self</span> <span class="pl-k">and</span> <span class="pl-smi">u</span>.<span class="pl-e">soldiers</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-smi">u</span>.<span class="pl-e">distance</span> <span class="pl-k">&lt;=</span> <span class="pl-c1">1</span> <span class="pl-k">then</span>
+        <span class="pl-smi">lowered</span> <span class="pl-k">=</span> <span class="pl-smi">lowered</span> <span class="pl-k">-</span> <span class="pl-en">u</span>:<span class="pl-c1">add_morale</span>(<span class="pl-k">-</span><span class="pl-smi">value</span>)
+      <span class="pl-k">end</span>
+    <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">lowered</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>꾸물대지 마라!<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c"><span class="pl-c">--</span> 이동 효과. battle_stat 은 게임이 부대가 갈 수 있는 곳을 찾기 직전에도 불린다(e.kind = "move").</span>
+<span class="pl-c"><span class="pl-c">--</span> e.amount = 이동 예산(전투에서는 모든 병종이 60), e.step_cost = 그 병종이 평지 한 칸에 쓰는 비용</span>
+<span class="pl-c"><span class="pl-c">--</span> (기병 6, 보병 8 쯤). 돌려준 수를 예산에 더한다. 낙마는 평지 칸 수 × step_cost 를 빼므로</span>
+<span class="pl-c"><span class="pl-c">--</span> 칸 비용이 큰 산·숲에서는 덜 줄거나 그대로다(게임의 이동 규칙과 같은 포인트 단위).</span>
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>낙마<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.fall-from-horse<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>기병 지휘 시 이동력 감소(평지 기준 {value}칸)<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-s"><span class="pl-pds">"</span>move<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">troop</span> <span class="pl-k">&lt;</span> <span class="pl-c1">5</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">troop</span> <span class="pl-k">&gt;</span> <span class="pl-c1">8</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-smi">e</span>.<span class="pl-e">step_cost</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>염상 피해 증가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.burn-damage-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>염상으로 입는 병력 피해 {value}% 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>burn_damage<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">*</span> <span class="pl-smi">value</span> <span class="pl-k">/</span> <span class="pl-c1">100</span>) <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>화공대처<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.burn-immunity<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>염상으로 인한 병력·전의 감소 면제<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>burn_damage<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>burn_morale<span class="pl-pds">" </span></span><span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">false</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>불길에 당황하지 마라! 대열을 지켜라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>염상 피해 무효<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>받는 전법 차단<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.block-tactic<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {value}의 효과를 받지 않음<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_receive</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">false</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>내게 그 전법은 통하지 않는다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>전법 효과 차단<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>전법 사용 횟수 제한<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.disable-tactic<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {value}의 시작 사용 횟수 0회<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">0</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>대군사<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.grand-strategist<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>군략·둔갑 전법의 지형·날씨 제약 해제(낙뢰 제외, 염상 지형 제약 유지)<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_environment</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">~=</span> <span class="pl-c1">35</span> <span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">5</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">7</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>지형과 날씨도 내 계책을 막지 못한다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>전법의 지형·날씨 제한 해제<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>무쌍보병<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.unrivaled-infantry<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>강격은 목표 뒤 한 칸까지 관통, 맹돌은 목표 주변 적 부대도 공격<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_area</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">1</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>through_target<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">4</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>around_target<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>불꽃기병<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.fire-cavalry<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>연격과 기사로 맞힌 칸에 불을 붙임<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_hit<span class="pl-pds">" </span></span><span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">6</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">9</span>) <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>ignite<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>원격궁병<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.archer-range-up<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>궁병 전법의 최대 사거리 {value}칸 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_range<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">3</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>군악대<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.morale-band<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>분기·고무를 목표 부대와 인접 아군에게 적용<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_area</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">26</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">27</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>around_target<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>독설가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.taunt-area<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>매도를 목표 부대와 인접 적군에게 적용하고 냉정을 무시<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_area</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">28</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>around_target<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_immunity<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">28</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>지원부대<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.support-unit<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>고무와 치료의 시작 사용 횟수를 각각 {value}회로 설정하고 다른 전법은 0회로 제한<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">~=</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_grant<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">27</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">29</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">27</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">29</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-smi">value</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+    <span class="pl-k">return</span> <span class="pl-c1">0</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">rule</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>({
+  { <span class="pl-s"><span class="pl-pds">"</span>nearby-allied-attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>인접 아군 공격<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>nearby_attack<span class="pl-pds">"</span></span>, <span class="pl-c1">true</span>, <span class="pl-c1">1</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>nearby-allied-defense<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>인접 아군 방어<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>nearby_defense<span class="pl-pds">"</span></span>, <span class="pl-c1">true</span>, <span class="pl-c1">1</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>nearby-enemy-attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>인접 적군 공격<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>nearby_attack<span class="pl-pds">"</span></span>, <span class="pl-c1">false</span>, <span class="pl-k">-</span><span class="pl-c1">1</span> },
+  { <span class="pl-s"><span class="pl-pds">"</span>nearby-enemy-defense<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>인접 적군 방어<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>nearby_defense<span class="pl-pds">"</span></span>, <span class="pl-c1">false</span>, <span class="pl-k">-</span><span class="pl-c1">1</span> },
+}) <span class="pl-k">do</span>
+  <span class="pl-c1">effect</span>(<span class="pl-smi">rule</span>[<span class="pl-c1">2</span>]) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">rule</span>[<span class="pl-c1">1</span>],
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의 {param} 이상일 때 <span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">rule</span>[<span class="pl-c1">2</span>] <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> 보정 {value}<span class="pl-pds">"</span></span>,
+    <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-smi">rule</span>[<span class="pl-c1">3</span>] <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">70</span>) <span class="pl-k">and</span>
+          (<span class="pl-smi">e</span>.<span class="pl-e">defending</span> <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">opponent</span>.<span class="pl-e">defending</span>) <span class="pl-k">==</span> <span class="pl-smi">rule</span>[<span class="pl-c1">4</span>] <span class="pl-k">then</span>
+        <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">*</span> <span class="pl-smi">rule</span>[<span class="pl-c1">5</span>]
+      <span class="pl-k">end</span>
+    <span class="pl-k">end</span>,
+  }
+<span class="pl-k">end</span>
+
+<span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">rule</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>({
+  { <span class="pl-s"><span class="pl-pds">"</span>wind-stage-attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>풍력별 공격<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>wind<span class="pl-pds">" </span></span>},
+  { <span class="pl-s"><span class="pl-pds">"</span>rain-stage-defense<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>날씨별 방어<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>defense<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>weather<span class="pl-pds">" </span></span>},
+  { <span class="pl-s"><span class="pl-pds">"</span>terrain-attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>지형별 공격<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>terrain<span class="pl-pds">" </span></span>},
+}) <span class="pl-k">do</span>
+  <span class="pl-c1">effect</span>(<span class="pl-smi">rule</span>[<span class="pl-c1">2</span>]) {
+    <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.<span class="pl-pds">" </span></span><span class="pl-k">..</span> <span class="pl-smi">rule</span>[<span class="pl-c1">1</span>],
+    <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-smi">rule</span>[<span class="pl-c1">2</span>] <span class="pl-k">..</span> <span class="pl-s"><span class="pl-pds">"</span> {param}에서 {value} 증가<span class="pl-pds">"</span></span>,
+    <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+      <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-smi">rule</span>[<span class="pl-c1">3</span>] <span class="pl-k">and</span> <span class="pl-smi">e</span>[<span class="pl-smi">rule</span>[<span class="pl-c1">4</span>]] <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+    <span class="pl-k">end</span>,
+  }
+<span class="pl-k">end</span>
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>전법 시작 횟수 지정<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.starting-tactic-uses<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {param}의 시작 사용 횟수 {value}회<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>치료술<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.healing-art<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>자가 치료 가능. 치료 대상과 인접 아군의 상태이상을 해제하고 불을 끔<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_area</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">29</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">secondary</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>around_secondary<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">29</span> <span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_self_target<span class="pl-pds">" </span></span><span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_extinguish<span class="pl-pds">"</span></span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">true</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>총사령관<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.commander-in-chief<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>자기 차례에 근접 병과로 두 칸 거리에서 일반 공격 가능<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>normal_attack_range<span class="pl-pds">" </span></span><span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>저 거리에서도 공격할 수 있다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>일반 공격 사거리 +1<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>침착<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.composure<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>적의 공격·책략에 의한 상태이상 무효. 함정·성걸·매복 제외<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>status_receive<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">source</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>direct<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>절대침착<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.absolute-composure<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>발생 경로와 관계없이 공황·저지·혼란 무효<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>status_receive<span class="pl-pds">" </span></span><span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>흔들릴 것 없다! 대열을 지켜라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>상태이상 무효<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>병기 전법 횟수 증가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.siege-tactic-extra-use<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 목록에 있는 병기 전법 번호 {value}의 사용 횟수 1회 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">8</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">+</span> <span class="pl-c1">1</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>파쇄차<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.ram-assault<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>충차 미편성 사용 가능, 부대 대상 위력 {value}, 직선 세 칸 공격<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">~=</span> <span class="pl-c1">36</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_equipment<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_siege_unit_power<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">-</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+  <span class="pl-en">tactic_area</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">36</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>through_target<span class="pl-pds">" </span></span><span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>투석 사거리<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.catapult-range<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>투석의 최대 사거리 {value}칸<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_range<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">38</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">-</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>발석차<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.catapult-assault<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>투석기 미편성 사용 가능, 부대 대상 위력 {value}<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">~=</span> <span class="pl-c1">38</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_equipment<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_siege_unit_power<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">-</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>무신<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.martial-god<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>보병·기병·궁병 전법의 병종 제한 해제<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_deployment<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">condition</span> <span class="pl-k">==</span> <span class="pl-c1">3</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">&gt;=</span> <span class="pl-c1">1</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">&lt;=</span> <span class="pl-c1">3</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>병종에 얽매일 것 없다! 이 전법으로 간다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>병종 전법 제한 해제<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>육상제독<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.land-admiral<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>육상에서 함선 전법 사용 가능, 함선 종류 제한 해제<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_deployment<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">4</span> <span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">condition</span> <span class="pl-k">==</span> <span class="pl-c1">4</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">condition</span> <span class="pl-k">==</span> <span class="pl-c1">6</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>육지에서도 이 전법을 써 보이겠다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>함선 전법 제한 해제<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>육상해병<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.land-marine<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>함선 종류 제한을 유지한 채 육상에서 함선 전법 사용 가능<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>tactic_deployment<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic_kind</span> <span class="pl-k">==</span> <span class="pl-c1">4</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">condition</span> <span class="pl-k">==</span> <span class="pl-c1">6</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>연속지휘<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.repeat-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>공격·전법 후 한 번 더 공격 가능. 이동은 행군 규칙 적용<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>repeat_attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">value</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>지금이다! 한 번 더 공격하라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>추가 공격 1회<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>복병습격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.ambush-assault<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>교란·급습·복병 명중 시 상태이상 확정<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>status_chance<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">value</span> <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">&lt;</span> <span class="pl-c1">100</span>
+        <span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">3</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-c1">8</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">ambush</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">100</span> <span class="pl-k">-</span> <span class="pl-smi">e</span>.<span class="pl-e">amount</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>적의 허를 찔러라!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>상태이상 확률 100%<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>복병 간파 무시<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.ambush-detection-bypass<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>복병 기습 때 상대의 간파 기재를 무시<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>ambush_detection<span class="pl-pds">" </span></span><span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-k">local</span> <span class="pl-smi">terrain_conditions</span> <span class="pl-k">=</span> { [<span class="pl-c1">21</span>] <span class="pl-k">=</span> <span class="pl-c1">25</span>, [<span class="pl-c1">22</span>] <span class="pl-k">=</span> <span class="pl-c1">9</span>, [<span class="pl-c1">23</span>] <span class="pl-k">=</span> <span class="pl-c1">27</span> }
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>선택 전법의 지형·날씨 제약 해제<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.selected-tactic-environment<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {value}의 주 공격 지형·날씨 제약 해제<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_environment</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">==</span> <span class="pl-c1">nil</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">condition</span> <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">activated</span>(<span class="pl-c1">true</span>, <span class="pl-smi">e</span>, <span class="pl-s"><span class="pl-pds">"</span>지형과 날씨도 내 계책을 막지 못한다!<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>전법의 지형·날씨 제한 해제<span class="pl-pds">"</span></span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>지형 제약 해제와 전법 2회<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.terrain-tactic-twice<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {value}의 시작 사용 횟수 2회, 주 공격 지형 제약 해제<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">2</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+  <span class="pl-en">tactic_environment</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">return</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">value</span> <span class="pl-k">and</span> <span class="pl-smi">terrain_conditions</span>[<span class="pl-smi">value</span>] <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">condition</span>
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>파괴공작<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.saboteur<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>파괴·선동 효과 {value}% 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">scheme</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">*</span> <span class="pl-smi">value</span> <span class="pl-k">/</span> <span class="pl-c1">100</span>)
+  <span class="pl-k">end</span>,
+}
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>견문 행동력 감소<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.inspection-cost-down<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>견문에 필요한 행동력 {value} 감소<span class="pl-pds">"</span></span>,
+  <span class="pl-en">inspection_cost</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">return</span> <span class="pl-k">-</span><span class="pl-smi">value</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+
+      </article>
+    </div>
+
+    <section id="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">대화</h2>
+      <div>
+        <p>이 문서에 관한 질문과 의견을 남기는 곳입니다. 댓글은 깃허브 이슈에 저장되며 <strong>누구나 볼 수 있습니다.</strong></p>
+        <script src="https://utteranc.es/client.js"
+          data-repo="KamaeL-401/S8ModManagerDeveloper"
+          data-issue-term="문서 대화: 기재 효과 예제 모음"
+          data-theme="github-dark"
+          crossorigin="anonymous"
+          async></script>
+        <noscript><p>댓글을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        <p class="fallback">댓글 창이 보이지 않으면 <a href="https://github.com/KamaeL-401/S8ModManagerDeveloper/issues">깃허브 이슈</a>에서 이어 갈 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

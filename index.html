@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://utteranc.es; frame-src https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="삼국지 8 리메이크 모드매니저로 모드를 만드는 사람을 위한 문서와 대화 공간">
+  <link rel="canonical" href="https://kamael-401.github.io/S8ModManagerDeveloper/">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" href="tree.webp">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Song+Myung&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <title>모드매니저 개발자 포털</title>
+</head>
+<body>
+  <a class="skip" href="#talk">대화로 건너뛰기</a>
+  <svg width="0" height="0" class="defs" aria-hidden="true"><symbol id="blossom" viewBox="-50 -50 100 100"><g fill="#c92f1c"><path transform="rotate(0)" d="M0-4C-27-13-25-46-5-45L0-41L5-45C25-46 27-13 0-4Z"/><path transform="rotate(72)" d="M0-4C-27-13-25-46-5-45L0-41L5-45C25-46 27-13 0-4Z"/><path transform="rotate(144)" d="M0-4C-27-13-25-46-5-45L0-41L5-45C25-46 27-13 0-4Z"/><path transform="rotate(216)" d="M0-4C-27-13-25-46-5-45L0-41L5-45C25-46 27-13 0-4Z"/><path transform="rotate(288)" d="M0-4C-27-13-25-46-5-45L0-41L5-45C25-46 27-13 0-4Z"/></g><g fill="#fff" stroke="#fff" stroke-width="1.5"><path transform="rotate(36)" d="M0-5V-20"/><circle transform="rotate(36)" cy="-22" r="2.5"/><path transform="rotate(108)" d="M0-5V-20"/><circle transform="rotate(108)" cy="-22" r="2.5"/><path transform="rotate(180)" d="M0-5V-20"/><circle transform="rotate(180)" cy="-22" r="2.5"/><path transform="rotate(252)" d="M0-5V-20"/><circle transform="rotate(252)" cy="-22" r="2.5"/><path transform="rotate(324)" d="M0-5V-20"/><circle transform="rotate(324)" cy="-22" r="2.5"/></g></symbol></svg>
+
+  <header>
+    <nav aria-label="주요 이동">
+      <span>삼국지 8 리메이크</span>
+      <a href="#docs">문서</a>
+      <a href="#talk">대화</a>
+      <a href="https://github.com/KamaeL-401/S8ModManager">모드매니저 저장소</a>
+    </nav>
+    <h1>모드매니저 <span>개발자 포털</span></h1>
+  </header>
+
+  <main>
+    <section id="docs" aria-label="문서">
+      <img class="tree" src="tree.webp" width="1920" height="1080" alt="" fetchpriority="high">
+      <ul>
+        <li class="node root"><a href="docs/mod-authoring.html"><svg class="blossom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#blossom" x="-50" y="-50" width="100" height="100"/></svg>
+          <span class="kind">처음이라면 여기부터</span><strong>모드 제작 안내</strong><span>Lua와 C# 가운데 무엇으로 만들지 고릅니다</span></a></li>
+        <li class="node lua-1"><a href="docs/lua-trait-effects.html"><svg class="blossom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#blossom" x="-50" y="-50" width="100" height="100"/></svg>
+          <span class="kind">Lua</span><strong>기재 효과 만들기</strong><span>설치부터 첫 효과까지</span></a></li>
+        <li class="node lua-2"><a href="docs/lua-api.html"><svg class="blossom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#blossom" x="-50" y="-50" width="100" height="100"/></svg>
+          <span class="kind">Lua</span><strong>API 사전</strong><span>쓸 수 있는 모든 이름</span></a></li>
+        <li class="node cs-1"><a href="docs/chronicle-authoring.html"><svg class="blossom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#blossom" x="-50" y="-50" width="100" height="100"/></svg>
+          <span class="kind">C#</span><strong>연의전 작성</strong><span>장면과 선택지 만들기</span></a></li>
+        <li class="node cs-2"><a href="docs/mod-api-23.html"><svg class="blossom" viewBox="-50 -50 100 100" aria-hidden="true"><use href="#blossom" x="-50" y="-50" width="100" height="100"/></svg>
+          <span class="kind">C#</span><strong>API 전체 사양</strong><span>호출 규약 23의 인자와 반환값</span></a></li>
+      </ul>
+    </section>
+
+    <section id="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">대화</h2>
+      <div>
+        <p>깃허브 계정으로 로그인하면 댓글을 쓸 수 있습니다. 댓글은 깃허브 이슈에 저장되며 <strong>누구나 볼 수 있습니다.</strong></p>
+        <script src="https://utteranc.es/client.js"
+          data-repo="KamaeL-401/S8ModManagerDeveloper"
+          data-issue-term="개발자 포털 대화"
+          data-theme="github-dark"
+          crossorigin="anonymous"
+          async></script>
+        <noscript><p>댓글을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        <p class="fallback">댓글 창이 보이지 않으면 <a href="https://github.com/KamaeL-401/S8ModManagerDeveloper/issues">깃허브 이슈</a>에서 이어 갈 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

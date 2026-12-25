@@ -1,0 +1,118 @@
+/* 먹 바탕에 같은 매화나무를 뒤집어 깐다. */
+.doc-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-bottom: clamp(2rem, 4vw, 4rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.doc-header::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 45%;
+  background: url(tree.webp) right 30% / 170% auto no-repeat;
+  filter: invert(1);
+  mask-image: linear-gradient(to right, transparent, #000 45%);
+  opacity: 0.4;
+}
+
+.doc-header nav { gap: 0 1.5rem; margin-bottom: clamp(2rem, 6vw, 6rem); }
+.doc-header .home { margin-right: auto; font-weight: 600; }
+.doc-header [aria-current] { text-decoration-color: #e2523c; text-decoration-thickness: 3px; }
+.doc-header h1 { margin: 0 0 0.75rem; font-size: clamp(2.75rem, 7vw, 7.5rem); white-space: normal; }
+.doc-header p { margin: 0; }
+
+.doc {
+  display: grid;
+  grid-template-columns: 17rem minmax(0, 54rem);
+  gap: clamp(2rem, 5vw, 6rem);
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter) 6rem;
+}
+
+.contents {
+  display: block;
+  position: sticky;
+  top: 0;
+  align-self: start;
+  max-height: 100vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #9b9e98 transparent;
+  padding: 1rem 1rem 1rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.contents a { display: block; padding: 0.3rem 0; text-decoration: none; }
+.contents a:hover { text-decoration: underline; }
+.contents > ul > li { margin-bottom: 0.5rem; }
+.contents > ul > li > a { font-weight: 600; }
+.contents ul ul { padding-left: 1rem; }
+.contents summary { padding: 0.3rem 0; cursor: pointer; }
+
+article { min-width: 0; font-size: 1.0625rem; line-height: 1.8; }
+article:only-child { grid-column: 1 / -1; max-width: 64rem; }
+article > :first-child { margin-top: 0; }
+article > * { margin: 0 0 1.25rem; }
+article a { text-decoration-color: #c92f1c; text-decoration-thickness: 2px; }
+
+article h2, article h3, article h4 { scroll-margin-top: 1.5rem; line-height: 1.35; }
+article h2 { margin-top: 4.5rem; font-size: clamp(1.875rem, 3vw, 2.75rem); }
+article h3 { margin-top: 3rem; font: 600 1.375rem/1.45 var(--sans); }
+article h4 { margin-top: 2rem; font-size: 1.125rem; }
+article :is(h2, h3, h4) a { text-decoration: none; }
+article :is(h2, h3, h4) a:hover { text-decoration: underline; }
+
+article ul { padding-left: 1.4rem; list-style: disc; }
+article ol { padding-left: 1.6rem; }
+article li { margin: 0.3rem 0; }
+article li::marker { color: #c92f1c; }
+article hr { height: 0; border: 0; }
+article blockquote { padding: 1rem 1.25rem; background: #d9dbd7; }
+article blockquote > :last-child { margin: 0; }
+article img { max-width: 100%; }
+
+code, pre { font-family: "Cascadia Code", Consolas, "Malgun Gothic", "Apple SD Gothic Neo", monospace; font-variant-ligatures: none; }
+article code { padding: 0.1em 0.35em; background: #d5d7d3; font-size: 0.875em; }
+
+article .highlight pre { margin: 0; }
+
+article pre {
+  padding: 1.25rem 1.5rem;
+  overflow-x: auto;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+article pre code { padding: 0; background: none; font-size: inherit; }
+
+.pl-c { color: #a3a69f; }
+.pl-k { color: #ff8b74; }
+.pl-s, .pl-pds { color: #b9d59a; }
+.pl-c1 { color: #f0c36d; }
+.pl-e, .pl-en, .pl-ent { color: #9cc9e8; }
+
+.table { overflow-x: auto; }
+article table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; line-height: 1.6; }
+article th { border-bottom: 2px solid var(--ink); text-align: left; white-space: nowrap; }
+article td { border-bottom: 1px solid #b9bcb6; vertical-align: top; }
+article :is(th, td) { min-width: 6rem; padding: 0.6rem 1.25rem 0.6rem 0; }
+
+@media (max-width: 1000px) {
+  .doc-header::before { left: 0; background-size: auto 130%; opacity: 0.25; }
+  .doc-header .home { flex-basis: 100%; }
+  .doc { grid-template-columns: minmax(0, 1fr); }
+  .contents { position: static; max-height: 45vh; border-bottom: 2px solid var(--ink); }
+
+  article :is(table, tbody, tr, td) { display: block; }
+  article thead { display: none; }
+  article tr { padding: 0.75rem 0; border-bottom: 1px solid #b9bcb6; }
+  article td { padding: 0.15rem 0; border: 0; }
+  article td:empty { display: none; }
+  article td:not(:first-child)::before { content: attr(data-label) " "; color: #565a54; font-size: 0.875rem; }
+}

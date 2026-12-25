@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://utteranc.es; frame-src https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="{{title}}: {{summary}}">
+  <link rel="canonical" href="https://kamael-401.github.io/S8ModManagerDeveloper/docs/{{slug}}.html">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Song+Myung&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../doc.css">
+  <title>{{title}} | 모드매니저 개발자 포털</title>
+</head>
+<body>
+  <a class="skip" href="#body">본문으로 건너뛰기</a>
+
+  <header class="doc-header">
+    <nav aria-label="문서">
+      <a class="home" href="../">모드매니저 개발자 포털</a>
+{{links}}
+    </nav>
+    <p>{{kind}}</p>
+    <h1>{{title}}</h1>
+    <p>{{summary}}</p>
+  </header>
+
+  <main>
+    <div class="doc">
+      {{contents}}
+      <article id="body">
+{{body}}
+      </article>
+    </div>
+
+    <section id="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">대화</h2>
+      <div>
+        <p>이 문서에 관한 질문과 의견을 남기는 곳입니다. 댓글은 깃허브 이슈에 저장되며 <strong>누구나 볼 수 있습니다.</strong></p>
+        <script src="https://utteranc.es/client.js"
+          data-repo="KamaeL-401/S8ModManagerDeveloper"
+          data-issue-term="문서 대화: {{title}}"
+          data-theme="github-dark"
+          crossorigin="anonymous"
+          async></script>
+        <noscript><p>댓글을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        <p class="fallback">댓글 창이 보이지 않으면 <a href="https://github.com/KamaeL-401/S8ModManagerDeveloper/issues">깃허브 이슈</a>에서 이어 갈 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

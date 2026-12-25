@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src https://utteranc.es; frame-src https://utteranc.es; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="기재 효과 만들기: 설치부터 첫 효과까지">
+  <link rel="canonical" href="https://kamael-401.github.io/S8ModManagerDeveloper/docs/lua-trait-effects.html">
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&amp;family=Song+Myung&amp;display=swap">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../doc.css">
+  <title>기재 효과 만들기 | 모드매니저 개발자 포털</title>
+</head>
+<body>
+  <a class="skip" href="#body">본문으로 건너뛰기</a>
+
+  <header class="doc-header">
+    <nav aria-label="문서">
+      <a class="home" href="../">모드매니저 개발자 포털</a>
+      <a href="mod-authoring.html">모드 제작 안내</a>
+      <a href="lua-trait-effects.html" aria-current=page>기재 효과 만들기</a>
+      <a href="lua-api.html">API 사전</a>
+      <a href="lua-trait-examples.html">기재 효과 예제 모음</a>
+      <a href="chronicle-authoring.html">연의전 작성</a>
+      <a href="mod-api-23.html">API 전체 사양</a>
+    </nav>
+    <p>Lua</p>
+    <h1>기재 효과 만들기</h1>
+    <p>설치부터 첫 효과까지</p>
+  </header>
+
+  <main>
+    <div class="doc">
+      <nav class="contents" aria-label="이 문서의 목차"><ul><li><a href="#1-기재-효과란">1. 기재 효과란?</a></li><li><a href="#2-설치하기">2. 설치하기</a><ul><li><a href="#2-1-net-10-desktop-runtime-windows-x64-설치">2-1. .NET 10 Desktop Runtime (Windows x64) 설치</a></li><li><a href="#2-2-모드-매니저와-모드-넣기">2-2. 모드 매니저와 모드 넣기</a></li></ul></li><li><a href="#3-새-효과-만들기-s8lua-effectmainlua-끝에-이어-쓰기">3. 새 효과 만들기: s8.lua-effect\main.lua 끝에 이어 쓰기</a><ul><li><a href="#3-1-파일-열기">3-1. 파일 열기</a></li><li><a href="#3-2-맨-끝에-내-구역-표시하고-효과-붙여-넣기">3-2. 맨 끝에 내 구역 표시하고 효과 붙여 넣기</a></li><li><a href="#3-3-저장하고-확인">3-3. 저장하고 확인</a></li><li><a href="#3-4-업데이트할-때-내-효과-지키기">3-4. 업데이트할 때 내 효과 지키기</a></li><li><a href="#선택-따로-모드로-만들기">(선택) 따로 모드로 만들기</a></li></ul></li><li><a href="#4-효과가-걸리는-시점과-쓸-수-있는-값">4. 효과가 걸리는 시점과 쓸 수 있는 값</a><ul><li><a href="#4-1-시점-함수-한눈에-보기">4-1. 시점 함수 한눈에 보기</a></li><li><a href="#4-2-전투-턴-함수-turn_start-unit_action_end-turn_end">4-2. 전투 턴 함수 (turn_start, unit_action_end, turn_end)</a></li><li><a href="#4-3-전투-수치-battle_stat">4-3. 전투 수치 battle_stat
+</a></li><li><a href="#4-4-전법-함수">4-4. 전법 함수</a></li><li><a href="#4-5-내정-함수">4-5. 내정 함수</a></li><li><a href="#4-6-그-밖에-쓸-수-있는-것">4-6. 그 밖에 쓸 수 있는 것</a></li></ul></li><li><a href="#5-기재-편집기로-효과-넣기">5. 기재 편집기로 효과 넣기</a></li><li><a href="#6-설명서에-수록한-기재-효과-예제">6. 설명서에 수록한 기재 효과 예제</a></li><li><a href="#7-통합치트와-기재-공유하기">7. 통합치트와 기재 공유하기</a></li><li><a href="#8-고치고-확인하기">8. 고치고 확인하기</a></li><li><a href="#9-자주-묻는-문제">9. 자주 묻는 문제</a></li><li><a href="#10-ai에게-부탁하는-법">10. AI에게 부탁하는 법</a></li></ul></nav>
+      <article id="body">
+
+<blockquote>
+<p>모드 매니저 · 기재 편집기 · Lua 효과 모드 사용 안내 (작성: 여름의 미사곡)</p>
+</blockquote>
+<p>이 글 하나에 기재 효과를 만드는 데 필요한 것을 모두 담았습니다. 모든 이름의 전체 목록은 함께 올린 <strong>「Lua API 사전」</strong> 에 있습니다.
+코드를 잘 몰라도 괜찮습니다. <strong>이 글 전체를 복사해서 ChatGPT, Claude 같은 AI에게 붙여 넣고 "이런 기재 효과를 만들어 줘" 라고 부탁하면</strong> 바로 쓸 수 있는 코드가 나오도록 썼습니다(맨 아래 10절 참고).</p>
+<hr>
+<h2 id="1-기재-효과란"><a href="#1-기재-효과란">1. 기재 효과란?</a></h2>
+<p>게임의 기재(특기)에는 효과를 넣는 <strong>칸이 6개</strong> 있습니다. 원래 게임은 정해진 효과만 넣을 수 있지만, 이 모드를 쓰면 <strong>Lua 라는 간단한 스크립트로 새 효과를 직접 만들어</strong> 칸에 넣을 수 있습니다.</p>
+<p>흐름은 세 단계입니다.</p>
+<ol>
+<li>
+<code>s8.lua-effect\main.lua</code> 맨 끝에 효과를 <strong>한 번 정의</strong>합니다. ("턴이 끝나면 부상병을 X% 회복한다")</li>
+<li>게임 안 <strong>기재 편집기</strong>에서 어느 기재의 몇 번째 칸에, 값을 얼마로 넣을지 고릅니다. ("기재 77번 1칸에 30")</li>
+<li>게임을 하면 그 기재를 가진 무장에게 효과가 걸립니다.</li>
+</ol>
+<p>한 효과를 여러 기재에 서로 다른 값으로 넣을 수도 있습니다.</p>
+<hr>
+<h2 id="2-설치하기"><a href="#2-설치하기">2. 설치하기</a></h2>
+<h3 id="2-1-net-10-desktop-runtime-windows-x64-설치"><a href="#2-1-net-10-desktop-runtime-windows-x64-설치">2-1. .NET 10 Desktop Runtime (Windows x64) 설치</a></h3>
+<p>**.NET 10 Desktop Runtime (Windows x64)**을 한 번 설치하면 모드매니저와 풍운 에디터에서 함께 사용합니다. 이미 설치했다면 이 단계는 건너뜁니다.</p>
+<p><strong>방법 A. 내려받아 설치 (쉬움)</strong></p>
+<ol>
+<li>공식 내려받기 주소로 갑니다: <a href="https://dotnet.microsoft.com/download/dotnet/10.0" rel="nofollow">https://dotnet.microsoft.com/download/dotnet/10.0</a>
+</li>
+<li>
+<strong>.NET Desktop Runtime 10.0.x</strong>에서 Windows 행의 <strong>x64</strong> 설치 관리자를 선택합니다.</li>
+<li>받은 <code>windowsdesktop-runtime-10.0.x-win-x64.exe</code>를 실행해 설치합니다.</li>
+</ol>
+<p><strong>방법 B. 명령어 한 줄 (윈도 10·11)</strong></p>
+<p>시작 메뉴에서 "터미널" 또는 "PowerShell" 을 열고 붙여 넣습니다.</p>
+<div class="highlight highlight-source-shell"><pre tabindex="0">winget install --id Microsoft.DotNet.DesktopRuntime.10 --exact --architecture x64</pre></div>
+<p><strong>설치 확인</strong></p>
+<p>같은 창에서 아래를 실행해 <code>Microsoft.WindowsDesktop.App 10.0.</code>으로 시작하는 줄이 보이면 됩니다.</p>
+<div class="highlight highlight-source-shell"><pre tabindex="0">dotnet --list-runtimes</pre></div>
+<h3 id="2-2-모드-매니저와-모드-넣기"><a href="#2-2-모드-매니저와-모드-넣기">2-2. 모드 매니저와 모드 넣기</a></h3>
+<p>배포 글의 압축 파일을 <strong>게임 폴더</strong>에 풉니다. 스팀 기본 설치라면 게임 폴더는 보통 여기입니다.</p>
+<pre lang="text"><code>C:\Program Files (x86)\Steam\steamapps\common\SAN8R
+</code></pre>
+<p>(스팀 → 라이브러리에서 게임 우클릭 → 관리 → 로컬 파일 보기 로도 열 수 있습니다.)</p>
+<p>다 풀고 나면 이렇게 됩니다.</p>
+<pre lang="text"><code>SAN8R\
+  SAN8RPK.exe
+  (모드 매니저 파일들)
+  scripts\mods\
+    s8.manager\       ← 모드 관리 (매니저 압축에 포함)
+    s8.editors\       ← 기재·보주 편집기
+    s8.lua-effect\    ← 직접 작성한 기재 효과와 노드 저장 위치
+</code></pre>
+<p>게임을 켜고 설정의 <strong>"모드" 탭</strong>에서 세 모드가 켜져 있는지 확인하세요.</p>
+<blockquote>
+<p>시험용 효과는 <a href="lua-trait-examples.html">예제 모음</a>으로 옮겼습니다. 새로 설치하면 효과 목록은 비어 있습니다. 기존에 만든 노드가 있으면 <code>main.lua</code>를 보존하세요.</p>
+</blockquote>
+<hr>
+<h2 id="3-새-효과-만들기-s8lua-effectmainlua-끝에-이어-쓰기"><a href="#3-새-효과-만들기-s8lua-effectmainlua-끝에-이어-쓰기">3. 새 효과 만들기: <code>s8.lua-effect\main.lua</code> 끝에 이어 쓰기</a></h2>
+<p>풍운 에디터의 <strong>루아 효과 제작</strong>에서 노드를 연결해 저장하거나 <code>s8.lua-effect\main.lua</code>에 효과를 직접 작성하세요.</p>
+<h3 id="3-1-파일-열기"><a href="#3-1-파일-열기">3-1. 파일 열기</a></h3>
+<pre lang="text"><code>SAN8R\scripts\mods\s8.lua-effect\main.lua
+</code></pre>
+<p>메모장이나 VS Code 로 엽니다. <strong>저장할 때 인코딩은 UTF-8</strong> 로 하세요(메모장: "다른 이름으로 저장" → 인코딩 UTF-8). 한글이 깨지지 않습니다.</p>
+<blockquote>
+<p><strong>먼저 백업:</strong> 손대기 전에 <code>main.lua</code> 를 <code>main.lua.원본</code> 으로 복사해 두세요.</p>
+</blockquote>
+<h3 id="3-2-맨-끝에-내-구역-표시하고-효과-붙여-넣기"><a href="#3-2-맨-끝에-내-구역-표시하고-효과-붙여-넣기">3-2. 맨 끝에 내 구역 표시하고 효과 붙여 넣기</a></h3>
+<p>파일 <strong>맨 아래</strong>로 가서, 아래처럼 구분선을 하나 두고 그 밑에 내 효과를 씁니다. 위쪽 기존 코드는 고치지 마세요.</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c"><span class="pl-c">--</span> ===== 내가 추가한 효과 (여기부터) =====</span>
+
+<span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>부상병 회복2<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.wounded-recovery<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>턴이 끝날 때 부상병의 {value}%를 회복한다, 단 최대 3000<span class="pl-pds">"</span></span>,
+
+  <span class="pl-en">turn_end</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">if</span> <span class="pl-en">unit</span>:<span class="pl-c1">heal</span>(<span class="pl-smi">unit</span>.<span class="pl-e">wounded</span> <span class="pl-k">*</span> <span class="pl-smi">value</span> <span class="pl-k">/</span> <span class="pl-c1">100</span>, <span class="pl-c1">3000</span>) <span class="pl-k">&gt;</span> <span class="pl-c1">0</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>부상병을 치료하라!<span class="pl-pds">"</span></span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>줄</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="줄"><code>effect "부상병 회복2"</code></td>
+<td data-label="뜻">편집기에 보일 효과 이름. 다른 효과와 <strong>이름이 겹치지 않게</strong>
+</td>
+</tr>
+<tr>
+<td data-label="줄"><code>id</code></td>
+<td data-label="뜻">효과의 고유 이름. <strong><code>s8.lua-effect.user.영문이름</code></strong> 꼴로 짓고, 정한 뒤에는 바꾸지 마세요</td>
+</tr>
+<tr>
+<td data-label="줄"><code>description</code></td>
+<td data-label="뜻">편집기에 보일 설명. <code>{value}</code> 는 칸에 넣은 값, <code>{param}</code> 은 보조값으로 바뀝니다</td>
+</tr>
+<tr>
+<td data-label="줄"><code>turn_end = function(unit, value) ... end</code></td>
+<td data-label="뜻">언제, 무엇을 할지. 여기서는 "전투 턴이 끝날 때"</td>
+</tr>
+<tr>
+<td data-label="줄"><code>return "부상병을 치료하라!"</code></td>
+<td data-label="뜻">고유 기재라면 이 글이 부대 대사로 뜹니다</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>직접 만든 효과에는 고유한 식별자를 지정하세요. 이름을 바꿔도 식별자가 같으면 기존 배정이 유지됩니다.</li>
+<li>
+<strong><code>id</code> 를 생략하거나 바꾸면</strong> 기재에 넣어 둔 효과가 끊깁니다.</li>
+<li>효과는 몇 개든 <code>effect "..." { ... }</code> 를 이어서 쓰면 됩니다.</li>
+<li>
+<a href="lua-trait-examples.html">예제 모음</a>에서 비슷한 효과를 찾아 필요한 부분만 참고하세요.</li>
+</ul>
+<h3 id="3-3-저장하고-확인"><a href="#3-3-저장하고-확인">3-3. 저장하고 확인</a></h3>
+<p>저장 → 게임을 다시 켜거나(개발 모드면 그대로) → 기재 편집기 효과 목록에 새 효과가 보이면 성공입니다. 안 보이면 같은 폴더의 <code>lua.log</code> 를 보세요(8절).</p>
+<h3 id="3-4-업데이트할-때-내-효과-지키기"><a href="#3-4-업데이트할-때-내-효과-지키기">3-4. 업데이트할 때 내 효과 지키기</a></h3>
+<p><code>s8.lua-effect</code> 새 버전을 받으면 <code>main.lua</code> 가 덮어써집니다. 그래서:</p>
+<ol>
+<li>업데이트 <strong>전에</strong> 내 구역(<code>-- ===== 내가 추가한 효과 =====</code> 아래)을 따로 복사해 둡니다.</li>
+<li>새 버전을 깐 뒤, 새 <code>main.lua</code> 맨 끝에 다시 붙여 넣습니다.</li>
+</ol>
+<p><code>id</code> 를 그대로 두었다면 기재에 넣어 둔 연결은 그대로 이어집니다.</p>
+<h3 id="선택-따로-모드로-만들기"><a href="#선택-따로-모드로-만들기">(선택) 따로 모드로 만들기</a></h3>
+<p>내 효과를 <strong>다른 사람에게 따로 배포</strong>하고 싶을 때만 별도 모드로 만듭니다.</p>
+<ol>
+<li>
+<code>scripts\mods\</code> 에 새 폴더(예: <code>my.effects</code>)를 만듭니다. Lua 실행 파일은 모드매니저 1.2.62부터 함께 제공하므로 복사하지 않습니다.</li>
+<li>
+<code>mod.json</code> 을 만듭니다. <code>id</code>·<code>name</code> 만 바꾸고, <code>version</code> 은 <strong>반드시 숫자 세 개</strong>(<code>0.1.0</code>)로 씁니다.</li>
+</ol>
+<div class="highlight highlight-source-json"><pre tabindex="0">{
+  <span class="pl-ent">"id"</span>: <span class="pl-s"><span class="pl-pds">"</span>my.effects<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"name"</span>: <span class="pl-s"><span class="pl-pds">"</span>내 기재 효과<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"version"</span>: <span class="pl-s"><span class="pl-pds">"</span>0.1.0<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"apiVersion"</span>: <span class="pl-c1">23</span>,
+  <span class="pl-ent">"runtime"</span>: <span class="pl-s"><span class="pl-pds">"</span>jit<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"entry"</span>: <span class="pl-s"><span class="pl-pds">"</span>S8.LuaHost.dll<span class="pl-pds">"</span></span>,
+  <span class="pl-ent">"type"</span>: <span class="pl-s"><span class="pl-pds">"</span>S8.LuaHost.LuaMod<span class="pl-pds">"</span></span>
+}</pre></div>
+<ol start="3">
+<li>같은 폴더에 <code>main.lua</code> 를 만들고 효과를 씁니다. <code>id</code> 는 <code>my.effects.영문이름</code> 꼴로 짓습니다.</li>
+</ol>
+<hr>
+<h2 id="4-효과가-걸리는-시점과-쓸-수-있는-값"><a href="#4-효과가-걸리는-시점과-쓸-수-있는-값">4. 효과가 걸리는 시점과 쓸 수 있는 값</a></h2>
+<p>효과 하나에 아래 <strong>시점 함수</strong> 중 필요한 것을 하나 이상 넣습니다. 함수는 모두 <code>function(대상, value, e)</code> 꼴로 값을 받습니다.</p>
+<ul>
+<li>
+<code>value</code> : 기재 칸에 넣은 값</li>
+<li>
+<code>e.param</code> : 기재 칸에 넣은 보조값. <strong>전투 판정 함수(<code>battle_stat</code>, <code>tactic_*</code>)에만</strong> 들어오고, 안 넣었으면 <code>nil</code>
+</li>
+<li>
+<code>e.id</code> : 효과를 발동한 기재 번호</li>
+</ul>
+<h3 id="4-1-시점-함수-한눈에-보기"><a href="#4-1-시점-함수-한눈에-보기">4-1. 시점 함수 한눈에 보기</a></h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>함수</th>
+<th>언제 불리나</th>
+<th>무엇을 돌려주나</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="함수"><code>turn_start</code></td>
+<td data-label="언제 불리나">전투 턴 시작, 효과를 가진 부대마다</td>
+<td data-label="무엇을 돌려주나">글 → 부대 대사</td>
+</tr>
+<tr>
+<td data-label="함수"><code>unit_action_end</code></td>
+<td data-label="언제 불리나">부대 행동이 끝났을 때</td>
+<td data-label="무엇을 돌려주나">글 → 부대 대사</td>
+</tr>
+<tr>
+<td data-label="함수"><code>turn_end</code></td>
+<td data-label="언제 불리나">전체 행동이 끝났을 때</td>
+<td data-label="무엇을 돌려주나">글 → 부대 대사</td>
+</tr>
+<tr>
+<td data-label="함수"><code>battle_stat</code></td>
+<td data-label="언제 불리나">공격력·방어력·이동·선공 등 <strong>전투 수치를 계산할 때</strong>
+</td>
+<td data-label="무엇을 돌려주나">더할 수, 또는 <code>true</code>/<code>false</code> (4-3)</td>
+</tr>
+<tr>
+<td data-label="함수"><code>tactic_receive</code></td>
+<td data-label="언제 불리나">회복·상태이상 해제·전의 전법을 받기 직전</td>
+<td data-label="무엇을 돌려주나">
+<code>false</code> 면 받지 않음</td>
+</tr>
+<tr>
+<td data-label="함수"><code>tactic_uses</code></td>
+<td data-label="언제 불리나">부대의 전법 목록을 만들 때</td>
+<td data-label="무엇을 돌려주나">사용 횟수 (4-4)</td>
+</tr>
+<tr>
+<td data-label="함수"><code>tactic_environment</code></td>
+<td data-label="언제 불리나">전법의 지형·날씨 제약 판정</td>
+<td data-label="무엇을 돌려주나">
+<code>true</code> 면 제약 해제</td>
+</tr>
+<tr>
+<td data-label="함수"><code>tactic_area</code></td>
+<td data-label="언제 불리나">전법의 효과 범위를 정할 때</td>
+<td data-label="무엇을 돌려주나">
+<code>"through_target"</code> 또는 <code>"around_target"</code>
+</td>
+</tr>
+<tr>
+<td data-label="함수"><code>month_changed</code></td>
+<td data-label="언제 불리나">달이 바뀔 때, 효과를 가진 무장마다</td>
+<td data-label="무엇을 돌려주나">글 → 기재 발동 화면 대사</td>
+</tr>
+<tr>
+<td data-label="함수"><code>city_income</code></td>
+<td data-label="언제 불리나">도시 수입·지출 계산 직후</td>
+<td data-label="무엇을 돌려주나">새 수입 값 (4-5)</td>
+</tr>
+<tr>
+<td data-label="함수"><code>scheme</code></td>
+<td data-label="언제 불리나">계략(파괴·선동)이 도시 값을 깎기 직전</td>
+<td data-label="무엇을 돌려주나">더 깎을 양</td>
+</tr>
+<tr>
+<td data-label="함수"><code>inspection_cost</code></td>
+<td data-label="언제 불리나">견문 행동력 계산</td>
+<td data-label="무엇을 돌려주나">비용에 더할 수</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="4-2-전투-턴-함수-turn_start-unit_action_end-turn_end"><a href="#4-2-전투-턴-함수-turn_start-unit_action_end-turn_end">4-2. 전투 턴 함수 (<code>turn_start</code>, <code>unit_action_end</code>, <code>turn_end</code>)</a></h3>
+<p><code>function(unit, value, e)</code> 를 받습니다.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="값">
+<code>unit.soldiers</code>, <code>unit.capacity</code>
+</td>
+<td data-label="뜻">지금 병력, 최대 병력</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit.wounded</code></td>
+<td data-label="뜻">최대 병력 − 지금 병력 (전멸했으면 0)</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit:heal(양[, 상한])</code></td>
+<td data-label="뜻">병력 회복. 실제로 회복한 양을 돌려줌</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit:restore_soldiers(양)</code></td>
+<td data-label="뜻">병력 회복(정수, 상한 없음)</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit.morale</code></td>
+<td data-label="뜻">전의</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit:add_morale(n)</code></td>
+<td data-label="뜻">전의를 n 만큼 바꿈(음수면 깎음). 게임 연출도 같이 뜸</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit.defending</code></td>
+<td data-label="뜻">수비측이면 참</td>
+</tr>
+<tr>
+<td data-label="값">
+<code>unit.x</code>, <code>unit.y</code>
+</td>
+<td data-label="뜻">전장 칸의 열, 행</td>
+</tr>
+<tr>
+<td data-label="값"><code>unit.destroyed</code></td>
+<td data-label="뜻">
+<code>unit_action_end</code> 에서는 이번 행동으로 격파한 적 부대 수</td>
+</tr>
+<tr>
+<td data-label="값"><code>battle.units()</code></td>
+<td data-label="뜻">전투의 모든 부대 목록. 각각 <code>soldiers</code>, <code>capacity</code>, <code>morale</code>, <code>defending</code>, <code>ally</code>(같은 편), <code>self</code>, <code>distance</code>(이 부대로부터 칸 거리), <code>u:add_morale(n)</code>
+</td>
+</tr>
+</tbody>
+</table></div>
+<p>예: 턴 시작마다 주변 2칸 안 아군 전의 +value</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>격려<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.cheer<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>턴 시작 시 2칸 안 아군 전의 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">turn_start</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">unit</span>, <span class="pl-smi">value</span>)
+    <span class="pl-k">for</span> <span class="pl-smi">_</span>, <span class="pl-smi">u</span> <span class="pl-k">in</span> <span class="pl-c1">ipairs</span>(<span class="pl-smi">battle</span>.<span class="pl-c1">units</span>()) <span class="pl-k">do</span>
+      <span class="pl-k">if</span> <span class="pl-smi">u</span>.<span class="pl-e">ally</span> <span class="pl-k">and</span> <span class="pl-k">not</span> <span class="pl-smi">u</span>.<span class="pl-e">self</span> <span class="pl-k">and</span> <span class="pl-smi">u</span>.<span class="pl-e">distance</span> <span class="pl-k">&lt;=</span> <span class="pl-c1">2</span> <span class="pl-k">then</span> <span class="pl-en">u</span>:<span class="pl-c1">add_morale</span>(<span class="pl-smi">value</span>) <span class="pl-k">end</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<h3 id="4-3-전투-수치-battle_stat"><a href="#4-3-전투-수치-battle_stat">4-3. 전투 수치 <code>battle_stat</code>
+</a></h3>
+<p><code>function(officer, value, e)</code> 를 받습니다. <strong><code>e.kind</code> 로 지금 무엇을 계산하는지 구분</strong>하고, 맞는 경우에만 값을 돌려줍니다. 아무것도 안 돌려주면(<code>nil</code>) 그대로입니다.</p>
+<p>공통으로 들어 있는 값:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>값</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="값"><code>e.amount</code></td>
+<td data-label="뜻">게임이 계산한 원래 값</td>
+</tr>
+<tr>
+<td data-label="값">
+<code>e.morale</code>, <code>e.soldiers</code>, <code>e.capacity</code>
+</td>
+<td data-label="뜻">내 부대 전의, 병력, 최대 병력</td>
+</tr>
+<tr>
+<td data-label="값"><code>e.defending</code></td>
+<td data-label="뜻">내가 수비측인가</td>
+</tr>
+<tr>
+<td data-label="값"><code>e.opponent</code></td>
+<td data-label="뜻">상대 부대 (<code>morale</code>, <code>soldiers</code>, <code>capacity</code>, <code>defending</code>, <code>terrain</code>, <code>troop</code>, <code>officers</code>). <code>e.opponent.officers[1]</code> 이 대장이며 <code>strength</code> 같은 능력치를 읽을 수 있음. 상대가 없는 계산이면 <code>nil</code>
+</td>
+</tr>
+<tr>
+<td data-label="값"><code>e.terrain</code></td>
+<td data-label="뜻">내 칸 지형(칸 값 그대로): 11 강 12 호수 16 도하구 확인, 나머지 미확인. 게임 효과 185번 번호와 다름</td>
+</tr>
+<tr>
+<td data-label="값"><code>e.troop</code></td>
+<td data-label="뜻">병종: 1–4 보병, 5–8 기병, 9–12 궁병, 13–16 함선</td>
+</tr>
+<tr>
+<td data-label="값">
+<code>e.tactic</code>, <code>e.tactic_kind</code>
+</td>
+<td data-label="뜻">이번 공격의 전법 번호와 계통(1 보병 2 기병 3 궁병 4 함선 5 군략 6 보조 7 둔갑 8 병기). 일반 공격이면 0</td>
+</tr>
+<tr>
+<td data-label="값">
+<code>e.allies</code>, <code>e.enemies</code>
+</td>
+<td data-label="뜻">살아 있는 아군(나 포함)·적군 부대 수</td>
+</tr>
+<tr>
+<td data-label="값"><code>e.weather</code></td>
+<td data-label="뜻">0 맑음 1 흐림 2 비 3 호우 4 눈</td>
+</tr>
+<tr>
+<td data-label="값">
+<code>e.wind</code>, <code>e.wind_direction</code>
+</td>
+<td data-label="뜻">바람 세기 0–3, 풍향 0 북 1 북동 2 남동 3 남 4 남서 5 북서</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>e.kind</code> 종류:</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th><code>e.kind</code></th>
+<th>무엇</th>
+<th>돌려줄 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="e.kind">
+<code>"attack"</code>, <code>"defense"</code>
+</td>
+<td data-label="무엇">공격력, 방어력</td>
+<td data-label="돌려줄 것">더할 수 (음수면 깎음)</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"move"</code></td>
+<td data-label="무엇">이동 범위 (<code>e.amount</code> 이동 예산 60, <code>e.step_cost</code> 평지 한 칸 비용)</td>
+<td data-label="돌려줄 것">예산에 더할 수</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"move_cost"</code></td>
+<td data-label="무엇">칸 이동 비용 (<code>e.destination_terrain</code> 가려는 칸 지형)</td>
+<td data-label="돌려줄 것">비용에 더할 수</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"initiative"</code></td>
+<td data-label="무엇">선공치(행동 순서)</td>
+<td data-label="돌려줄 것">더할 수</td>
+</tr>
+<tr>
+<td data-label="e.kind">
+<code>"nearby_attack"</code>, <code>"nearby_defense"</code>
+</td>
+<td data-label="무엇">인접한 다른 부대의 공격·방어 (<code>e.opponent</code> 가 보정을 받을 부대)</td>
+<td data-label="돌려줄 것">더할 수</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"daily_recovery"</code></td>
+<td data-label="무엇">하루치 자연 회복</td>
+<td data-label="돌려줄 것">회복할 병력</td>
+</tr>
+<tr>
+<td data-label="e.kind">
+<code>"burn_damage"</code>, <code>"burn_morale"</code>
+</td>
+<td data-label="무엇">염상(불)으로 잃는 병력·전의</td>
+<td data-label="돌려줄 것">더할 수, <code>false</code> 면 막음</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_hit"</code></td>
+<td data-label="무엇">전법이 불붙을 수 있는 칸에 명중</td>
+<td data-label="돌려줄 것">
+<code>"ignite"</code> 면 불 붙임</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_range"</code></td>
+<td data-label="무엇">전법 최대 사거리</td>
+<td data-label="돌려줄 것">더할 칸 수</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_immunity"</code></td>
+<td data-label="무엇">상대 기재가 내 전법을 무효화할 때</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 무효 판정 넘김</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_equipment"</code></td>
+<td data-label="무엇">편성 안 된 병기 전법</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 1회로 추가</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_grant"</code></td>
+<td data-label="무엇">목록에 없는 일반 전법</td>
+<td data-label="돌려줄 것">양수면 그 횟수로 추가</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_deployment"</code></td>
+<td data-label="무엇">병종·함선·육상/수상 제한에 막힘 (<code>e.condition</code> 3 병종, 4 함선 종류, 6 배치)</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 제한 건너뜀</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_self_target"</code></td>
+<td data-label="무엇">아군 대상 전법의 최소 사거리</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 0 (자기 자신에게 사용)</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_siege_unit_power"</code></td>
+<td data-label="무엇">병기 전법의 부대 대상 위력</td>
+<td data-label="돌려줄 것">더할 수</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"tactic_extinguish"</code></td>
+<td data-label="무엇">상태이상 해제 범위의 아군 칸</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 불과 염상을 끔</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"status_chance"</code></td>
+<td data-label="무엇">상태이상 확률 (<code>e.status</code> 번호, <code>e.ambush</code> 복병이면 참)</td>
+<td data-label="돌려줄 것">확률에 더할 수 (0–100으로 잘림)</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"status_receive"</code></td>
+<td data-label="무엇">내가 공황·저지·혼란을 받을 때 (<code>e.source</code> 는 <code>"direct"</code>, <code>"trap"</code>, <code>"self_triggered"</code>, <code>"battle_event"</code>)</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 막음</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"normal_attack_range"</code></td>
+<td data-label="무엇">근접 일반 공격 사거리</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 두 칸 공격</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"repeat_attack"</code></td>
+<td data-label="무엇">공격·전법 실행 직후</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 한 번 더 공격</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"ambush_detection"</code></td>
+<td data-label="무엇">내 복병이 간파당함</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 그래도 실행</td>
+</tr>
+<tr>
+<td data-label="e.kind">
+<code>"trap_preview"</code>, <code>"trap_detection"</code>, <code>"trap_morale"</code>
+</td>
+<td data-label="무엇">함정 판정 (수비측 총대장·참군만)</td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 무시 / 전의 감소에 더할 수</td>
+</tr>
+</tbody>
+</table></div>
+<p>대사 붙이기: 고유 기재는 <code>return 30, "가라!"</code> 처럼 두 번째 값에 대사를, <code>return true, "대사", "배지 문구"</code> 처럼 세 번째 값에 효과 문구를 줄 수 있습니다.</p>
+<p>예: 산·삼림·암석에서 공격력 +value</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>산악전<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.mountain-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>산지, 삼림, 암석에서 공격력 {value} 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> (<span class="pl-smi">e</span>.<span class="pl-e">terrain</span> <span class="pl-k">==</span> <span class="pl-c1">5</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">terrain</span> <span class="pl-k">==</span> <span class="pl-c1">7</span> <span class="pl-k">or</span> <span class="pl-smi">e</span>.<span class="pl-e">terrain</span> <span class="pl-k">==</span> <span class="pl-c1">12</span>) <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-smi">value</span>
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<p>예: 보조값(<code>param</code>)을 조건으로 쓰기</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>고양 공격<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.high-morale-attack<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전의 {param} 이상이면 공격력 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">battle_stat</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>attack<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">morale</span> <span class="pl-k">&gt;=</span> (<span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">or</span> <span class="pl-c1">90</span>) <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<blockquote>
+<p><code>battle_stat</code> 은 공격 전 예상 화면과 AI 판단에서도 <strong>아주 자주</strong> 불립니다. 계산만 가볍게 하고, 여기서 값을 바꾸거나 로그를 많이 남기지 마세요.</p>
+</blockquote>
+<h3 id="4-4-전법-함수"><a href="#4-4-전법-함수">4-4. 전법 함수</a></h3>
+<ul>
+<li>
+<code>tactic_uses(officer, value, e)</code> : <code>e.tactic</code> 전법 번호, <code>e.tactic_kind</code> 계통, <code>e.amount</code> 원래 시작 횟수. 숫자를 돌려주면 그 값이 <strong>상한</strong>, <code>return 2, true</code> 면 시작 횟수를 <strong>2로 지정</strong>(늘리기도 가능).</li>
+<li>
+<code>tactic_environment(officer, value, e)</code> : <code>e.condition</code> 지형·날씨 조건 번호(9, 25–29). <code>true</code> 면 그 제약을 풂.</li>
+<li>
+<code>tactic_area(officer, value, e)</code> : <code>e.amount</code> 원래 범위 번호. <code>"through_target"</code> 목표부터 직선 세 칸, <code>"around_target"</code> 목표와 인접 여섯 칸.</li>
+<li>
+<code>tactic_receive(officer, value, e)</code> : <code>e.tactic</code> 받는 전법, <code>e.caster</code> 쓴 부대. <code>false</code> 면 효과를 받지 않음.</li>
+</ul>
+<p>예: 전법 번호 <code>param</code> 의 시작 횟수를 <code>value</code> 회로</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>전법 시작 횟수<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.tactic-uses<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>전법 번호 {param}의 시작 사용 횟수 {value}회<span class="pl-pds">"</span></span>,
+  <span class="pl-en">tactic_uses</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">tactic</span> <span class="pl-k">==</span> <span class="pl-smi">e</span>.<span class="pl-e">param</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-smi">value</span>, <span class="pl-c1">true</span> <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<h3 id="4-5-내정-함수"><a href="#4-5-내정-함수">4-5. 내정 함수</a></h3>
+<p><strong><code>month_changed(officer, value, e)</code></strong> — 달이 바뀔 때.</p>
+<ul>
+<li>
+<code>e.year</code>, <code>e.month</code>, <code>e.role</code>(직책), <code>e.city</code>(소속 도시)</li>
+<li>계절은 1·4·7·10월에 바뀝니다.</li>
+<li>한 무장이 같은 효과를 두 기재로 가져도 한 번만 불립니다.</li>
+</ul>
+<p><strong><code>city_income(officer, value, e)</code></strong> — 도시 수입·지출 계산 직후. <strong>새 값을 돌려줍니다.</strong></p>
+<ul>
+<li>
+<code>e.kind</code> : <code>"gold"</code>, <code>"grain"</code>, <code>"troops"</code> (수입), <code>"salary"</code> (무장 한 명 봉록), <code>"grain_upkeep"</code> (7월 병사 군량)</li>
+<li>
+<code>e.amount</code> : 게임이 계산한 값, <code>e.governor</code> : 태수인가, <code>e.role</code> : 직책 번호(4–6 이 군사)</li>
+<li>같은 효과를 가진 무장이 한 도시에 여럿이면 가장 크게 바꾼 하나만 적용됩니다.</li>
+</ul>
+<p><strong><code>scheme(officer, value, e)</code></strong> — <code>e.kind</code> 는 <code>"sabotage"</code>(파괴) 또는 <code>"incite"</code>(선동), <code>e.amount</code> 깎으려는 양. 더 깎을 양을 돌려줍니다.</p>
+<p><strong><code>inspection_cost(officer, value, e)</code></strong> — <code>e.amount</code> 견문 행동력. 더할 수를 돌려줍니다(음수면 줄임, 최소 0).</p>
+<p><strong>무장 값</strong> (읽고 쓰기): <code>leadership</code> 통솔, <code>strength</code> 무력, <code>intelligence</code> 지력, <code>politics</code> 정치, <code>charm</code> 매력, <code>gold</code>, <code>action_points</code> 행동력, <code>civil_fame</code>, <code>martial_fame</code>, <code>infamy</code>. 읽기만: <code>id</code>.</p>
+<p><strong>도시 값</strong> (읽고 쓰기): <code>gold</code>, <code>grain</code>, <code>troops</code>, <code>development</code> 개발, <code>commerce</code> 상업, <code>defense</code> 방어, <code>technology</code> 기술, <code>revolt</code>, <code>public_order</code> 치안(0–100), <code>harvest</code>(풍작이면 1), <code>development_limit</code>, <code>commerce_limit</code>, <code>defense_limit</code>, <code>troop_limit</code>. 읽기만: <code>id</code>, <code>name</code>, <code>technology_limit</code>, <code>public_order_limit</code>.</p>
+<p>예: 태수일 때 금 수입 +value%</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>재정가<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.treasurer<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>태수일 경우 소속 도시 금 수입 {value}% 증가<span class="pl-pds">"</span></span>,
+  <span class="pl-en">city_income</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">kind</span> <span class="pl-k">==</span> <span class="pl-s"><span class="pl-pds">"</span>gold<span class="pl-pds">" </span></span><span class="pl-k">and</span> <span class="pl-smi">e</span>.<span class="pl-e">governor</span> <span class="pl-k">then</span>
+      <span class="pl-k">return</span> <span class="pl-c1">math.floor</span>(<span class="pl-smi">e</span>.<span class="pl-e">amount</span> <span class="pl-k">*</span> (<span class="pl-c1">100</span> <span class="pl-k">+</span> <span class="pl-smi">value</span>) <span class="pl-k">/</span> <span class="pl-c1">100</span>)
+    <span class="pl-k">end</span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<p>예: 계절마다 소속 도시 상업 +value</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>상업 장려<span class="pl-pds">" </span></span>{
+  <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.season-commerce<span class="pl-pds">"</span></span>,
+  <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>계절마다 소속 도시의 상업 {value} 상승<span class="pl-pds">"</span></span>,
+  <span class="pl-en">month_changed</span> <span class="pl-k">=</span> <span class="pl-k">function</span>(<span class="pl-smi">officer</span>, <span class="pl-smi">value</span>, <span class="pl-smi">e</span>)
+    <span class="pl-k">if</span> <span class="pl-smi">e</span>.<span class="pl-e">month</span> <span class="pl-k">%</span> <span class="pl-c1">3</span> <span class="pl-k">~=</span> <span class="pl-c1">1</span> <span class="pl-k">then</span> <span class="pl-k">return</span> <span class="pl-c1">nil</span> <span class="pl-k">end</span>
+    <span class="pl-k">local</span> <span class="pl-smi">city</span> <span class="pl-k">=</span> <span class="pl-smi">e</span>.<span class="pl-e">city</span>
+    <span class="pl-smi">city</span>.<span class="pl-e">commerce</span> <span class="pl-k">=</span> <span class="pl-c1">math.min</span>(<span class="pl-smi">city</span>.<span class="pl-e">commerce</span> <span class="pl-k">+</span> <span class="pl-smi">value</span>, <span class="pl-smi">city</span>.<span class="pl-e">commerce_limit</span>)
+    <span class="pl-k">return</span> <span class="pl-s"><span class="pl-pds">"</span>장사가 번창하는구나!<span class="pl-pds">"</span></span>
+  <span class="pl-k">end</span>,
+}</pre></div>
+<h3 id="4-6-그-밖에-쓸-수-있는-것"><a href="#4-6-그-밖에-쓸-수-있는-것">4-6. 그 밖에 쓸 수 있는 것</a></h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>이름</th>
+<th>뜻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="이름"><code>log("글")</code></td>
+<td data-label="뜻">모드 폴더의 <code>lua.log</code> 에 한 줄 남김 (확인용)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.player</code></td>
+<td data-label="뜻">플레이어 무장</td>
+</tr>
+<tr>
+<td data-label="이름">
+<code>game.officer(번호)</code>, <code>game.city(번호)</code>
+</td>
+<td data-label="뜻">번호로 무장·도시 얻기</td>
+</tr>
+<tr>
+<td data-label="이름"><code>math.random(n)</code></td>
+<td data-label="뜻">1~n 무작위 수</td>
+</tr>
+</tbody>
+</table></div>
+<p>쓸 수 있는 라이브러리는 기본 함수, <code>string</code>, <code>table</code>, <code>math</code>, <code>bit32</code>, <code>coroutine</code> 입니다. 파일·모듈(<code>io</code>, <code>os</code>, <code>require</code>, <code>load</code>)은 막혀 있습니다.</p>
+<hr>
+<h2 id="5-기재-편집기로-효과-넣기"><a href="#5-기재-편집기로-효과-넣기">5. 기재 편집기로 효과 넣기</a></h2>
+<ol>
+<li>게임을 켜고 기재 편집기를 엽니다.</li>
+<li>기재를 고르고, 효과 칸에 원하는 효과를 고른 뒤 값(필요하면 보조값)을 넣습니다.</li>
+<li>
+<strong>반드시 "결정" 을 누르세요.</strong> 줄을 누르기만 하면 고르기만 되고 저장되지 않습니다.</li>
+</ol>
+<ul>
+<li>기재 하나의 칸은 <strong>6칸</strong>이고, 게임 본래 효과와 Lua 효과가 같은 6칸을 나눠 씁니다.</li>
+<li>통합치트와 공유할 때는 7절의 두 파일을 함께 백업하세요. 단독으로 사용할 때는 <code>scripts\mods\s8.editors\</code>의 <code>san8r_traits_config.json</code>과 <code>san8r_script_traits.json</code>에 저장합니다.</li>
+</ul>
+<hr>
+<h2 id="6-설명서에-수록한-기재-효과-예제"><a href="#6-설명서에-수록한-기재-효과-예제">6. 설명서에 수록한 기재 효과 예제</a></h2>
+<p><a href="lua-trait-examples.html">예제 모음</a>에서 코드를 볼 수 있습니다. 아래 효과는 자동으로 등록되지 않습니다.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>갈래</th>
+<th>효과</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="갈래">전투 수치</td>
+<td data-label="효과">공격력·방어력 증가/감소, 수비측 공격력, 결사 방어, 고양 공격, 약자 공격, 수적 우세 공격, 험지·지형별 공격, 풍력별 공격, 날씨별 방어, 뱃멀미, 궁병계·군략계·불 약점, 선수필승, 오합지졸</td>
+</tr>
+<tr>
+<td data-label="갈래">주변 부대</td>
+<td data-label="효과">전투고양, 전율, 인접 아군·적군 공격/방어, 난폭</td>
+</tr>
+<tr>
+<td data-label="갈래">전의·회복</td>
+<td data-label="효과">부상병 회복, 자연치유, 자신감, 사기발호</td>
+</tr>
+<tr>
+<td data-label="갈래">염상·함정·복병</td>
+<td data-label="효과">염상 피해 증가, 화공대처, 함정술사, 복병습격, 복병 간파 무시</td>
+</tr>
+<tr>
+<td data-label="갈래">전법</td>
+<td data-label="효과">받는 전법 차단, 전법 사용 횟수 제한, 전법 시작 횟수 지정, 지원부대, 선택 전법의 지형·날씨 제약 해제, 지형 제약 해제와 전법 2회, 대군사, 무쌍보병, 불꽃기병, 원격궁병, 군악대, 독설가, 치료술</td>
+</tr>
+<tr>
+<td data-label="갈래">병종·병기</td>
+<td data-label="효과">무신, 육상제독, 육상해병, 총사령관, 연속지휘, 병기 전법 횟수 증가, 파쇄차, 발석차, 투석 사거리</td>
+</tr>
+<tr>
+<td data-label="갈래">상태이상</td>
+<td data-label="효과">침착, 절대침착</td>
+</tr>
+<tr>
+<td data-label="갈래">이동</td>
+<td data-label="효과">험로돌파, 낙마</td>
+</tr>
+<tr>
+<td data-label="갈래">내정</td>
+<td data-label="효과">계절 개발·상업·방어·치안 상승/하락, 풍작기원, 금·군량 수입 증가/감소, 병사 수입 감소, 금·군량 지출 증가/감소, 파괴공작, 견문 행동력 감소</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>s8.lua-effect\main.lua</code> 를 열어 보면 위 효과들이 어떻게 만들어졌는지 그대로 볼 수 있습니다. 새 효과를 만들 때 가장 좋은 참고서입니다. 새 효과는 이 파일 <strong>맨 끝에 이어 쓰면</strong> 됩니다(3절). 위쪽 기존 효과는 고치지 마세요.</p>
+<hr>
+<h2 id="7-통합치트와-기재-공유하기"><a href="#7-통합치트와-기재-공유하기">7. 통합치트와 기재 공유하기</a></h2>
+<p>통합치트 1.15, 1.17 일반판과 1.17 확장판에서 기재·보주 편집기와 루아 효과 모드를 함께 켜세요. 게임 시작 메뉴에 들어가면 통합치트 기재 편집의 효과 목록에 <code>(lua) 전투 선공치 [값] 증가</code>처럼 효과 설명이 표시됩니다. <code>{value}</code>는 <code>[값]</code>, <code>{param}</code>은 <code>[매개변수]</code>로 표시하며 설명이 비어 있으면 효과 제목을 사용합니다. 같은 버전이라도 확인된 파일과 해시가 다른 경우에는 목록을 변경하지 않습니다.</p>
+<p>통합치트와 함께 사용할 때 자연치유(<code>daily_recovery</code>)는 2일차부터 통합치트의 일일 처리 후, <code>turn_start</code> 직전에 계산합니다. 병력이 남아 있고 최대 병력보다 적은 부대만 대상입니다. 전의가 기준 이상이면 최대 병력의 지정 비율만큼 회복하며 최대 병력을 넘지 않습니다. 통합치트 자체 회복 효과를 함께 배정하면 그 효과가 적용된 뒤 남은 빈자리에 루아 회복이 적용됩니다.</p>
+<p>노드로 만든 효과도 직접 작성한 루아와 같은 시점에 호출됩니다. 통합치트와 함께 쓰면 게임이 간파나 면역을 적용하려는 때에 아래 효과를 평가합니다. 통합치트가 이미 무시한 판정은 그대로 유지합니다. 노드에서 0을 반환하면 기존 판정을 유지하고, 0이 아닌 값을 반환하면 해당 판정을 무시합니다.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>효과</th>
+<th>통합치트와 함께 사용할 때의 동작</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="효과">복병 탐지 (<code>ambush_detection</code>)</td>
+<td data-label="통합치트와 함께 사용할 때의 동작">복병의 실행 판정과 미리보기, 성공률 예측에서 상대의 간파를 무시할 수 있습니다.</td>
+</tr>
+<tr>
+<td data-label="효과">전법 면역 (<code>tactic_immunity</code>)</td>
+<td data-label="통합치트와 함께 사용할 때의 동작">특정 전법에 대한 면역이 일치하면 해당 효과만 건너뛰고 나머지 면역을 계속 검사합니다. 전법 계통 전체에 대한 면역은 유지합니다.</td>
+</tr>
+<tr>
+<td data-label="효과">함정 탐지 (<code>trap_detection</code>)</td>
+<td data-label="통합치트와 함께 사용할 때의 동작">함정 면역을 직접 검사하는 두 경로에서 수비 측 총대장과 참군의 효과를 평가합니다. 함정 미리보기와 전의 감소는 각각 별도 시점입니다.</td>
+</tr>
+</tbody>
+</table></div>
+<p>조건부 노드를 통합치트의 고정 효과로 자동 변환하지 않습니다. 예를 들어 전의가 일정 수치 이상일 때만 면역을 무시하도록 만든 노드를 상시 면역 무시로 바꾸면 조건이 사라집니다.</p>
+<ul>
+<li>두 편집기가 게임 폴더의 <code>S8RPK_traits_default.json</code>에 1~202번을 저장합니다. <code>S8RPK_lua_effect_ids.json</code>은 효과 번호와 루아 식별자를 연결합니다. 기재를 옮길 때 두 파일을 함께 복사하세요.</li>
+<li>무장 배정 목록에 표시하려면 첫 번째 효과 칸을 채우고 색상을 지정하세요. 통합치트에서 전체 저장·적용을 누른 다음 우리 편집기를 다시 열면 변경한 기재를 읽습니다. 우리 편집기에서 저장한 뒤에는 통합치트에서 목록 다시 불러오기를 누르세요.</li>
+<li>확장판에서는 <strong>확장 기재 편집</strong>에서 1001~1300번을 선택해 이름과 효과를 바꿀 수 있습니다. 빈 칸을 선택하면 새 기재를 만들 수 있습니다. 루아 효과도 같은 방식으로 배정합니다. 확장 기재를 옮길 때는 <code>S8RPK_traits_extra.json</code>도 함께 복사하세요.</li>
+<li>이전 변환 자료는 공유 파일에 합치지 않습니다. 게임 폴더의 옛 기재 파일도 이동하지 않습니다.</li>
+</ul>
+<hr>
+<h2 id="8-고치고-확인하기"><a href="#8-고치고-확인하기">8. 고치고 확인하기</a></h2>
+<ul>
+<li>
+<strong>개발 모드</strong>: 설정 → "모드" 탭에서 개발 모드를 켜면, <code>main.lua</code> 를 저장한 뒤 다음 사건(달 변경, 전투 턴, 메뉴 등)에 모드를 다시 불러옵니다. 게임을 껐다 켤 필요가 없습니다.</li>
+<li>
+<strong>오류 확인</strong>: <code>s8.lua-effect</code> 폴더(따로 만든 모드라면 그 폴더)의 <code>lua.log</code> 를 보세요. 오류 문구에 <code>main.lua:(줄,칸)</code> 이 붙어 어디가 틀렸는지 알려 줍니다.
+<ul>
+<li>함수 안의 오류는 기록만 되고 게임은 계속 돕니다.</li>
+<li>
+<code>main.lua</code> 를 처음 읽다가 난 오류(괄호 빠짐 등)는 모드 전체가 안 켜집니다.</li>
+</ul>
+</li>
+<li>정수만 씁니다. <code>me.gold = 1.5</code> 처럼 소수를 넣으면 오류입니다. 나눗셈 결과는 <code>math.floor(...)</code> 로 감싸세요.</li>
+<li>범위를 넘는 값은 잘립니다(무력 300 → 255, 금 −1 → 0).</li>
+</ul>
+<hr>
+<h2 id="9-자주-묻는-문제"><a href="#9-자주-묻는-문제">9. 자주 묻는 문제</a></h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>증상</th>
+<th>확인할 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="증상">모드가 하나도 안 켜짐</td>
+<td data-label="확인할 것">.NET 10 Desktop Runtime (Windows x64) 설치 (2-1)</td>
+</tr>
+<tr>
+<td data-label="증상">따로 만든 모드가 목록에 없음</td>
+<td data-label="확인할 것">
+<code>mod.json</code> 의 <code>version</code> 이 숫자 세 개인지, 쉼표·따옴표가 맞는지, 같은 <code>id</code> 의 다른 모드가 있는지</td>
+</tr>
+<tr>
+<td data-label="증상">새 효과가 편집기에 없음</td>
+<td data-label="확인할 것">
+<code>s8.lua-effect\lua.log</code> 의 오류, 기본 효과와 이름이 겹치는지, <code>main.lua</code> 가 UTF-8 인지</td>
+</tr>
+<tr>
+<td data-label="증상">넣어 둔 효과가 사라짐</td>
+<td data-label="확인할 것">
+<code>id</code> 를 바꾸거나 생략함, 또는 업데이트로 <code>main.lua</code> 가 덮어써짐 (3-4)</td>
+</tr>
+<tr>
+<td data-label="증상">칸에 넣었는데 저장이 안 됨</td>
+<td data-label="확인할 것">"결정" 을 누르지 않고 창을 닫음</td>
+</tr>
+<tr>
+<td data-label="증상">효과가 안 걸림</td>
+<td data-label="확인할 것">
+<code>e.kind</code> 철자, 조건, 칸 값(<code>value</code>)이 0 인지</td>
+</tr>
+<tr>
+<td data-label="증상">값이 0 아래로 안 내려감</td>
+<td data-label="확인할 것">공격력·방어력·수입은 0에서 잘립니다</td>
+</tr>
+</tbody>
+</table></div>
+<hr>
+<h2 id="10-ai에게-부탁하는-법"><a href="#10-ai에게-부탁하는-법">10. AI에게 부탁하는 법</a></h2>
+<ol>
+<li>
+<strong>이 글 전체</strong>를 복사해 AI 대화창에 붙여 넣습니다.</li>
+<li>이어서 이렇게 씁니다.</li>
+</ol>
+<pre lang="text"><code>위 문서는 삼국지8 리메이크 모드 매니저의 Lua 기재 효과 설명서야.
+이 규칙대로 s8.lua-effect 의 main.lua 맨 끝에 붙여 넣을 효과를 만들어 줘.
+
+- 넣을 곳: s8.lua-effect\main.lua 맨 끝에 이어 붙임
+- 만들 효과: (예) 비가 오면 궁병의 공격력이 value 만큼 줄고, 대신 방어력이 param 만큼 오른다
+- 고유 기재 대사: (예) "활시위가 젖었다!"
+
+조건:
+- id 는 "s8.lua-effect.user.영문이름" 으로 고정해 줘
+- 기본 효과와 이름이 겹치지 않게 해 줘
+- description 에 {value}, {param} 을 넣어 줘
+- 문서에 있는 함수와 e.kind 만 써 줘. 없는 값을 지어내지 마
+</code></pre>
+<ol start="3">
+<li>나온 코드를 <code>s8.lua-effect\main.lua</code> 의 "내가 추가한 효과" 구역 아래에 붙여 넣고 저장 → 게임에서 확인 → 안 되면 <code>lua.log</code> 내용을 AI에게 다시 보여 주세요.</li>
+</ol>
+<blockquote>
+<p>AI가 이 글에 없는 값(예: <code>unit.attack</code>, <code>e.season</code>)을 지어내는 경우가 있습니다. <code>lua.log</code> 에 "없는 값" 오류가 나면 "문서에 있는 값만 써서 다시 만들어 줘" 라고 하세요.</p>
+</blockquote>
+<hr>
+<p>문의·제보는 이 글 댓글로 남겨 주세요.</p>
+
+      </article>
+    </div>
+
+    <section id="talk" aria-labelledby="talk-title">
+      <h2 id="talk-title">대화</h2>
+      <div>
+        <p>이 문서에 관한 질문과 의견을 남기는 곳입니다. 댓글은 깃허브 이슈에 저장되며 <strong>누구나 볼 수 있습니다.</strong></p>
+        <script src="https://utteranc.es/client.js"
+          data-repo="KamaeL-401/S8ModManagerDeveloper"
+          data-issue-term="문서 대화: 기재 효과 만들기"
+          data-theme="github-dark"
+          crossorigin="anonymous"
+          async></script>
+        <noscript><p>댓글을 보려면 자바스크립트를 켜 주세요.</p></noscript>
+        <p class="fallback">댓글 창이 보이지 않으면 <a href="https://github.com/KamaeL-401/S8ModManagerDeveloper/issues">깃허브 이슈</a>에서 이어 갈 수 있습니다.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

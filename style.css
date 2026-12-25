@@ -1,0 +1,111 @@
+:root {
+  --paper: #e7e8e6;
+  --ink: #111110;
+  --ink-soft: #c9cac6;
+  --serif: "Song Myung", "Nanum Myeongjo", Batang, serif;
+  --sans: "IBM Plex Sans KR", "Malgun Gothic", sans-serif;
+  --gutter: clamp(1.25rem, 5vw, 6rem);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.6 var(--sans);
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+a { color: inherit; text-underline-offset: 0.25em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #c92f1c; outline-offset: 4px; }
+
+.defs { position: absolute; }
+.skip { position: absolute; z-index: 9; left: -999rem; }
+.skip:focus { left: 1rem; top: 1rem; padding: 0.5rem 1rem; background: var(--paper); }
+
+header { padding: 1rem var(--gutter) 0; }
+
+nav { display: flex; flex-wrap: wrap; gap: 0 2rem; }
+nav a { padding: 0.5rem 0; }
+nav span { margin-right: auto; padding: 0.5rem 0; }
+
+h1, h2 { margin: 0; font-family: var(--serif); font-weight: 400; }
+h1 { margin-top: 1rem; font-size: clamp(3.25rem, 8.6vw, 11rem); line-height: 1.1; letter-spacing: -0.04em; white-space: nowrap; }
+
+#docs { position: relative; margin-bottom: -1px; aspect-ratio: 16 / 9; overflow: hidden; }
+.tree { display: block; width: 100%; height: 100%; object-fit: cover; object-position: left bottom; animation: grow 1.6s var(--ease) both; }
+
+ul { margin: 0; padding: 0; list-style: none; }
+
+.node { position: absolute; left: var(--x); top: var(--y); width: clamp(13rem, 20vw, 22rem); animation: bloom 0.7s var(--delay) var(--ease) both; }
+
+.node a {
+  position: relative;
+  display: block;
+  padding: 0.9rem 1.1rem 1rem 2.4rem;
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+}
+
+.node span, .node strong { display: block; }
+.node span { color: var(--ink-soft); font-size: 0.9375rem; line-height: 1.5; }
+.node strong { font: 400 clamp(1.5rem, 2.1vw, 2.5rem)/1.3 var(--serif); }
+
+.blossom {
+  position: absolute;
+  left: -2.25rem;
+  top: -2rem;
+  width: 4rem;
+  height: 4rem;
+  transition: transform 0.5s var(--ease);
+}
+
+.node a:hover .blossom, .node a:focus-visible .blossom { transform: rotate(72deg) scale(1.3); }
+.node a:hover strong { text-decoration: underline; text-decoration-thickness: 2px; }
+
+.root { --x: 6%; --y: 62%; --delay: 0.3s; width: clamp(15rem, 25vw, 28rem); }
+.root strong { font-size: clamp(2rem, 3.2vw, 3.75rem); }
+.root .blossom { left: -3.75rem; top: -3.25rem; width: 6rem; height: 6rem; }
+.lua-1 { --x: 38%; --y: 47%; --delay: 0.6s; }
+.lua-2 { --x: 71%; --y: 34%; --delay: 0.9s; }
+.cs-1 { --x: 50%; --y: 79%; --delay: 0.6s; }
+.cs-2 { --x: 77%; --y: 75%; --delay: 0.9s; }
+
+/* 나무뿌리가 이어지는 땅 */
+#talk {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 2rem;
+  padding: clamp(3rem, 7vw, 7rem) var(--gutter);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+h2 { font-size: clamp(3rem, 7vw, 8rem); line-height: 1; }
+p { margin: 0 0 1rem; }
+.fallback { margin: 1rem 0 0; color: var(--ink-soft); }
+
+@keyframes grow { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes bloom { from { opacity: 0; transform: scale(0.85); } }
+
+@media (max-width: 1000px) {
+  h1 { font-size: clamp(3rem, 15vw, 7rem); }
+  h1 span { display: block; }
+  #docs { aspect-ratio: auto; padding: 8rem var(--gutter) 5rem; }
+  .tree { position: absolute; inset: 0; }
+  #docs ul { position: relative; display: grid; gap: 2.75rem; }
+  .node, .root { position: static; width: min(100%, 20rem); }
+  .root .blossom { left: -1.5rem; top: -4rem; }
+  .node:not(.root) { justify-self: end; width: min(85%, 20rem); }
+  #talk { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tree, .node { animation: none; }
+  .blossom { transition: none; }
+}
