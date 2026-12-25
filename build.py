@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT.parent / "S8ModManager" / "docs"
 REPO_FILES = "https://github.com/KamaeL-401/S8ModManager/blob/main/"
 MAX_OPEN_SUBHEADINGS = 12
+MAX_REQUEST_BYTES = 300_000  # 깃허브 변환 기능은 400KB가 넘는 글을 거절한다
 
 # 원본 파일, 페이지 이름, 분류, 제목, 설명
 PAGES = [
@@ -32,13 +33,26 @@ HEADING = re.compile(
     r'<a id="user-content-([^"]*)".*?</a></div>', re.S)
 
 
+def split(text):
+    """제목 바로 앞에서만 잘라 표와 코드가 끊기지 않게 한다."""
+    parts = [""]
+    for section in re.split(r"(?m)^(?=#{2,3} )", text):
+        if len((parts[-1] + section).encode()) > MAX_REQUEST_BYTES:
+            parts.append("")
+        parts[-1] += section
+    return parts
+
+
 def render(source):
     text = (SOURCE / f"{source}.md").read_text(encoding="utf-8")
-    request = json.dumps({"text": text, "mode": "markdown"}).encode()
-    result = subprocess.run(["gh", "api", "markdown", "--input", "-"], input=request, capture_output=True)
-    if result.returncode:
-        sys.exit(f"{source} 변환 실패: {result.stderr.decode(errors='replace')}")
-    return result.stdout.decode("utf-8")
+    pages = []
+    for part in split(text):
+        request = json.dumps({"text": part, "mode": "markdown"}, ensure_ascii=False).encode()
+        result = subprocess.run(["gh", "api", "markdown", "--input", "-"], input=request, capture_output=True)
+        if result.returncode:
+            sys.exit(f"{source} 변환 실패: {result.stderr.decode(errors='replace')}")
+        pages.append(result.stdout.decode("utf-8"))
+    return "\n".join(pages)
 
 
 def fix_link(match):
@@ -62,6 +76,8 @@ def label_cells(match):
         columns = iter(names)
         return re.sub(r"<td\b", lambda _: f'<td data-label="{next(columns, "")}"', cells.group(0))
 
+    # 긴 이름이 설명 칸을 밀어내지 않도록 점 뒤와 대문자 앞에서 줄을 바꿀 수 있게 한다.
+    table = re.sub(r"<code>[^<]*</code>", lambda code: re.sub(r"(?<=[a-z0-9]\.)(?=\w)|(?<=[a-z])(?=[A-Z])", "<wbr>", code.group(0)), table)
     return re.sub(r"<tr>.*?</tr>", row, table, flags=re.S)
 
 

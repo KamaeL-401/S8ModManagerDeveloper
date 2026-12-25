@@ -53,7 +53,7 @@
 <tr>
 <td data-label="">시작</td>
 <td data-label="Lua">
-<code>main.lua</code> 한 파일</td>
+<code>main.<wbr>lua</code> 한 파일</td>
 <td data-label="C#">프로젝트, 빌드</td>
 </tr>
 <tr>
@@ -63,7 +63,7 @@
 </tr>
 <tr>
 <td data-label="">오류를 아는 때</td>
-<td data-label="Lua">실행할 때(<code>lua.log</code>)</td>
+<td data-label="Lua">실행할 때(<code>lua.<wbr>log</code>)</td>
 <td data-label="C#">대부분 컴파일할 때</td>
 </tr>
 <tr>
@@ -132,57 +132,63 @@
 </thead>
 <tbody>
 <tr>
-<td data-label="이름"><code>game.player</code></td>
-<td data-label="설명">플레이어가 지금 조작하는 무장입니다. 주인공이 바뀌면 다음에 읽을 때 새 주인공이 나옵니다. 값을 바꾸려면 <code>game.player.gold = 5000</code> 처럼 씁니다. 세이브를 불러오기 전(시작 화면)에는 쓸 수 없습니다</td>
+<td data-label="이름"><code>game.<wbr>player</code></td>
+<td data-label="설명">플레이어가 지금 조작하는 무장입니다. 주인공이 바뀌면 다음에 읽을 때 새 주인공이 나옵니다. 값을 바꾸려면 <code>game.<wbr>player.<wbr>gold = 5000</code> 처럼 씁니다. 세이브를 불러오기 전(시작 화면)에는 쓸 수 없습니다</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.officer(번호)</code></td>
-<td data-label="설명">번호로 무장 하나를 얻습니다. 번호는 <code>me.id</code> 로 읽은 값과 같습니다. 없는 번호면 <code>nil</code> 이 아니라 <strong>오류</strong>가 나므로, 여러 무장을 훑을 때는 번호를 세지 말고 <code>game.officers()</code> 를 쓰세요</td>
+<td data-label="이름"><code>game.<wbr>officer(번호)</code></td>
+<td data-label="설명">번호로 무장 하나를 얻습니다. 번호는 <code>me.<wbr>id</code> 로 읽은 값과 같습니다. 없는 번호면 <code>nil</code> 이 아니라 <strong>오류</strong>가 나므로, 여러 무장을 훑을 때는 번호를 세지 말고 <code>game.<wbr>officers()</code> 를 쓰세요</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.city(번호)</code></td>
-<td data-label="설명">번호로 도시 하나를 얻습니다. 없는 번호면 오류입니다. 무장의 소속 도시는 <code>game.city(me.city_id)</code> 로 얻되, 소속이 없으면 <code>city_id</code> 가 0이므로 먼저 확인하세요</td>
+<td data-label="이름"><code>game.<wbr>city(번호)</code></td>
+<td data-label="설명">번호로 도시 하나를 얻습니다. 없는 번호면 오류입니다. 무장의 소속 도시는 <code>game.<wbr>city(me.<wbr>city_id)</code> 로 얻되, 소속이 없으면 <code>city_id</code> 가 0이므로 먼저 확인하세요</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.date</code></td>
-<td data-label="설명">지금 날짜입니다. <code>game.date.year</code>, <code>game.date.month</code> 로 읽습니다. 읽을 때마다 새 표를 주므로 표를 고쳐도 게임 날짜는 바뀌지 않습니다. 세이브를 불러오기 전에는 <code>nil</code> 입니다 (1.2.62부터)</td>
+<td data-label="이름"><code>game.<wbr>date</code></td>
+<td data-label="설명">지금 날짜입니다. <code>game.<wbr>date.<wbr>year</code>, <code>game.<wbr>date.<wbr>month</code> 로 읽습니다. 읽을 때마다 새 표를 주므로 표를 고쳐도 게임 날짜는 바뀌지 않습니다. 세이브를 불러오기 전에는 <code>nil</code> 입니다 (1.2.62부터)</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.officers()</code></td>
-<td data-label="설명">지금 활동하는 무장 모두를 목록으로 줍니다. <code>for _, o in ipairs(game.officers()) do ... end</code> 로 훑습니다. 죽은 무장, 아직 나오지 않은 무장, 소속 도시가 없는 무장은 빠집니다. 재야 무장은 도시가 있으면 들어갑니다. 부를 때마다 모든 번호를 훑으므로 한 함수에서 여러 번 부르지 말고 변수에 담아 쓰세요 (1.2.62부터)</td>
+<td data-label="이름"><code>game.<wbr>officers()</code></td>
+<td data-label="설명">지금 활동하는 무장 모두를 목록으로 줍니다. <code>for _, o in ipairs(game.<wbr>officers()) do ... end</code> 로 훑습니다. 죽은 무장, 아직 나오지 않은 무장, 소속 도시가 없는 무장은 빠집니다. 재야 무장은 도시가 있으면 들어갑니다. 부를 때마다 모든 번호를 훑으므로 한 함수에서 여러 번 부르지 말고 변수에 담아 쓰세요 (1.2.62부터)</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.cities()</code></td>
-<td data-label="설명">모든 도시를 번호 순서로 줍니다. 주인 없는 도시와 풍운이 더한 도시도 들어갑니다. 우리 도시만 고르려면 <code>city.force_id == game.player.force_id</code> 로 거르세요 (1.2.62부터)</td>
+<td data-label="이름"><code>game.<wbr>cities()</code></td>
+<td data-label="설명">모든 도시를 번호 순서로 줍니다. 주인 없는 도시와 풍운이 더한 도시도 들어갑니다. 우리 도시만 고르려면 <code>city.<wbr>force_id == game.<wbr>player.<wbr>force_id</code> 로 거르세요 (1.2.62부터)</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.inspection_cost(무장번호, 견문번호)</code></td>
+<td data-label="이름"><code>game.<wbr>inspection_cost(무장번호, 견문번호)</code></td>
 <td data-label="설명">그 무장이 해당 견문을 할 때 드는 행동력입니다. 기재의 비용 보정이 반영된 최종값입니다. 견문 번호는 2, 12, 22, 32, 42만 받고 다른 번호는 오류입니다. 값을 바꾸려면 <a href="lua-api.html">사전</a> 9절의 <code>inspection_cost</code> 효과를 쓰세요</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호)</code></td>
+<td data-label="이름"><code>game.<wbr>district_sentiment(도시번호, 시설번호)</code></td>
 <td data-label="설명">도시 안 시설 하나의 민심을 0–100으로 읽습니다. 시설 번호는 1–10이고 벗어나면 오류입니다</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호, 값)</code></td>
+<td data-label="이름"><code>game.<wbr>district_sentiment(도시번호, 시설번호, 값)</code></td>
 <td data-label="설명">같은 함수에 세 번째 값을 주면 민심을 그 값으로 <strong>바꿉니다</strong>. 더하는 것이 아니므로 올리려면 먼저 읽어서 더하세요. 0보다 작으면 0, 100보다 크면 100이 됩니다. 돌려주는 값은 없습니다</td>
 </tr>
 <tr>
-<td data-label="이름"><code>menu.add(위치, 이름, 함수)</code></td>
-<td data-label="설명">게임 메뉴에 항목을 더하고, 누르면 함수를 실행합니다. <code>main.lua</code> 바깥쪽에서 한 번만 부르면 됩니다 (<a href="lua-api.html">사전</a> 4절)</td>
+<td data-label="이름"><code>menu.<wbr>add(위치, 이름, 함수)</code></td>
+<td data-label="설명">게임 메뉴에 항목을 더하고, 누르면 함수를 실행합니다. <code>main.<wbr>lua</code> 바깥쪽에서 한 번만 부르면 됩니다 (<a href="lua-api.html">사전</a> 4절)</td>
 </tr>
 <tr>
-<td data-label="이름"><code>events.on("month_changed", 함수)</code></td>
+<td data-label="이름"><code>events.<wbr>on("month_changed", 함수)</code></td>
 <td data-label="설명">달이 바뀐 뒤. 인자: <code>year</code>, <code>month</code>, <code>previous_year</code>, <code>previous_month</code>
 </td>
 </tr>
 <tr>
-<td data-label="이름"><code>events.on("council_entered", 함수)</code></td>
+<td data-label="이름"><code>events.<wbr>on("council_entered", 함수)</code></td>
 <td data-label="설명">평정에 들어간 뒤. 인자: <code>year</code>, <code>month</code>
 </td>
 </tr>
 <tr>
-<td data-label="이름"><code>events.on("background", 함수)</code></td>
+<td data-label="이름">
+<code>events.<wbr>on("mod_p_wind_night", 함수)</code>, <code>events.<wbr>on("mod_p_wind_dawn", 함수)</code>
+</td>
+<td data-label="설명">풍운에서 밤이나 새벽이 된 뒤. 인자: <code>year</code>, <code>month</code> (풍운 「꿈과 영혼」 판부터)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>events.<wbr>on("background", 함수)</code></td>
 <td data-label="설명">게임이 배경을 고를 때. 배경 번호를 돌려주면 그 배경을, <code>nil</code> 이면 원래 배경을 씁니다. 인자: <code>scene</code>(<code>"talk"</code> 교류, <code>"scene"</code> 연의전·이벤트 장면), <code>original</code>, <code>alternate</code>(교류의 두 번째 배경 묶음 33·34·36), <code>month</code>, <code>officer</code>(교류 상대, 장면이면 주인공)와 그 <code>role</code>·<code>rank</code>·<code>title</code>(군주 관작: 1 황제, 2 왕), <code>player_city</code>(주인공 소속 도시). 장면 배경은 달 바뀜·평정 진입·교류 끝에 한꺼번에 다시 고릅니다. 예: <code>samples\season-bg</code>
 </td>
 </tr>
@@ -191,22 +197,22 @@
 <td data-label="설명">기재 칸에 넣을 수 있는 효과를 만듭니다. 정의만으로는 아무 일도 없고, 기재 편집기에서 기재에 넣어야 작동합니다 (<a href="lua-api.html">사전</a> 6절)</td>
 </tr>
 <tr>
-<td data-label="이름"><code>battle.units()</code></td>
+<td data-label="이름"><code>battle.<wbr>units()</code></td>
 <td data-label="설명">전투에 있는 양편 부대 모두의 목록입니다. <strong><a href="lua-api.html">사전</a> 7절 전투 턴 효과가 도는 동안에만</strong> 쓸 수 있고, 메뉴·사건·내정 효과에서 부르면 오류입니다</td>
 </tr>
 <tr>
-<td data-label="이름"><code>mod_p.wind(항목, 번호1, 번호2)</code></td>
+<td data-label="이름"><code>mod_p.<wbr>wind(항목, 번호1, 번호2)</code></td>
 <td data-label="설명">풍운 모드의 건설·위명·비책·전역 상태를 읽습니다. 풍운이 없어도 오류 없이 0을 줍니다 (<a href="lua-api.html">사전</a> 12절)</td>
 </tr>
 <tr>
 <td data-label="이름">
-<code>save.get(이름, 기본값)</code>, <code>save.set(이름, 값)</code>
+<code>save.<wbr>get(이름, 기본값)</code>, <code>save.<wbr>set(이름, 값)</code>
 </td>
 <td data-label="설명">모드만의 값을 세이브 파일에 남기고 다시 읽습니다. 껐다 켜도 이어져야 하는 횟수나 설정에 씁니다 (<a href="lua-api.html">사전</a> 13절) (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>log(글)</code></td>
-<td data-label="설명">모드 폴더의 <code>lua.log</code> 에 시각과 함께 한 줄 남깁니다. 숫자나 참·거짓을 바로 넣어도 됩니다. 함수가 불리는지, 값이 얼마인지 확인할 때 씁니다. 자주 불리는 전투 판정 함수에서는 쓰지 마세요</td>
+<td data-label="설명">모드 폴더의 <code>lua.<wbr>log</code> 에 시각과 함께 한 줄 남깁니다. 숫자나 참·거짓을 바로 넣어도 됩니다. 함수가 불리는지, 값이 얼마인지 확인할 때 씁니다. 자주 불리는 전투 판정 함수에서는 쓰지 마세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -244,7 +250,7 @@
 </tr>
 <tr>
 <td data-label="칸"><code>battle_stat</code></td>
-<td data-label="설명">공격력, 이동, 선공, 상태이상 확률 같은 전투 수치를 계산할 때마다 돕니다. <code>e.kind</code> 로 무엇을 계산하는지 가려서 보정값을 돌려줍니다 (<a href="lua-api.html">사전</a> 8절)</td>
+<td data-label="설명">공격력, 이동, 선공, 상태이상 확률 같은 전투 수치를 계산할 때마다 돕니다. <code>e.<wbr>kind</code> 로 무엇을 계산하는지 가려서 보정값을 돌려줍니다 (<a href="lua-api.html">사전</a> 8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_receive</code></td>
@@ -494,10 +500,10 @@
 </tr>
 <tr>
 <td data-label="항목"><code>version</code></td>
-<td data-label="설명">모드의 판입니다. <code>x.y.z</code> 꼴의 숫자로 적습니다. 같은 <code>id</code> 의 모드가 여러 폴더에 있으면 판이 높은 쪽 하나만 적용되고, 판까지 같으면 JIT 판이 적용됩니다. 새로 배포할 때마다 올리세요</td>
+<td data-label="설명">모드의 판입니다. <code>x.<wbr>y.<wbr>z</code> 꼴의 숫자로 적습니다. 같은 <code>id</code> 의 모드가 여러 폴더에 있으면 판이 높은 쪽 하나만 적용되고, 판까지 같으면 JIT 판이 적용됩니다. 새로 배포할 때마다 올리세요</td>
 </tr>
 <tr>
-<td data-label="항목"><code>apiVersion</code></td>
+<td data-label="항목"><code>api<wbr>Version</code></td>
 <td data-label="설명">새 모드의 요구 규약은 <strong>23</strong>입니다. 규약 22용 모드는 23으로 고쳐 새 SDK로 다시 빌드합니다. 규약 21에서는 계절 배경 0.4.1, 출진 편성 미리보기 0.1.0, 기재 3슬롯 0.1.0의 기존 설치본을 지원합니다.</td>
 </tr>
 <tr>
@@ -507,14 +513,14 @@
 </tr>
 <tr>
 <td data-label="항목"><code>entry</code></td>
-<td data-label="설명">처음 불러올 모드 DLL 의 파일 이름입니다. Lua 모드는 늘 <code>S8.LuaHost.dll</code> 입니다</td>
+<td data-label="설명">처음 불러올 모드 DLL 의 파일 이름입니다. Lua 모드는 늘 <code>S8.<wbr>Lua<wbr>Host.<wbr>dll</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>type</code></td>
-<td data-label="설명">모드가 시작할 클래스입니다. <code>ScriptMod</code> 를 상속한 클래스를 이름 공간까지 붙여 <code>MyMod.GoldMod</code> 처럼 적습니다. JIT 모드에만 필요합니다. Lua 모드는 늘 <code>S8.LuaHost.LuaMod</code> 입니다</td>
+<td data-label="설명">모드가 시작할 클래스입니다. <code>Script<wbr>Mod</code> 를 상속한 클래스를 이름 공간까지 붙여 <code>My<wbr>Mod.<wbr>Gold<wbr>Mod</code> 처럼 적습니다. JIT 모드에만 필요합니다. Lua 모드는 늘 <code>S8.<wbr>Lua<wbr>Host.<wbr>Lua<wbr>Mod</code> 입니다</td>
 </tr>
 <tr>
-<td data-label="항목"><code>gameBuild</code></td>
+<td data-label="항목"><code>game<wbr>Build</code></td>
 <td data-label="설명">선택. 게임 실행 파일 빌드 값, 16진수 문자열(예 <code>"69A67ED1"</code>). 다르면 건너뜁니다</td>
 </tr>
 <tr>
@@ -523,15 +529,15 @@
 </tr>
 <tr>
 <td data-label="항목"><code>conflicts</code></td>
-<td data-label="설명">선택. 함께 켤 수 없는 모드의 <code>id</code> 배열입니다. 둘 다 켜져 있으면 <code>mods.json</code> 에서 순서가 앞선 쪽만 적용됩니다</td>
+<td data-label="설명">선택. 함께 켤 수 없는 모드의 <code>id</code> 배열입니다. 둘 다 켜져 있으면 <code>mods.<wbr>json</code> 에서 순서가 앞선 쪽만 적용됩니다</td>
 </tr>
 <tr>
-<td data-label="항목"><code>gameFiles</code></td>
+<td data-label="항목"><code>game<wbr>Files</code></td>
 <td data-label="설명">선택. 모드가 켜져 있는 동안 바꿀 게임 자료 파일. 아래 참고</td>
 </tr>
 <tr>
-<td data-label="항목"><code>backgroundCount</code></td>
-<td data-label="설명">선택. <code>gameFiles</code> 가 들어가 있을 때 게임이 받아들일 장면 배경 수(게임 기본 65, 65~255)</td>
+<td data-label="항목"><code>background<wbr>Count</code></td>
+<td data-label="설명">선택. <code>game<wbr>Files</code> 가 들어가 있을 때 게임이 받아들일 장면 배경 수(게임 기본 65, 65~255)</td>
 </tr>
 </tbody>
 </table></div>
@@ -565,8 +571,8 @@
 <tbody>
 <tr>
 <td data-label="시점">처음 불릴 때</td>
-<td data-label="불리는 곳"><code>OnLoad()</code></td>
-<td data-label="할 일">메뉴·창 행·환경설정 탭·사건·효과 등록, 자산 읽기. 등록은 불러오기 사건(<code>Open</code>·<code>Configure</code>) 안에서만 되고 <code>OnLoad</code> 가 그 안에서 돕니다. 탭을 새로 그리려면 <code>OnEvent</code> 의 <code>Configure</code> 에서 다시 등록합니다</td>
+<td data-label="불리는 곳"><code>On<wbr>Load()</code></td>
+<td data-label="할 일">메뉴·창 행·환경설정 탭·사건·효과 등록, 자산 읽기. 등록은 불러오기 사건(<code>Open</code>·<code>Configure</code>) 안에서만 되고 <code>On<wbr>Load</code> 가 그 안에서 돕니다. 탭을 새로 그리려면 <code>On<wbr>Event</code> 의 <code>Configure</code> 에서 다시 등록합니다</td>
 </tr>
 <tr>
 <td data-label="시점">메뉴·행을 누름</td>
@@ -576,35 +582,35 @@
 <tr>
 <td data-label="시점">대화창 사건</td>
 <td data-label="불리는 곳">
-<code>DialogComponent</code> 의 콜백</td>
+<code>Dialog<wbr>Component</code> 의 콜백</td>
 <td data-label="할 일">선택·클릭·닫힘·입력 완료</td>
 </tr>
 <tr>
 <td data-label="시점">게임 창이 모두 닫힘</td>
-<td data-label="불리는 곳"><code>OnUiClosed()</code></td>
-<td data-label="할 일">열 때 만든 <code>UiScene</code> 정리</td>
+<td data-label="불리는 곳"><code>On<wbr>Ui<wbr>Closed()</code></td>
+<td data-label="할 일">열 때 만든 <code>Ui<wbr>Scene</code> 정리</td>
 </tr>
 <tr>
 <td data-label="시점">전투 사건</td>
-<td data-label="불리는 곳">묶인 전투 효과, 그다음 <code>OnEvent</code>
+<td data-label="불리는 곳">묶인 전투 효과, 그다음 <code>On<wbr>Event</code>
 </td>
 <td data-label="할 일"></td>
 </tr>
 <tr>
 <td data-label="시점">그 밖의 사건</td>
-<td data-label="불리는 곳"><code>OnEvent(kind, owner, value)</code></td>
+<td data-label="불리는 곳"><code>On<wbr>Event(kind, owner, value)</code></td>
 <td data-label="할 일">앞 단계가 가져가지 않은 사건만 옵니다</td>
 </tr>
 <tr>
 <td data-label="시점">모드 관리에서 꺼짐</td>
 <td data-label="불리는 곳">
-<code>OnDisabled()</code> 다음 <code>OnUnload()</code>
+<code>On<wbr>Disabled()</code> 다음 <code>On<wbr>Unload()</code>
 </td>
 <td data-label="할 일">게임에 바꿔 둔 것을 되돌리기</td>
 </tr>
 <tr>
 <td data-label="시점">교체·종료</td>
-<td data-label="불리는 곳"><code>OnUnload()</code></td>
+<td data-label="불리는 곳"><code>On<wbr>Unload()</code></td>
 <td data-label="할 일">자원 정리</td>
 </tr>
 </tbody>
@@ -623,43 +629,43 @@
 <td data-label="차례">0</td>
 <td data-label="받는 곳">
 <code>World</code> 세션 갱신(모든 사건 직전)</td>
-<td data-label="가져가는 사건">없음. 바뀐 것이 있으면 <code>SessionStarted</code>·<code>SessionEnded</code>·<code>SceneEntered</code>·<code>SceneExited</code>·<code>ProtagonistChanged</code> 를 올립니다</td>
+<td data-label="가져가는 사건">없음. 바뀐 것이 있으면 <code>Session<wbr>Started</code>·<code>Session<wbr>Ended</code>·<code>Scene<wbr>Entered</code>·<code>Scene<wbr>Exited</code>·<code>Protagonist<wbr>Changed</code> 를 올립니다</td>
 </tr>
 <tr>
 <td data-label="차례">1</td>
 <td data-label="받는 곳">무장·도시 처리기와 <code>World</code> 이벤트</td>
 <td data-label="가져가는 사건">
-<code>MonthChanged</code>, <code>CouncilEntered</code>, <code>DomesticActivityCompleted</code>, <code>TalkCompleted</code>. 세계 사건 실행기로도 갑니다</td>
+<code>Month<wbr>Changed</code>, <code>Council<wbr>Entered</code>, <code>Domestic<wbr>Activity<wbr>Completed</code>, <code>Talk<wbr>Completed</code>. 세계 사건 실행기로도 갑니다</td>
 </tr>
 <tr>
 <td data-label="차례">2</td>
-<td data-label="받는 곳"><code>GameSetup.Handle</code></td>
+<td data-label="받는 곳"><code>Game<wbr>Setup.<wbr>Handle</code></td>
 <td data-label="가져가는 사건">설정 클래스가 <code>true</code> 를 돌린 사건</td>
 </tr>
 <tr>
 <td data-label="차례">3</td>
-<td data-label="받는 곳"><code>World.Events</code></td>
+<td data-label="받는 곳"><code>World.<wbr>Events</code></td>
 <td data-label="가져가는 사건">
-<code>CouncilRoomReady</code>, 대기 중인 후속 화면이 있을 때의 <code>Resume</code>
+<code>Council<wbr>Room<wbr>Ready</code>, 대기 중인 후속 화면이 있을 때의 <code>Resume</code>
 </td>
 </tr>
 <tr>
 <td data-label="차례">4</td>
 <td data-label="받는 곳">
-<code>ScriptMod</code> 자체</td>
+<code>Script<wbr>Mod</code> 자체</td>
 <td data-label="가져가는 사건">
-<code>OptionChanged</code>, <code>MenuClick</code>·<code>WindowClick</code>·<code>WindowClosing</code>, <code>Closed</code>. 전투 턴 사건은 효과를 돌린 뒤 <code>OnEvent</code> 로, <code>BattleSessionEnded</code> 는 전투를 정리한 뒤 <code>OnEvent</code> 와 세계 사건으로</td>
+<code>Option<wbr>Changed</code>, <code>Menu<wbr>Click</code>·<code>Window<wbr>Click</code>·<code>Window<wbr>Closing</code>, <code>Closed</code>. 전투 턴 사건은 효과를 돌린 뒤 <code>On<wbr>Event</code> 로, <code>Battle<wbr>Session<wbr>Ended</code> 는 전투를 정리한 뒤 <code>On<wbr>Event</code> 와 세계 사건으로</td>
 </tr>
 <tr>
 <td data-label="차례">5</td>
-<td data-label="받는 곳">대화창을 만든 <code>UiScene</code>
+<td data-label="받는 곳">대화창을 만든 <code>Ui<wbr>Scene</code>
 </td>
-<td data-label="가져가는 사건">그 대화창의 <code>Select</code>·<code>Click</code>·<code>Closing</code>·<code>Resume</code>·<code>TextInput</code>·<code>NumberInput</code>·<code>TreeClick</code>·<code>TabChanged</code>
+<td data-label="가져가는 사건">그 대화창의 <code>Select</code>·<code>Click</code>·<code>Closing</code>·<code>Resume</code>·<code>Text<wbr>Input</code>·<code>Number<wbr>Input</code>·<code>Tree<wbr>Click</code>·<code>Tab<wbr>Changed</code>
 </td>
 </tr>
 <tr>
 <td data-label="차례">6</td>
-<td data-label="받는 곳"><code>OnEvent</code></td>
+<td data-label="받는 곳"><code>On<wbr>Event</code></td>
 <td data-label="가져가는 사건">남은 모든 사건</td>
 </tr>
 </tbody>
@@ -729,50 +735,50 @@
 <tbody>
 <tr>
 <td data-label="기능">메뉴 항목</td>
-<td data-label="도구"><code>AddMenu(MenuSurface.TitleEdit / InGameEdit / Function / Palace, 이름, 콜백)</code></td>
+<td data-label="도구"><code>Add<wbr>Menu(Menu<wbr>Surface.<wbr>Title<wbr>Edit / In<wbr>Game<wbr>Edit / Function / Palace, 이름, 콜백)</code></td>
 <td data-label="상태">시작 화면·게임 안 편집 메뉴 확인</td>
 </tr>
 <tr>
 <td data-label="기능">게임 창에 행 추가</td>
 <td data-label="도구">
-<code>AddWindowRow(칸, 이름, 단추, 클릭, 닫힘)</code>. 닫힘은 결정/취소 여부를 받음. 칸은 4~9를 모든 모드가 함께 쓰고 같은 칸이면 나중 등록이 덮음(기재·보주 편집 4, 풍운 5)</td>
+<code>Add<wbr>Window<wbr>Row(칸, 이름, 단추, 클릭, 닫힘)</code>. 닫힘은 결정/취소 여부를 받음. 칸은 4~9를 모든 모드가 함께 쓰고 같은 칸이면 나중 등록이 덮음(기재·보주 편집 4, 풍운 5)</td>
 <td data-label="상태">주인공 편집의 보주 행 확인</td>
 </tr>
 <tr>
 <td data-label="기능">게임 창 숫자 패드</td>
-<td data-label="도구">클릭 처리 안에서 <code>EditWindowNumber(창, 처음 값, 완료)</code>. 우호의 증표처럼 편집 창 위에 숫자 패드를 띄우고 (결정 여부, 값)을 돌려줌. 0~65535</td>
+<td data-label="도구">클릭 처리 안에서 <code>Edit<wbr>Window<wbr>Number(창, 처음 값, 완료)</code>. 우호의 증표처럼 편집 창 위에 숫자 패드를 띄우고 (결정 여부, 값)을 돌려줌. 0~65535</td>
 <td data-label="상태">풍운 명성 조정 확인</td>
 </tr>
 <tr>
 <td data-label="기능">대화창</td>
 <td data-label="도구">
-<code>UiScene.Create(...).Show(DialogKind, 제목, 행들, ...)</code>. 목록·양식·글·알림·다중 선택·보주 나무·도시 지도</td>
+<code>Ui<wbr>Scene.<wbr>Create(...).Show(Dialog<wbr>Kind, 제목, 행들, ...)</code>. 목록·양식·글·알림·다중 선택·보주 나무·도시 지도</td>
 <td data-label="상태">목록·양식·다중 선택·보주 나무 확인</td>
 </tr>
 <tr>
 <td data-label="기능">양식 탭, 행 끄기, 행 그림</td>
 <td data-label="도구">
-<code>Show(..., tabs:)</code>, <code>UiRow.Enabled</code>, <code>ApplyRowSprite</code>, <code>SetRowBadge</code>
+<code>Show(..., tabs:)</code>, <code>Ui<wbr>Row.<wbr>Enabled</code>, <code>Apply<wbr>Row<wbr>Sprite</code>, <code>Set<wbr>Row<wbr>Badge</code>
 </td>
 <td data-label="상태">기재 편집에서 사용</td>
 </tr>
 <tr>
 <td data-label="기능">글자·숫자 입력</td>
 <td data-label="도구">
-<code>EditText(초기값, 최대 글자, 여러 줄)</code>, <code>EditNumber(초기, 최소, 최대)</code>
+<code>Edit<wbr>Text(초기값, 최대 글자, 여러 줄)</code>, <code>Edit<wbr>Number(초기, 최소, 최대)</code>
 </td>
 <td data-label="상태">확인. 자동 한글 입력은 화면에 반영되지 않음</td>
 </tr>
 <tr>
 <td data-label="기능">환경설정 탭</td>
 <td data-label="도구">
-<code>SetOptionsTab(이름, OptionRow 목록, 바뀜 콜백)</code>. 모드당 하나, 줄 1<del>64개, 줄마다 선택지 1</del>16개</td>
+<code>Set<wbr>Options<wbr>Tab(이름, Option<wbr>Row 목록, 바뀜 콜백)</code>. 모드당 하나, 줄 1<del>64개, 줄마다 선택지 1</del>16개</td>
 <td data-label="상태">확인(모드 관리 탭)</td>
 </tr>
 <tr>
 <td data-label="기능">모드 목록 읽기·켜고 끄기</td>
 <td data-label="도구">
-<code>ModCatalog.Read()</code>, <code>ModCatalog.SetEnabled(id, 켬)</code>
+<code>Mod<wbr>Catalog.<wbr>Read()</code>, <code>Mod<wbr>Catalog.<wbr>Set<wbr>Enabled(id, 켬)</code>
 </td>
 <td data-label="상태">확인</td>
 </tr>
@@ -791,50 +797,50 @@
 <tr>
 <td data-label="기능">기재 이름·설명·효과·음성·등급</td>
 <td data-label="도구">
-<code>TraitCatalog.Publish(TraitDefinition?[])</code>. 빈 칸은 게임 원래 값</td>
+<code>Trait<wbr>Catalog.<wbr>Publish(Trait<wbr>Definition?[])</code>. 빈 칸은 게임 원래 값</td>
 <td data-label="상태">확인</td>
 </tr>
 <tr>
 <td data-label="기능">기재 레코드 읽기</td>
-<td data-label="도구"><code>PersonalityComponent</code></td>
+<td data-label="도구"><code>Personality<wbr>Component</code></td>
 <td data-label="상태">확인</td>
 </tr>
 <tr>
 <td data-label="기능">보주 개방·강제 적용</td>
 <td data-label="도구">
-<code>JewelComponent</code>, <code>PlayerJewelsComponent</code>, <code>JewelComponent.RestoreForced</code>
+<code>Jewel<wbr>Component</code>, <code>Player<wbr>Jewels<wbr>Component</code>, <code>Jewel<wbr>Component.<wbr>Restore<wbr>Forced</code>
 </td>
 <td data-label="상태">확인</td>
 </tr>
 <tr>
 <td data-label="기능">무장 능력치·금·행동력·명성, 도시 값</td>
 <td data-label="도구">
-<code>Officer</code>·<code>City</code> 값(<code>World.PlayerOfficer</code>, <code>World.Officer</code>, <code>World.City</code>)</td>
+<code>Officer</code>·<code>City</code> 값(<code>World.<wbr>Player<wbr>Officer</code>, <code>World.<wbr>Officer</code>, <code>World.<wbr>City</code>)</td>
 <td data-label="상태">금·능력치는 Lua 예제로 게임 확인, 나머지는 모의 시험</td>
 </tr>
 <tr>
 <td data-label="기능">훈련·기재 칸</td>
 <td data-label="도구">
-<code>OfficerTrainingComponent</code>, <code>OfficerTraitsComponent</code>
+<code>Officer<wbr>Training<wbr>Component</code>, <code>Officer<wbr>Traits<wbr>Component</code>
 </td>
 <td data-label="상태">도구에 있음. 동작 보증 안 함</td>
 </tr>
 <tr>
 <td data-label="기능">소속(무장·도시)</td>
 <td data-label="도구">
-<code>OfficerAffiliationComponent</code>, <code>CityAffiliationComponent</code>
+<code>Officer<wbr>Affiliation<wbr>Component</code>, <code>City<wbr>Affiliation<wbr>Component</code>
 </td>
 <td data-label="상태">위와 같음</td>
 </tr>
 <tr>
 <td data-label="기능">세계·장면·주인공</td>
 <td data-label="도구">
-<code>World</code>(<code>GameWorld</code>)</td>
+<code>World</code>(<code>Game<wbr>World</code>)</td>
 <td data-label="상태">위와 같음</td>
 </tr>
 <tr>
 <td data-label="기능">세이브에 모드 자료 붙이기</td>
-<td data-label="도구"><code>World.SaveData</code></td>
+<td data-label="도구"><code>World.<wbr>Save<wbr>Data</code></td>
 <td data-label="상태">위와 같음</td>
 </tr>
 </tbody>
@@ -857,11 +863,11 @@
 <td data-label="상태">시험판. 내정 완료 다섯 종류는 2026-11-07 실측</td>
 </tr>
 <tr>
-<td data-label="사건">스크립트 세계 사건(<code>WorldEvent</code>, <code>EventConditions</code>, <code>EventEffects</code>)</td>
+<td data-label="사건">스크립트 세계 사건(<code>World<wbr>Event</code>, <code>Event<wbr>Conditions</code>, <code>Event<wbr>Effects</code>)</td>
 <td data-label="상태">시험판</td>
 </tr>
 <tr>
-<td data-label="사건">출진 요청, 평정 전략(<code>MarchRequest</code>, <code>CouncilStrategyComponent</code>)</td>
+<td data-label="사건">출진 요청, 평정 전략(<code>March<wbr>Request</code>, <code>Council<wbr>Strategy<wbr>Component</code>)</td>
 <td data-label="상태">시험판</td>
 </tr>
 </tbody>
@@ -906,50 +912,50 @@
 <tbody>
 <tr>
 <td data-label="보고 싶은 것">Lua 예제 모드</td>
-<td data-label="파일"><code>samples\lua-effect\main.lua</code></td>
+<td data-label="파일"><code>samples\lua-effect\main.<wbr>lua</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">Lua 연결 층</td>
 <td data-label="파일">
-<code>src\scripting\managed\S8.LuaHost\LuaMod.cs</code>, <code>Prelude.cs</code>
+<code>src\scripting\managed\S8.<wbr>Lua<wbr>Host\Lua<wbr>Mod.<wbr>cs</code>, <code>Prelude.<wbr>cs</code>
 </td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">가장 작은 C# 모드(환경설정 탭, 모드 목록)</td>
-<td data-label="파일"><code>src\scripting\managed\S8.ManagerMod\ManagerMod.cs</code></td>
+<td data-label="파일"><code>src\scripting\managed\S8.<wbr>Manager<wbr>Mod\Manager<wbr>Mod.<wbr>cs</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">메뉴·창 행·끄기 처리, 전투 효과 등록</td>
-<td data-label="파일"><code>src\scripting\managed\S8.GameScripts\ModApplication.cs</code></td>
+<td data-label="파일"><code>src\scripting\managed\S8.<wbr>Game<wbr>Scripts\Mod<wbr>Application.<wbr>cs</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">목록·양식·입력 대화창</td>
-<td data-label="파일"><code>src\scripting\managed\S8.GameScripts\TraitEditor.cs</code></td>
+<td data-label="파일"><code>src\scripting\managed\S8.<wbr>Game<wbr>Scripts\Trait<wbr>Editor.<wbr>cs</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">보주 나무·다중 선택</td>
-<td data-label="파일"><code>src\scripting\managed\S8.GameScripts\JewelEditor.cs</code></td>
+<td data-label="파일"><code>src\scripting\managed\S8.<wbr>Game<wbr>Scripts\Jewel<wbr>Editor.<wbr>cs</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">기반 클래스와 사건 배분</td>
-<td data-label="파일"><code>src\scripting\managed\S8.Scripting\ScriptMod.cs</code></td>
+<td data-label="파일"><code>src\scripting\managed\S8.<wbr>Scripting\Script<wbr>Mod.<wbr>cs</code></td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">무장·도시 값, 전투 효과 실행</td>
 <td data-label="파일">
-<code>src\scripting\managed\S8.Scripting\Handles.cs</code>, <code>BattleEffects.cs</code>
+<code>src\scripting\managed\S8.<wbr>Scripting\Handles.<wbr>cs</code>, <code>Battle<wbr>Effects.<wbr>cs</code>
 </td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">사건 번호 전체</td>
 <td data-label="파일">
-<code>src\scripting\managed\S8.Scripting\Native.cs</code> 의 <code>ScriptEvent</code>
+<code>src\scripting\managed\S8.<wbr>Scripting\Native.<wbr>cs</code> 의 <code>Script<wbr>Event</code>
 </td>
 </tr>
 <tr>
 <td data-label="보고 싶은 것">시험 묶음(가짜 엔진으로 모드 돌리기)</td>
 <td data-label="파일">
-<code>tests\scripting\Program.cs</code>, <code>LuaChecks.cs</code>, <code>OptionsChecks.cs</code>
+<code>tests\scripting\Program.<wbr>cs</code>, <code>Lua<wbr>Checks.<wbr>cs</code>, <code>Options<wbr>Checks.<wbr>cs</code>
 </td>
 </tr>
 </tbody>

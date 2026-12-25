@@ -128,7 +128,7 @@
 </tr>
 <tr>
 <td data-label="줄"><code>id</code></td>
-<td data-label="설명">기재와 효과를 잇는 고유 이름입니다. 기재에 효과를 넣으면 이 이름이 저장됩니다. <strong><code>s8.lua-effect.user.영문이름</code></strong> 꼴로 짓고, 정한 뒤에는 바꾸지 마세요. 효과 이름과 설명은 나중에 바꿔도 <code>id</code> 가 같으면 연결이 이어집니다</td>
+<td data-label="설명">기재와 효과를 잇는 고유 이름입니다. 기재에 효과를 넣으면 이 이름이 저장됩니다. <strong><code>s8.<wbr>lua-effect.<wbr>user.<wbr>영문이름</code></strong> 꼴로 짓고, 정한 뒤에는 바꾸지 마세요. 효과 이름과 설명은 나중에 바꿔도 <code>id</code> 가 같으면 연결이 이어집니다</td>
 </tr>
 <tr>
 <td data-label="줄"><code>description</code></td>
@@ -254,6 +254,13 @@
 <td data-label="무엇을 돌려주나">글 → 기재 발동 화면 대사</td>
 </tr>
 <tr>
+<td data-label="함수">
+<code>mod_p_wind_night</code>, <code>mod_p_wind_dawn</code>
+</td>
+<td data-label="언제 불리나">풍운에서 밤이나 새벽이 됐을 때, 효과를 가진 무장마다 (풍운 「꿈과 영혼」 판부터)</td>
+<td data-label="무엇을 돌려주나">글 → 기재 발동 화면 대사</td>
+</tr>
+<tr>
 <td data-label="함수"><code>city_income</code></td>
 <td data-label="언제 불리나">도시 수입·지출 계산 직후</td>
 <td data-label="무엇을 돌려주나">새 수입 값 (4-5)</td>
@@ -281,38 +288,38 @@
 </thead>
 <tbody>
 <tr>
-<td data-label="값"><code>unit.id</code></td>
-<td data-label="설명">이 전투에서 부대를 구별하는 번호입니다. 무장 번호가 아닙니다. <code>battle.units()</code> 의 <code>u.id</code> 와 비교해 같은 부대인지 알 수 있습니다</td>
+<td data-label="값"><code>unit.<wbr>id</code></td>
+<td data-label="설명">이 전투에서 부대를 구별하는 번호입니다. 무장 번호가 아닙니다. <code>battle.<wbr>units()</code> 의 <code>u.<wbr>id</code> 와 비교해 같은 부대인지 알 수 있습니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.soldiers</code></td>
+<td data-label="값"><code>unit.<wbr>soldiers</code></td>
 <td data-label="설명">지금 남은 병력입니다. 0이면 전멸한 부대입니다. 같은 함수 안에서 <code>heal</code> 로 회복한 뒤 다시 읽으면 늘어난 값이 나옵니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.capacity</code></td>
-<td data-label="설명">부대의 최대 병력입니다. 회복은 이 수를 넘지 못합니다. 병력 비율은 <code>unit.soldiers / unit.capacity</code> 로 구합니다</td>
+<td data-label="값"><code>unit.<wbr>capacity</code></td>
+<td data-label="설명">부대의 최대 병력입니다. 회복은 이 수를 넘지 못합니다. 병력 비율은 <code>unit.<wbr>soldiers / unit.<wbr>capacity</code> 로 구합니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.wounded</code></td>
+<td data-label="값"><code>unit.<wbr>wounded</code></td>
 <td data-label="설명">최대 병력에서 지금 병력을 뺀 수, 곧 되돌릴 수 있는 병력입니다. 전멸한 부대는 회복 대상이 아니므로 0으로 나옵니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.morale</code></td>
+<td data-label="값"><code>unit.<wbr>morale</code></td>
 <td data-label="설명">부대의 지금 전의입니다. 직접 쓸 수 없으며 <code>unit:add_morale(n)</code> 으로 바꿉니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.defending</code></td>
+<td data-label="값"><code>unit.<wbr>defending</code></td>
 <td data-label="설명">수비측 부대면 <code>true</code>, 공격측이면 <code>false</code> 입니다. 플레이어 편인지가 아니라 전투의 공격·수비 구분입니다</td>
 </tr>
 <tr>
 <td data-label="값">
-<code>unit.x</code>, <code>unit.y</code>
+<code>unit.<wbr>x</code>, <code>unit.<wbr>y</code>
 </td>
-<td data-label="설명">전장에서 부대가 선 칸의 열과 행입니다. 육각 칸이라 단순히 빼서는 거리가 나오지 않습니다. 거리는 <code>battle.units()</code> 의 <code>distance</code> 를 쓰세요</td>
+<td data-label="설명">전장에서 부대가 선 칸의 열과 행입니다. 육각 칸이라 단순히 빼서는 거리가 나오지 않습니다. 거리는 <code>battle.<wbr>units()</code> 의 <code>distance</code> 를 쓰세요</td>
 </tr>
 <tr>
-<td data-label="값"><code>unit.destroyed</code></td>
-<td data-label="설명">바로 앞 전투 사건 뒤로 병력이 0이 된 적 부대 수입니다. <code>unit_action_end</code> 에서는 이번 행동으로 격파한 수가 되므로 <code>if unit.destroyed &gt; 0 then</code> 으로 격파 보상을 만들 수 있습니다</td>
+<td data-label="값"><code>unit.<wbr>destroyed</code></td>
+<td data-label="설명">바로 앞 전투 사건 뒤로 병력이 0이 된 적 부대 수입니다. <code>unit_action_end</code> 에서는 이번 행동으로 격파한 수가 되므로 <code>if unit.<wbr>destroyed &gt; 0 then</code> 으로 격파 보상을 만들 수 있습니다</td>
 </tr>
 <tr>
 <td data-label="값"><code>unit:heal(양[, 상한])</code></td>
@@ -328,25 +335,25 @@
 <td data-label="설명">전의를 n 만큼 올리고, 음수면 내립니다. n 은 −100부터 100까지의 정수입니다. 부대의 전의 하한과 게임 최대치를 넘지 않으며, 부대 위에 전의가 오르내리는 연출이 뜹니다. <strong>실제로 바뀐 양</strong>을 돌려주므로 이미 최대면 0입니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>battle.units()</code></td>
-<td data-label="설명">전투에 있는 양편 부대 모두의 목록입니다. <code>for _, u in ipairs(battle.units()) do ... end</code> 로 훑으며, 각 <code>u</code> 에서 아래 값을 씁니다</td>
+<td data-label="값"><code>battle.<wbr>units()</code></td>
+<td data-label="설명">전투에 있는 양편 부대 모두의 목록입니다. <code>for _, u in ipairs(battle.<wbr>units()) do ... end</code> 로 훑으며, 각 <code>u</code> 에서 아래 값을 씁니다</td>
 </tr>
 <tr>
 <td data-label="값">
 <code>u</code> 의 <code>id</code>, <code>soldiers</code>, <code>capacity</code>, <code>morale</code>, <code>x</code>, <code>y</code>, <code>defending</code>
 </td>
-<td data-label="설명">위 <code>unit</code> 의 같은 이름과 뜻이 같습니다. 다만 목록을 만든 순간의 값이라, 전의를 바꾼 뒤 새 값을 보려면 <code>battle.units()</code> 를 다시 불러야 합니다. <code>soldiers &gt; 0</code> 으로 살아 있는 부대만 고르세요</td>
+<td data-label="설명">위 <code>unit</code> 의 같은 이름과 뜻이 같습니다. 다만 목록을 만든 순간의 값이라, 전의를 바꾼 뒤 새 값을 보려면 <code>battle.<wbr>units()</code> 를 다시 불러야 합니다. <code>soldiers &gt; 0</code> 으로 살아 있는 부대만 고르세요</td>
 </tr>
 <tr>
-<td data-label="값"><code>u.ally</code></td>
-<td data-label="설명">효과를 가진 부대와 같은 편이면 <code>true</code> 입니다. <strong>자기 자신도 <code>true</code></strong> 이므로 다른 아군만 고르려면 <code>u.ally and not u.self</code> 로 씁니다. 적은 <code>not u.ally</code> 입니다</td>
+<td data-label="값"><code>u.<wbr>ally</code></td>
+<td data-label="설명">효과를 가진 부대와 같은 편이면 <code>true</code> 입니다. <strong>자기 자신도 <code>true</code></strong> 이므로 다른 아군만 고르려면 <code>u.<wbr>ally and not u.<wbr>self</code> 로 씁니다. 적은 <code>not u.<wbr>ally</code> 입니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>u.self</code></td>
+<td data-label="값"><code>u.<wbr>self</code></td>
 <td data-label="설명">효과를 가진 부대 자신이면 <code>true</code> 입니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>u.distance</code></td>
+<td data-label="값"><code>u.<wbr>distance</code></td>
 <td data-label="설명">효과를 가진 부대에서 이 부대까지 육각 칸으로 몇 칸인지입니다. 자신은 0, 바로 옆은 1입니다. 중간의 지형이나 부대는 따지지 않습니다</td>
 </tr>
 <tr>
@@ -378,87 +385,87 @@
 </thead>
 <tbody>
 <tr>
-<td data-label="값"><code>e.kind</code></td>
+<td data-label="값"><code>e.<wbr>kind</code></td>
 <td data-label="설명">게임이 지금 무엇을 계산하는지 나타내는 글입니다. <code>battle_stat</code> 하나로 여러 계산이 모두 들어오므로 <strong>맨 먼저 이것부터 비교</strong>하세요. 가리지 않고 숫자를 돌려주면 공격력뿐 아니라 이동이나 선공까지 함께 바뀝니다. 전체 목록은 바로 아래 표에 있습니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.amount</code></td>
-<td data-label="설명">게임이 자기 공식으로 구한 원래 값입니다. 비율로 올리려면 <code>return e.amount * value / 100</code> 처럼 <strong>늘어날 양만</strong> 돌려주세요. 소수점은 버려집니다</td>
+<td data-label="값"><code>e.<wbr>amount</code></td>
+<td data-label="설명">게임이 자기 공식으로 구한 원래 값입니다. 비율로 올리려면 <code>return e.<wbr>amount * value / 100</code> 처럼 <strong>늘어날 양만</strong> 돌려주세요. 소수점은 버려집니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.id</code></td>
+<td data-label="값"><code>e.<wbr>id</code></td>
 <td data-label="설명">이 효과가 들어 있는 기재의 번호입니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.value</code></td>
+<td data-label="값"><code>e.<wbr>value</code></td>
 <td data-label="설명">기재 칸에 넣은 값입니다. 함수의 두 번째 값 <code>value</code> 와 같습니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.param</code></td>
-<td data-label="설명">기재 칸에 함께 넣은 보조값입니다. "전의 {param} 이상이면" 처럼 조건을 플레이어가 정하게 할 때 씁니다. 넣지 않았으면 <code>nil</code> 이라 그대로 비교하면 오류가 나므로 <code>(e.param or 90)</code> 처럼 기본값을 붙이세요</td>
+<td data-label="값"><code>e.<wbr>param</code></td>
+<td data-label="설명">기재 칸에 함께 넣은 보조값입니다. "전의 {param} 이상이면" 처럼 조건을 플레이어가 정하게 할 때 씁니다. 넣지 않았으면 <code>nil</code> 이라 그대로 비교하면 오류가 나므로 <code>(e.<wbr>param or 90)</code> 처럼 기본값을 붙이세요</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.morale</code></td>
+<td data-label="값"><code>e.<wbr>morale</code></td>
 <td data-label="설명">효과를 가진 내 부대의 지금 전의입니다</td>
 </tr>
 <tr>
 <td data-label="값">
-<code>e.soldiers</code>, <code>e.capacity</code>
+<code>e.<wbr>soldiers</code>, <code>e.<wbr>capacity</code>
 </td>
-<td data-label="설명">내 부대의 지금 병력과 최대 병력입니다. 병력이 절반 아래일 때만 발동하려면 <code>e.soldiers * 2 &lt; e.capacity</code> 로 비교합니다</td>
+<td data-label="설명">내 부대의 지금 병력과 최대 병력입니다. 병력이 절반 아래일 때만 발동하려면 <code>e.<wbr>soldiers * 2 &lt; e.<wbr>capacity</code> 로 비교합니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.terrain</code></td>
+<td data-label="값"><code>e.<wbr>terrain</code></td>
 <td data-label="설명">내 부대가 선 칸의 지형 번호입니다. 확인된 번호가 적으니 <a href="lua-api.html">사전</a> 10절을 꼭 보세요</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.troop</code></td>
-<td data-label="설명">내 부대의 병종 번호입니다. 보병인지는 <code>e.troop &gt;= 1 and e.troop &lt;= 4</code> 로 봅니다 (<a href="lua-api.html">사전</a> 10절)</td>
+<td data-label="값"><code>e.<wbr>troop</code></td>
+<td data-label="설명">내 부대의 병종 번호입니다. 보병인지는 <code>e.<wbr>troop &gt;= 1 and e.<wbr>troop &lt;= 4</code> 로 봅니다 (<a href="lua-api.html">사전</a> 10절)</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.defending</code></td>
-<td data-label="설명">내 부대가 전투의 수비측이면 <code>true</code> 입니다. 지금 공격을 맞는 쪽인지를 뜻하지 않습니다. 맞는 계산인지는 <code>e.kind == "defense"</code> 로 가리세요</td>
+<td data-label="값"><code>e.<wbr>defending</code></td>
+<td data-label="설명">내 부대가 전투의 수비측이면 <code>true</code> 입니다. 지금 공격을 맞는 쪽인지를 뜻하지 않습니다. 맞는 계산인지는 <code>e.<wbr>kind == "defense"</code> 로 가리세요</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.tactic</code></td>
-<td data-label="설명">이번 계산에 쓰인 전법 번호입니다. 전법이 아닌 일반 공격이면 0이므로 <code>e.tactic &gt; 0</code> 으로 전법인지 알 수 있습니다 (<a href="lua-api.html">사전</a> 10절)</td>
+<td data-label="값"><code>e.<wbr>tactic</code></td>
+<td data-label="설명">이번 계산에 쓰인 전법 번호입니다. 전법이 아닌 일반 공격이면 0이므로 <code>e.<wbr>tactic &gt; 0</code> 으로 전법인지 알 수 있습니다 (<a href="lua-api.html">사전</a> 10절)</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.tactic_kind</code></td>
+<td data-label="값"><code>e.<wbr>tactic_kind</code></td>
 <td data-label="설명">그 전법의 계통 번호입니다. "기병계 전법이면" 같은 조건에 씁니다. 일반 공격이면 0입니다 (<a href="lua-api.html">사전</a> 10절)</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.allies</code></td>
+<td data-label="값"><code>e.<wbr>allies</code></td>
 <td data-label="설명">병력이 남은 아군 부대 수입니다. <strong>자기 부대도 셉니다</strong>
 </td>
 </tr>
 <tr>
-<td data-label="값"><code>e.enemies</code></td>
-<td data-label="설명">병력이 남은 적군 부대 수입니다. 수가 밀릴 때만 발동하려면 <code>e.enemies &gt; e.allies</code> 로 비교합니다</td>
+<td data-label="값"><code>e.<wbr>enemies</code></td>
+<td data-label="설명">병력이 남은 적군 부대 수입니다. 수가 밀릴 때만 발동하려면 <code>e.<wbr>enemies &gt; e.<wbr>allies</code> 로 비교합니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.weather</code></td>
+<td data-label="값"><code>e.<wbr>weather</code></td>
 <td data-label="설명">지금 전장의 날씨 번호입니다 (<a href="lua-api.html">사전</a> 10절)</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.wind</code></td>
+<td data-label="값"><code>e.<wbr>wind</code></td>
 <td data-label="설명">바람 세기입니다. 0은 바람 없음, 3이 가장 셉니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.wind_direction</code></td>
+<td data-label="값"><code>e.<wbr>wind_direction</code></td>
 <td data-label="설명">풍향 번호입니다. 바람이 없으면 255입니다 (<a href="lua-api.html">사전</a> 10절)</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.step_cost</code></td>
-<td data-label="설명">내 병종이 평지 한 칸을 가는 데 쓰는 이동 비용입니다. 이동을 "한 칸" 늘리려면 <code>"move"</code> 에서 <code>return e.step_cost</code> 를 돌려주면 됩니다</td>
+<td data-label="값"><code>e.<wbr>step_cost</code></td>
+<td data-label="설명">내 병종이 평지 한 칸을 가는 데 쓰는 이동 비용입니다. 이동을 "한 칸" 늘리려면 <code>"move"</code> 에서 <code>return e.<wbr>step_cost</code> 를 돌려주면 됩니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.executing</code></td>
+<td data-label="값"><code>e.<wbr>executing</code></td>
 <td data-label="설명">실제로 실행하는 계산이면 <code>true</code> 입니다. 공격 전 예상 화면이나 AI 의 계산이면 <code>false</code> 이거나 <code>nil</code> 입니다. <strong>보정값은 이 값과 상관없이 늘 돌려주고</strong>, 대사만 이 값이 참일 때 붙이세요. 실행할 때만 보정하면 예상 화면과 결과가 어긋납니다</td>
 </tr>
 <tr>
-<td data-label="값"><code>e.opponent</code></td>
-<td data-label="설명">맞상대 부대입니다. 공격력을 계산할 때는 맞는 쪽, 방어력을 계산할 때는 때리는 쪽입니다. 상대가 없는 계산에서는 <code>nil</code> 이므로 <code>if e.opponent and e.opponent.morale &lt; 50 then</code> 처럼 먼저 있는지 확인하세요</td>
+<td data-label="값"><code>e.<wbr>opponent</code></td>
+<td data-label="설명">맞상대 부대입니다. 공격력을 계산할 때는 맞는 쪽, 방어력을 계산할 때는 때리는 쪽입니다. 상대가 없는 계산에서는 <code>nil</code> 이므로 <code>if e.<wbr>opponent and e.<wbr>opponent.<wbr>morale &lt; 50 then</code> 처럼 먼저 있는지 확인하세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -466,7 +473,7 @@
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
-<th><code>e.kind</code></th>
+<th><code>e.<wbr>kind</code></th>
 <th>설명</th>
 <th>더 들어오는 값</th>
 <th>돌려줄 것</th>
@@ -481,7 +488,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"defense"</code></td>
-<td data-label="설명">내 부대가 맞을 때의 방어력입니다. <code>e.opponent</code> 가 때리는 쪽이므로, 특정 전법에 강한 효과는 여기서 <code>e.tactic</code> 을 봅니다</td>
+<td data-label="설명">내 부대가 맞을 때의 방어력입니다. <code>e.<wbr>opponent</code> 가 때리는 쪽이므로, 특정 전법에 강한 효과는 여기서 <code>e.<wbr>tactic</code> 을 봅니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">더할 수</td>
 </tr>
@@ -489,14 +496,14 @@
 <td data-label="e.kind"><code>"move"</code></td>
 <td data-label="설명">이동할 수 있는 칸을 찾기 직전의 이동 예산입니다. 모든 병종이 보통 60을 받고 칸마다 비용을 씁니다. 그 한 번의 길 찾기에만 쓰입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">예산에 더할 수. 평지 한 칸은 <code>e.step_cost</code>
+<td data-label="돌려줄 것">예산에 더할 수. 평지 한 칸은 <code>e.<wbr>step_cost</code>
 </td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"move_cost"</code></td>
 <td data-label="설명">자기 차례에 이웃 칸 하나로 들어가는 비용입니다. 특정 지형만 빨리 지나게 할 때 씁니다. 원래 갈 수 없는 지형은 열리지 않습니다</td>
 <td data-label="더 들어오는 값">
-<code>e.destination_terrain</code> 들어갈 칸의 지형</td>
+<code>e.<wbr>destination_terrain</code> 들어갈 칸의 지형</td>
 <td data-label="돌려줄 것">비용에 더할 수. 음수면 싸짐</td>
 </tr>
 <tr>
@@ -507,13 +514,13 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"nearby_attack"</code></td>
-<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>의 공격력을 계산할 때 옵니다. 진형처럼 옆 부대를 돕거나 방해하는 효과에 씁니다. <code>e.opponent</code> 가 맞상대가 아니라 보정받을 부대이며, <code>e.defending == e.opponent.defending</code> 이면 아군입니다</td>
+<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>의 공격력을 계산할 때 옵니다. 진형처럼 옆 부대를 돕거나 방해하는 효과에 씁니다. <code>e.<wbr>opponent</code> 가 맞상대가 아니라 보정받을 부대이며, <code>e.<wbr>defending == e.<wbr>opponent.<wbr>defending</code> 이면 아군입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">그 부대에 더할 수. 같은 편이 같은 기재를 여럿 가지면 절댓값이 가장 큰 하나만 적용</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"nearby_defense"</code></td>
-<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>가 맞을 때의 방어력을 계산할 때 옵니다. <code>e.opponent</code> 가 보정받을 부대입니다. 아군만 지키려면 <code>e.defending == e.opponent.defending</code> 을 확인하세요</td>
+<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>가 맞을 때의 방어력을 계산할 때 옵니다. <code>e.<wbr>opponent</code> 가 보정받을 부대입니다. 아군만 지키려면 <code>e.<wbr>defending == e.<wbr>opponent.<wbr>defending</code> 을 확인하세요</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">그 부대에 더할 수. 같은 편이 같은 기재를 여럿 가지면 절댓값이 가장 큰 하나만 적용</td>
 </tr>
@@ -525,7 +532,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"burn_damage"</code></td>
-<td data-label="설명">내 부대가 염상으로 병력을 잃기 직전입니다. <code>e.amount</code> 는 잃을 병력입니다</td>
+<td data-label="설명">내 부대가 염상으로 병력을 잃기 직전입니다. <code>e.<wbr>amount</code> 는 잃을 병력입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">잃을 양에 더할 수. <code>false</code> 면 병력을 잃지 않음</td>
 </tr>
@@ -537,7 +544,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_hit"</code></td>
-<td data-label="설명">내 전법의 주 효과가 불이 붙을 수 있는 칸에 명중했을 때입니다. <code>e.opponent</code> 가 맞은 부대입니다</td>
+<td data-label="설명">내 전법의 주 효과가 불이 붙을 수 있는 칸에 명중했을 때입니다. <code>e.<wbr>opponent</code> 가 맞은 부대입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
 <code>"ignite"</code> 면 그 칸에 불을 붙임</td>
@@ -564,7 +571,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_grant"</code></td>
-<td data-label="설명">부대의 목록에 없는 일반 전법마다 옵니다. 모든 전법이 차례로 들어오므로 <code>e.tactic</code> 으로 줄 전법을 꼭 고르세요</td>
+<td data-label="설명">부대의 목록에 없는 일반 전법마다 옵니다. 모든 전법이 차례로 들어오므로 <code>e.<wbr>tactic</code> 으로 줄 전법을 꼭 고르세요</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">양수면 그 횟수로 목록에 추가</td>
 </tr>
@@ -578,7 +585,7 @@
 <td data-label="e.kind"><code>"tactic_deployment"</code></td>
 <td data-label="설명">병종, 함선, 육상·수상 배치가 맞지 않아 전법을 못 쓸 때입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.condition</code>: 3 병종, 4 함선 종류, 6 육상·수상 배치</td>
+<code>e.<wbr>condition</code>: 3 병종, 4 함선 종류, 6 육상·수상 배치</td>
 <td data-label="돌려줄 것">
 <code>true</code> 면 그 제한을 건너뜀. 남은 제한은 다시 물음</td>
 </tr>
@@ -591,7 +598,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_extinguish"</code></td>
-<td data-label="설명">상태이상을 푸는 내 전법의 범위에 아군이 있을 때입니다. <code>e.opponent</code> 가 그 아군입니다</td>
+<td data-label="설명">상태이상을 푸는 내 전법의 범위에 아군이 있을 때입니다. <code>e.<wbr>opponent</code> 가 그 아군입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
 <code>true</code> 면 그 칸의 불과 부대의 염상도 끔</td>
@@ -600,16 +607,16 @@
 <td data-label="e.kind"><code>"status_chance"</code></td>
 <td data-label="설명">내 공격이 명중했을 때 상태이상이 걸릴 확률입니다. 예상 화면에도 나옵니다. 상대의 면역은 그대로 적용됩니다</td>
 <td data-label="더 들어오는 값">
-<code>e.status</code> 상태 번호, <code>e.ambush</code> 복병 기습이면 <code>true</code>
+<code>e.<wbr>status</code> 상태 번호, <code>e.<wbr>ambush</code> 복병 기습이면 <code>true</code>
 </td>
-<td data-label="돌려줄 것">확률에 더할 수. 0–100으로 잘리며, 확정은 <code>100 - e.amount</code>
+<td data-label="돌려줄 것">확률에 더할 수. 0–100으로 잘리며, 확정은 <code>100 - e.<wbr>amount</code>
 </td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"status_receive"</code></td>
 <td data-label="설명">내 부대가 공황·저지·혼란에 걸리거나 기간이 늘어나기 직전입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.status</code>, 그리고 경로인 <code>e.source</code>: <code>"direct"</code> 직접 공격, <code>"trap"</code> 함정, <code>"self_triggered"</code> 자체 유발, <code>"battle_event"</code> 전투 사건</td>
+<code>e.<wbr>status</code>, 그리고 경로인 <code>e.<wbr>source</code>: <code>"direct"</code> 직접 공격, <code>"trap"</code> 함정, <code>"self_triggered"</code> 자체 유발, <code>"battle_event"</code> 전투 사건</td>
 <td data-label="돌려줄 것">
 <code>true</code> 면 막음. <code>"direct"</code> 만 막으면 침착, 모두 막으면 절대침착과 같은 범위</td>
 </tr>
@@ -622,7 +629,7 @@
 </tr>
 <tr>
 <td data-label="e.kind"><code>"repeat_attack"</code></td>
-<td data-label="설명">공격이나 전법의 실행이 끝난 직후입니다. <code>e.tactic</code> 은 방금 쓴 전법이고 일반 공격이면 0입니다</td>
+<td data-label="설명">공격이나 전법의 실행이 끝난 직후입니다. <code>e.<wbr>tactic</code> 은 방금 쓴 전법이고 일반 공격이면 0입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
 <code>true</code> 면 이번 차례에 공격·전법을 한 번 더 쓸 수 있음</td>
@@ -749,21 +756,21 @@
 <tbody>
 <tr>
 <td data-label="이름"><code>log("글")</code></td>
-<td data-label="설명">모드 폴더의 <code>lua.log</code> 에 시각과 함께 한 줄을 남깁니다. 효과가 불리는지, 값이 얼마인지 볼 때 씁니다. <code>log("전의 " .. unit.morale)</code> 처럼 값을 이어 붙일 수 있습니다. 아주 자주 불리는 <code>battle_stat</code> 안에는 남겨 두지 마세요</td>
+<td data-label="설명">모드 폴더의 <code>lua.<wbr>log</code> 에 시각과 함께 한 줄을 남깁니다. 효과가 불리는지, 값이 얼마인지 볼 때 씁니다. <code>log("전의 " .. unit.<wbr>morale)</code> 처럼 값을 이어 붙일 수 있습니다. 아주 자주 불리는 <code>battle_stat</code> 안에는 남겨 두지 마세요</td>
 </tr>
 <tr>
-<td data-label="이름"><code>game.player</code></td>
+<td data-label="이름"><code>game.<wbr>player</code></td>
 <td data-label="설명">플레이어가 지금 조작하는 무장입니다. 효과를 가진 무장과 다를 수 있으므로, 보유 무장을 바꾸려면 함수가 받은 <code>officer</code> 를 쓰세요</td>
 </tr>
 <tr>
 <td data-label="이름">
-<code>game.officer(번호)</code>, <code>game.city(번호)</code>
+<code>game.<wbr>officer(번호)</code>, <code>game.<wbr>city(번호)</code>
 </td>
 <td data-label="설명">번호로 무장이나 도시를 얻습니다. 없는 번호면 <code>nil</code> 이 아니라 오류입니다</td>
 </tr>
 <tr>
-<td data-label="이름"><code>math.random(n)</code></td>
-<td data-label="설명">1부터 n까지의 정수를 무작위로 줍니다. 30% 확률로 발동하려면 <code>if math.random(100) &lt;= 30 then</code> 으로 씁니다. 예상 화면에서도 불리는 <code>battle_stat</code> 에 쓰면 예상과 결과가 달라지니, 턴 효과에서만 쓰세요</td>
+<td data-label="이름"><code>math.<wbr>random(n)</code></td>
+<td data-label="설명">1부터 n까지의 정수를 무작위로 줍니다. 30% 확률로 발동하려면 <code>if math.<wbr>random(100) &lt;= 30 then</code> 으로 씁니다. 예상 화면에서도 불리는 <code>battle_stat</code> 에 쓰면 예상과 결과가 달라지니, 턴 효과에서만 쓰세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -897,17 +904,17 @@
 <tr>
 <td data-label="증상">따로 만든 모드가 목록에 없음</td>
 <td data-label="확인할 것">
-<code>mod.json</code> 의 <code>version</code> 이 숫자 세 개인지, 쉼표·따옴표가 맞는지, 같은 <code>id</code> 의 다른 모드가 있는지</td>
+<code>mod.<wbr>json</code> 의 <code>version</code> 이 숫자 세 개인지, 쉼표·따옴표가 맞는지, 같은 <code>id</code> 의 다른 모드가 있는지</td>
 </tr>
 <tr>
 <td data-label="증상">새 효과가 편집기에 없음</td>
 <td data-label="확인할 것">
-<code>s8.lua-effect\lua.log</code> 의 오류, 기본 효과와 이름이 겹치는지, <code>main.lua</code> 가 UTF-8 인지</td>
+<code>s8.<wbr>lua-effect\lua.<wbr>log</code> 의 오류, 기본 효과와 이름이 겹치는지, <code>main.<wbr>lua</code> 가 UTF-8 인지</td>
 </tr>
 <tr>
 <td data-label="증상">넣어 둔 효과가 사라짐</td>
 <td data-label="확인할 것">
-<code>id</code> 를 바꾸거나 생략함, 또는 업데이트로 <code>main.lua</code> 가 덮어써짐 (3-4)</td>
+<code>id</code> 를 바꾸거나 생략함, 또는 업데이트로 <code>main.<wbr>lua</code> 가 덮어써짐 (3-4)</td>
 </tr>
 <tr>
 <td data-label="증상">칸에 넣었는데 저장이 안 됨</td>
@@ -916,7 +923,7 @@
 <tr>
 <td data-label="증상">효과가 안 걸림</td>
 <td data-label="확인할 것">
-<code>e.kind</code> 철자, 조건, 칸 값(<code>value</code>)이 0 인지</td>
+<code>e.<wbr>kind</code> 철자, 조건, 칸 값(<code>value</code>)이 0 인지</td>
 </tr>
 <tr>
 <td data-label="증상">값이 0 아래로 안 내려감</td>

@@ -102,6 +102,8 @@ article table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; li
 article th { border-bottom: 2px solid var(--ink); text-align: left; white-space: nowrap; }
 article td { border-bottom: 1px solid #b9bcb6; vertical-align: top; }
 article :is(th, td) { min-width: 6rem; padding: 0.6rem 1.25rem 0.6rem 0; }
+article td[data-label="번호"] { min-width: 4rem; }
+article td[data-label="설명"] { width: 50%; }
 
 @media (max-width: 1000px) {
   .doc-header::before { left: 0; background-size: auto 130%; opacity: 0.25; }
@@ -113,6 +115,7 @@ article :is(th, td) { min-width: 6rem; padding: 0.6rem 1.25rem 0.6rem 0; }
   article thead { display: none; }
   article tr { padding: 0.75rem 0; border-bottom: 1px solid #b9bcb6; }
   article td { padding: 0.15rem 0; border: 0; }
+  article td[data-label] { width: auto; }
   article td:empty { display: none; }
   article td:not(:first-child)::before { content: attr(data-label) " "; color: #565a54; font-size: 0.875rem; }
 }
