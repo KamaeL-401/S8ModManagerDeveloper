@@ -61,92 +61,92 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <th>이름</th>
 <th>꼴</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="이름"><code>game.player</code></td>
 <td data-label="꼴">무장</td>
-<td data-label="뜻">플레이어가 지금 조작하는 무장</td>
+<td data-label="설명">플레이어가 지금 조작하는 무장입니다. 주인공이 바뀌면 다음에 읽을 때 새 주인공이 나옵니다. 값을 바꾸려면 <code>game.player.gold = 5000</code> 처럼 씁니다. 세이브를 불러오기 전(시작 화면)에는 쓸 수 없습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.officer(번호)</code></td>
 <td data-label="꼴">함수 → 무장</td>
-<td data-label="뜻">번호로 무장 얻기. 없는 번호면 오류</td>
+<td data-label="설명">번호로 무장 하나를 얻습니다. 번호는 <code>me.id</code> 로 읽은 값과 같습니다. 없는 번호면 <code>nil</code> 이 아니라 <strong>오류</strong>가 나므로, 여러 무장을 훑을 때는 번호를 세지 말고 <code>game.officers()</code> 를 쓰세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.city(번호)</code></td>
 <td data-label="꼴">함수 → 도시</td>
-<td data-label="뜻">번호로 도시 얻기. 없는 번호면 오류</td>
+<td data-label="설명">번호로 도시 하나를 얻습니다. 없는 번호면 오류입니다. 무장의 소속 도시는 <code>game.city(me.city_id)</code> 로 얻되, 소속이 없으면 <code>city_id</code> 가 0이므로 먼저 확인하세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.date</code></td>
 <td data-label="꼴">표 또는 <code>nil</code>
 </td>
-<td data-label="뜻">지금 날짜 <code>year</code>, <code>month</code>. 세이브를 불러오기 전에는 <code>nil</code> (1.2.62부터)</td>
+<td data-label="설명">지금 날짜입니다. <code>game.date.year</code>, <code>game.date.month</code> 로 읽습니다. 읽을 때마다 새 표를 주므로 표를 고쳐도 게임 날짜는 바뀌지 않습니다. 세이브를 불러오기 전에는 <code>nil</code> 입니다 (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.officers()</code></td>
 <td data-label="꼴">함수 → 목록</td>
-<td data-label="뜻">지금 활동하는 무장 모두. 죽거나 아직 나오지 않은 무장, 도시가 없는 무장은 빠짐 (1.2.62부터)</td>
+<td data-label="설명">지금 활동하는 무장 모두를 목록으로 줍니다. <code>for _, o in ipairs(game.officers()) do ... end</code> 로 훑습니다. 죽은 무장, 아직 나오지 않은 무장, 소속 도시가 없는 무장은 빠집니다. 재야 무장은 도시가 있으면 들어갑니다. 부를 때마다 모든 번호를 훑으므로 한 함수에서 여러 번 부르지 말고 변수에 담아 쓰세요 (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.cities()</code></td>
 <td data-label="꼴">함수 → 목록</td>
-<td data-label="뜻">모든 도시. 풍운이 더한 도시도 들어감 (1.2.62부터)</td>
+<td data-label="설명">모든 도시를 번호 순서로 줍니다. 주인 없는 도시와 풍운이 더한 도시도 들어갑니다. 우리 도시만 고르려면 <code>city.force_id == game.player.force_id</code> 로 거르세요 (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.inspection_cost(무장번호, 견문번호)</code></td>
 <td data-label="꼴">함수 → 정수</td>
-<td data-label="뜻">그 무장의 견문 행동력(보정 반영)</td>
+<td data-label="설명">그 무장이 해당 견문을 할 때 드는 행동력입니다. 기재의 비용 보정이 반영된 최종값입니다. 견문 번호는 2, 12, 22, 32, 42만 받고 다른 번호는 오류입니다. 값을 바꾸려면 9절의 <code>inspection_cost</code> 효과를 쓰세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호)</code></td>
 <td data-label="꼴">함수 → 정수</td>
-<td data-label="뜻">시설 민심 읽기. 시설 1–10, 민심 0–100</td>
+<td data-label="설명">도시 안 시설 하나의 민심을 0–100으로 읽습니다. 시설 번호는 1–10이고 벗어나면 오류입니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호, 값)</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">시설 민심 바꾸기</td>
+<td data-label="설명">같은 함수에 세 번째 값을 주면 민심을 그 값으로 <strong>바꿉니다</strong>. 더하는 것이 아니므로 올리려면 먼저 읽어서 더하세요. 0보다 작으면 0, 100보다 크면 100이 됩니다. 돌려주는 값은 없습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>menu.add(위치, 이름, 함수)</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">메뉴 항목 추가 (4절)</td>
+<td data-label="설명">게임 메뉴에 항목을 더하고, 누르면 함수를 실행합니다. <code>main.lua</code> 바깥쪽에서 한 번만 부르면 됩니다 (4절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>events.on(사건, 함수)</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">사건 받기 (5절)</td>
+<td data-label="설명">달 바뀜, 평정 진입, 배경 고르기 때 함수를 부르게 합니다. 기재와 상관없이 도는 모드에 씁니다 (5절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>effect "이름" { ... }</code></td>
 <td data-label="꼴">정의</td>
-<td data-label="뜻">기재 효과 정의 (6절)</td>
+<td data-label="설명">기재 칸에 넣을 수 있는 효과를 만듭니다. 정의만으로는 아무 일도 없고, 기재 편집기에서 기재에 넣어야 작동합니다 (6절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>battle.units()</code></td>
 <td data-label="꼴">함수 → 목록</td>
-<td data-label="뜻">전투의 모든 부대. <strong>전투 효과가 도는 동안에만</strong> (7절)</td>
+<td data-label="설명">전투에 있는 양편 부대 모두의 목록입니다. <strong>7절 전투 턴 효과가 도는 동안에만</strong> 쓸 수 있고, 메뉴·사건·내정 효과에서 부르면 오류입니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>mod_p.wind(항목, 번호1, 번호2)</code></td>
 <td data-label="꼴">함수 → 숫자</td>
-<td data-label="뜻">풍운 모드의 값 읽기 (12절)</td>
+<td data-label="설명">풍운 모드의 건설·위명·비책·전역 상태를 읽습니다. 풍운이 없어도 오류 없이 0을 줍니다 (12절)</td>
 </tr>
 <tr>
 <td data-label="이름">
 <code>save.get(이름, 기본값)</code>, <code>save.set(이름, 값)</code>
 </td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">세이브에 값 남기기 (13절) (1.2.62부터)</td>
+<td data-label="설명">모드만의 값을 세이브 파일에 남기고 다시 읽습니다. 껐다 켜도 이어져야 하는 횟수나 설정에 씁니다 (13절) (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>log(글)</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">모드 폴더 <code>lua.log</code> 에 시각과 함께 한 줄</td>
+<td data-label="설명">모드 폴더의 <code>lua.log</code> 에 시각과 함께 한 줄 남깁니다. 숫자나 참·거짓을 바로 넣어도 됩니다. 함수가 불리는지, 값이 얼마인지 확인할 때 씁니다. 자주 불리는 전투 판정 함수에서는 쓰지 마세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -159,91 +159,112 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
+<th>범위</th>
 <th>쓰기</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="이름"><code>id</code></td>
-<td data-label="뜻">무장 번호</td>
+<td data-label="설명">무장을 구별하는 고유 번호입니다. 이름이 같은 무장이 있을 수 있으므로 무장을 비교하거나 기억할 때는 이름 대신 이 번호를 쓰세요. <code>game.officer(번호)</code> 에 넣으면 같은 무장을 다시 얻습니다</td>
+<td data-label="범위">1 이상</td>
 <td data-label="쓰기">읽기만</td>
-</tr>
-<tr>
-<td data-label="이름">
-<code>city_id</code>, <code>force_id</code>
-</td>
-<td data-label="뜻">소속 도시·세력 번호. 없으면 0 (1.2.62부터)</td>
-<td data-label="쓰기">읽기만</td>
-</tr>
-<tr>
-<td data-label="이름"><code>leadership</code></td>
-<td data-label="뜻">통솔</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>strength</code></td>
-<td data-label="뜻">무력</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>intelligence</code></td>
-<td data-label="뜻">지력</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>politics</code></td>
-<td data-label="뜻">정치</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>charm</code></td>
-<td data-label="뜻">매력</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>gold</code></td>
-<td data-label="뜻">소지금</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>action_points</code></td>
-<td data-label="뜻">행동력</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>civil_fame</code></td>
-<td data-label="뜻">문명(文名)</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>martial_fame</code></td>
-<td data-label="뜻">무명(武名)</td>
-<td data-label="쓰기">○</td>
-</tr>
-<tr>
-<td data-label="이름"><code>infamy</code></td>
-<td data-label="뜻">악명</td>
-<td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>name</code></td>
-<td data-label="뜻">무장 이름 (1.2.62부터)</td>
+<td data-label="설명">화면에 나오는 무장 이름입니다. 기록이나 대사에 <code>me.name .. "이 나선다!"</code> 처럼 이어 붙입니다 (1.2.62부터)</td>
+<td data-label="범위">글</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
 <td data-label="이름"><code>female</code></td>
-<td data-label="뜻">여성이면 <code>true</code>, 남성이면 <code>false</code> (1.2.62부터)</td>
+<td data-label="설명">여성이면 <code>true</code>, 남성이면 <code>false</code> 입니다. <code>if o.female then</code> 처럼 바로 조건에 쓸 수 있습니다 (1.2.62부터)</td>
+<td data-label="범위">참·거짓</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
+<td data-label="이름"><code>city_id</code></td>
+<td data-label="설명">무장이 <strong>소속된</strong> 도시의 번호입니다. 다른 도시를 방문하는 동안에도 바뀌지 않습니다. 소속 도시가 없으면 0이며, 0을 <code>game.city</code> 에 넣으면 오류입니다 (1.2.62부터)</td>
+<td data-label="범위">0 이상</td>
+<td data-label="쓰기">읽기만</td>
+</tr>
+<tr>
+<td data-label="이름"><code>force_id</code></td>
+<td data-label="설명">무장이 속한 세력의 번호입니다. 재야처럼 세력이 없으면 0입니다. 두 무장이 같은 편인지 볼 때는 둘 다 0인 경우를 먼저 걸러야 재야끼리 같은 세력으로 잘못 세지 않습니다 (1.2.62부터)</td>
+<td data-label="범위">0–51</td>
+<td data-label="쓰기">읽기만</td>
+</tr>
+<tr>
+<td data-label="이름"><code>leadership</code></td>
+<td data-label="설명">통솔 능력치입니다. 바꾼 값은 그 무장의 기본 능력치에 바로 들어가며, 모드가 끝나도 매니저가 되돌려 주지 않습니다. 잠깐만 올리는 효과라면 능력치를 바꾸지 말고 8절의 전투 보정을 쓰세요</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>strength</code></td>
+<td data-label="설명">무력 능력치입니다. 바꾸면 그 무장의 기본 무력이 바로 바뀝니다. 전투 효과에서는 <code>e.opponent.officers[1].strength</code> 로 상대 대장의 무력도 읽을 수 있습니다</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>intelligence</code></td>
+<td data-label="설명">지력 능력치입니다. 바꾸면 그 무장의 기본 지력이 바로 바뀝니다. 전투 효과에서 두 부대의 지력을 겨루려면 <code>e.opponent and officer.intelligence &gt; e.opponent.officers[1].intelligence</code> 처럼 씁니다</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>politics</code></td>
+<td data-label="설명">정치 능력치입니다. 바꾸면 그 무장의 기본 정치가 바로 바뀝니다. 내정 효과의 크기를 무장마다 다르게 할 때 <code>value + math.floor(officer.politics / 10)</code> 처럼 계산식에 넣기 좋습니다. 나누면 소수가 생기므로 <code>math.floor</code> 를 붙이세요</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>charm</code></td>
+<td data-label="설명">매력 능력치입니다. 바꾸면 그 무장의 기본 매력이 바로 바뀝니다. <code>if officer.charm &gt;= 80 then</code> 처럼 일정 매력 이상인 무장에게만 효과를 줄 때 씁니다</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>gold</code></td>
+<td data-label="설명">무장 개인의 소지금입니다. 도시 금고의 금은 <code>city.gold</code> 로 따로 있습니다. 값을 치르게 하려면 <code>if me.gold &gt;= 500 then me.gold = me.gold - 500 end</code> 처럼 먼저 충분한지 확인하세요. 모자란 채 빼면 오류 없이 0이 됩니다</td>
+<td data-label="범위">0–4,294,967,295</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>action_points</code></td>
+<td data-label="설명">이번 달에 남은 행동력입니다. 게임의 월 최대치보다 크게도 쓸 수 있지만 255를 넘지는 못합니다. <code>month_changed</code> 는 게임이 새 달의 행동력을 회복시키기 <strong>전에</strong> 불리므로, 그때 읽은 값은 회복 전 값입니다</td>
+<td data-label="범위">0–255</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>civil_fame</code></td>
+<td data-label="설명">문명(文名), 곧 문관으로서의 명성입니다. 바로 고치면 숫자만 바뀌고 게임의 명성 획득 알림은 뜨지 않습니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>martial_fame</code></td>
+<td data-label="설명">무명(武名), 곧 무관으로서의 명성입니다. 문명과 따로 쌓입니다. 올리려면 <code>me.martial_fame = me.martial_fame + 100</code> 으로 쓰며, 숫자만 바뀌고 게임의 획득 알림은 뜨지 않습니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>infamy</code></td>
+<td data-label="설명">악명입니다. 문명·무명과 따로 쌓이므로 악명을 내려도 두 명성은 그대로입니다. 0으로 쓰면 모두 지워집니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
 <td data-label="이름"><code>loyalty</code></td>
-<td data-label="뜻">충성 0–100. 군주와 재야는 0 (1.2.62부터)</td>
+<td data-label="설명">소속 세력에 대한 충성입니다. 군주와 재야는 충성이 없어 0으로 나오므로 "충성이 낮은 무장" 을 찾을 때 이 둘을 빼야 합니다. 게임이 수시로 다시 계산해 덮어쓰므로 Lua 에서는 바꿀 수 없습니다 (1.2.62부터)</td>
+<td data-label="범위">0–100</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
 <td data-label="이름"><code>strategy_points</code></td>
-<td data-label="뜻">전략P 0–15 (1.2.62부터)</td>
+<td data-label="설명">전략P, 곧 이 무장이 평정에서 이번 분기에 더 내릴 수 있는 명령 수입니다. 게임은 평정 명령 하나에 1씩 씁니다. 늘리면 그만큼 명령을 더 내릴 수 있습니다 (1.2.62부터)</td>
+<td data-label="범위">0–15</td>
 <td data-label="쓰기">○</td>
 </tr>
 </tbody>
@@ -255,22 +276,22 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>함수</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="함수"><code>me:intimacy(무장)</code></td>
-<td data-label="뜻">상대에 대한 친밀 −30–100</td>
+<td data-label="설명">
+<code>me</code> 와 상대의 친밀을 −30부터 100까지의 숫자로 돌려줍니다. 화면의 단계로는 −30 혐오, −29부터 −1 무시, 0 미지, 1–14 지기, 15–44 호의, 45–99 신뢰, 100 경애입니다. 번호가 아니라 <strong>무장</strong>을 넣어야 하므로 번호만 있으면 <code>me:intimacy(game.officer(번호))</code> 로 쓰세요</td>
 </tr>
 <tr>
 <td data-label="함수"><code>me:set_intimacy(무장, 값)</code></td>
-<td data-label="뜻">친밀 바꾸기. 범위를 넘으면 잘림</td>
+<td data-label="설명">친밀을 그 값으로 바꿉니다. 더하는 함수가 아니므로 10 올리려면 <code>me:set_intimacy(o, me:intimacy(o) + 10)</code> 으로 씁니다. −30보다 작거나 100보다 크면 그 끝값이 됩니다. 정수만 받고 돌려주는 값은 없습니다. 의형제나 배우자 관계를 맺어 주지는 않습니다</td>
 </tr>
 <tr>
 <td data-label="함수"><code>me:relation(무장)</code></td>
-<td data-label="뜻">
-<code>"none"</code> 없음, <code>"sworn"</code> 의형제, <code>"spouse"</code> 배우자, <code>"enemy"</code> 원수. 읽기만</td>
+<td data-label="설명">두 무장의 특수 관계를 글로 돌려줍니다. <code>"sworn"</code> 의형제, <code>"spouse"</code> 배우자, <code>"enemy"</code> 원수, <code>"none"</code> 특수 관계 없음입니다. 상생·상극은 여기에 나오지 않습니다. Lua 에서 관계를 맺거나 끊을 수는 없습니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -282,102 +303,157 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
+<th>범위</th>
 <th>쓰기</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="이름">
-<code>id</code>, <code>name</code>
-</td>
-<td data-label="뜻">도시 번호, 이름</td>
+<td data-label="이름"><code>id</code></td>
+<td data-label="설명">도시를 구별하는 번호입니다. <code>game.city(번호)</code>, <code>game.district_sentiment(번호, ...)</code>, <code>mod_p.wind("city.schemes", 번호)</code> 에 넣습니다. 두 도시가 같은지는 <code>a.id == b.id</code> 로 비교하세요</td>
+<td data-label="범위">1 이상</td>
+<td data-label="쓰기">읽기만</td>
+</tr>
+<tr>
+<td data-label="이름"><code>name</code></td>
+<td data-label="설명">화면에 나오는 도시 이름입니다</td>
+<td data-label="범위">글</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
 <td data-label="이름"><code>force_id</code></td>
-<td data-label="뜻">도시를 가진 세력 번호. 없으면 0 (1.2.62부터)</td>
+<td data-label="설명">지금 이 도시를 가진 세력의 번호입니다. 주인이 없으면 0입니다 (1.2.62부터)</td>
+<td data-label="범위">0–51</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>gold</code>, <code>grain</code>, <code>troops</code>
-</td>
-<td data-label="뜻">금, 군량, 병사</td>
+<td data-label="이름"><code>gold</code></td>
+<td data-label="설명">도시 금고의 금입니다. 무장의 소지금과 따로입니다. 여기서 바꾸면 금고가 바로 바뀝니다. 분기마다 들어오는 <strong>수입량</strong>을 바꾸려면 9절의 <code>city_income</code> 을 쓰세요</td>
+<td data-label="범위">0–4,294,967,295</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>development</code>, <code>commerce</code>, <code>defense</code>
-</td>
-<td data-label="뜻">개발, 상업, 방어</td>
+<td data-label="이름"><code>grain</code></td>
+<td data-label="설명">도시에 쌓인 군량입니다. 7월 정산 때 수입이 들어오고 병사가 먹는 군량이 나갑니다</td>
+<td data-label="범위">0–4,294,967,295</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>troops</code></td>
+<td data-label="설명">도시에 있는 병사 수입니다. <code>troop_limit</code> 를 넘지 않게 <code>math.min(city.troops + 1000, city.troop_limit)</code> 로 쓰는 것이 안전합니다. 병사를 늘려도 병역인구는 저절로 줄지 않습니다</td>
+<td data-label="범위">0–4,294,967,295</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>development</code></td>
+<td data-label="설명">개발 수치입니다. 지금 도시의 상한은 <code>development_limit</code> 입니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>commerce</code></td>
+<td data-label="설명">상업 수치입니다. 지금 도시의 상한은 <code>commerce_limit</code> 입니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>defense</code></td>
+<td data-label="설명">방어 수치입니다. 지금 도시의 상한은 <code>defense_limit</code> 입니다. 파괴 계략이 깎는 값이 이것입니다</td>
+<td data-label="범위">0–65,535</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>technology</code></td>
-<td data-label="뜻">기술</td>
+<td data-label="설명">기술 수치입니다. 지금 도시의 상한은 <code>technology_limit</code> 입니다</td>
+<td data-label="범위">0–65,535</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>revolt</code></td>
-<td data-label="뜻">반란</td>
+<td data-label="설명">반란 수치입니다. 0으로 쓰면 쌓인 수치를 지웁니다</td>
+<td data-label="범위">0–255</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>public_order</code></td>
-<td data-label="뜻">치안 (0–100)</td>
+<td data-label="설명">치안입니다. 선동 계략이 깎는 값이 이것입니다. 100을 넘겨 쓰면 잘리지 않고 <strong>오류</strong>가 나므로 <code>math.min(city.public_order + 10, 100)</code> 처럼 쓰세요</td>
+<td data-label="범위">0–100</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>harvest</code></td>
-<td data-label="뜻">그해 풍작이면 1 (게임은 7월에 굴림)</td>
+<td data-label="설명">그해 풍작이면 1, 아니면 0입니다. 게임이 7월에 도시마다 새로 정하며 군량 수입 계산에 쓰입니다. 1로 쓰면 풍작으로, 0으로 쓰면 보통 해로 바뀝니다. 참·거짓이 아니라 숫자이므로 <code>city.harvest == 1</code> 로 비교하세요</td>
+<td data-label="범위">0 또는 1</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>development_limit</code>, <code>commerce_limit</code>, <code>defense_limit</code>, <code>troop_limit</code>
-</td>
-<td data-label="뜻">상한</td>
+<td data-label="이름"><code>conscripts</code></td>
+<td data-label="설명">병역인구, 곧 앞으로 징병할 수 있는 백성 수입니다. 이미 병사가 된 <code>troops</code> 와 따로 셉니다 (1.2.62부터)</td>
+<td data-label="범위">0–3,000,000</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>development_limit</code></td>
+<td data-label="설명">이 도시의 개발 상한입니다. 올리면 개발이 자랄 자리만 넓어지고 지금 <code>development</code> 는 그대로입니다</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>commerce_limit</code></td>
+<td data-label="설명">이 도시의 상업 상한입니다. 올려도 지금 <code>commerce</code> 는 그대로이므로, 상업까지 채우려면 <code>city.commerce = city.commerce_limit</code> 를 따로 쓰세요</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>defense_limit</code></td>
+<td data-label="설명">이 도시의 방어 상한입니다. 올려도 지금 <code>defense</code> 는 그대로이므로, 방어까지 채우려면 <code>city.defense = city.defense_limit</code> 를 따로 쓰세요</td>
+<td data-label="범위">0–65,535</td>
+<td data-label="쓰기">○</td>
+</tr>
+<tr>
+<td data-label="이름"><code>troop_limit</code></td>
+<td data-label="설명">이 도시가 둘 수 있는 병사 수의 상한입니다. 올려도 병사가 저절로 늘지는 않습니다</td>
+<td data-label="범위">0–4,294,967,295</td>
 <td data-label="쓰기">○</td>
 </tr>
 <tr>
 <td data-label="이름"><code>technology_limit</code></td>
-<td data-label="뜻">기술 상한</td>
+<td data-label="설명">이 도시의 기술 상한입니다. 다른 상한과 달리 Lua 로 바꿀 수 없습니다</td>
+<td data-label="범위">0–65,535</td>
 <td data-label="쓰기">읽기만</td>
 </tr>
 <tr>
 <td data-label="이름"><code>public_order_limit</code></td>
-<td data-label="뜻">치안 상한 (늘 100)</td>
+<td data-label="설명">치안의 상한입니다. 모든 도시가 늘 100이며, 다른 상한과 같은 모양으로 계산식을 쓸 수 있게 둔 값입니다</td>
+<td data-label="범위">100</td>
 <td data-label="쓰기">읽기만</td>
-</tr>
-<tr>
-<td data-label="이름"><code>conscripts</code></td>
-<td data-label="뜻">병역인구 0–3,000,000 (1.2.62부터)</td>
-<td data-label="쓰기">○</td>
 </tr>
 </tbody>
 </table></div>
+<p><strong>값을 올릴 때는 상한을 직접 지키세요.</strong> 0보다 작은 값은 0이 되지만, 도시 값은 위 표의 범위보다 <strong>크게 쓰면 오류</strong>가 나고 그 함수가 거기서 멈춥니다.</p>
+<div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c"><span class="pl-c">--</span> 상업을 50 올리되 도시의 상한을 넘기지 않는다</span>
+<span class="pl-smi">city</span>.<span class="pl-e">commerce</span> <span class="pl-k">=</span> <span class="pl-c1">math.min</span>(<span class="pl-smi">city</span>.<span class="pl-e">commerce</span> <span class="pl-k">+</span> <span class="pl-c1">50</span>, <span class="pl-smi">city</span>.<span class="pl-e">commerce_limit</span>)</pre></div>
 <p>1.2.62부터 쓸 수 있는 함수입니다. 무장과 같이 쌍점으로 부릅니다.</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th>함수</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="함수"><code>city:adjacent()</code></td>
-<td data-label="뜻">길로 이어진 도시 목록 (여섯 곳까지)</td>
+<td data-label="설명">지도에서 이 도시와 길로 바로 이어진 도시들을 목록으로 줍니다. 많아야 여섯 곳입니다. 누구의 도시인지는 가리지 않으므로 적 도시만 보려면 <code>force_id</code> 나 <code>city:allied(...)</code> 로 거르세요. <code>for _, near in ipairs(city:adjacent()) do ... end</code> 로 훑습니다</td>
 </tr>
 <tr>
 <td data-label="함수"><code>city:friendship(세력번호)</code></td>
-<td data-label="뜻">도시의 세력이 그 세력과 우호인 정도 0–100. 세력 번호는 1–51</td>
+<td data-label="설명">이 도시의 주인 세력이 그 세력을 얼마나 우호적으로 대하는지 0–100으로 줍니다. 도시가 아니라 <strong>세력 번호</strong>(1–51)를 넣습니다. 이 도시에 주인이 없으면 0입니다. 넣는 번호가 0이면 오류이므로 상대 도시의 <code>force_id</code> 를 넘기기 전에 0인지 확인하세요. 읽기만 됩니다</td>
 </tr>
 <tr>
 <td data-label="함수"><code>city:allied(도시)</code></td>
-<td data-label="뜻">두 도시의 세력이 한편(같은 세력·동맹·연합)이면 <code>true</code>
-</td>
+<td data-label="설명">두 도시의 주인이 같은 세력이거나 동맹 또는 연합이면 <code>true</code> 입니다. 둘 중 하나라도 주인이 없으면 <code>false</code> 입니다. 번호가 아니라 도시를 넣습니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -396,28 +472,29 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>위치</th>
-<th>어디</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="위치"><code>"title_edit"</code></td>
-<td data-label="어디">시작 화면의 편집 메뉴</td>
+<td data-label="설명">시작 화면의 편집 메뉴에 들어갑니다. 세이브를 불러오기 전이라 이 자리의 함수에서는 <code>game.player</code> 나 <code>save</code> 를 쓸 수 없습니다</td>
 </tr>
 <tr>
 <td data-label="위치"><code>"in_game_edit"</code></td>
-<td data-label="어디">게임 안 편집 메뉴. 세이브를 불러온 뒤 오른쪽 위 톱니(기능) → 편집</td>
+<td data-label="설명">게임 안 편집 메뉴에 들어갑니다. 세이브를 불러온 뒤 오른쪽 위 톱니(기능) → 편집에서 볼 수 있습니다. 무장이나 도시 값을 바꾸는 항목은 여기가 알맞습니다</td>
 </tr>
 <tr>
 <td data-label="위치"><code>"function"</code></td>
-<td data-label="어디">기능 메뉴. 오른쪽 위 톱니를 누르면 나옴</td>
+<td data-label="설명">오른쪽 위 톱니를 누르면 나오는 기능 메뉴에 바로 들어갑니다. 자주 누르는 항목에 알맞습니다</td>
 </tr>
 <tr>
 <td data-label="위치"><code>"palace"</code></td>
-<td data-label="어디">궁전 메뉴</td>
+<td data-label="설명">도시의 궁성에 들어가면 나오는 메뉴에 들어갑니다</td>
 </tr>
 </tbody>
 </table></div>
+<p>이름은 메뉴에 그대로 보이는 글입니다. 함수는 받는 값이 없고, 항목을 누를 때마다 한 번 돕니다. 위 네 가지가 아닌 위치를 쓰면 <code>main.lua</code> 를 읽을 때 오류가 나고 모드가 꺼집니다.</p>
 <div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-smi">menu</span>.<span class="pl-c1">add</span>(<span class="pl-s"><span class="pl-pds">"</span>in_game_edit<span class="pl-pds">"</span></span>, <span class="pl-s"><span class="pl-pds">"</span>금 1000 받기<span class="pl-pds">"</span></span>, <span class="pl-k">function</span>()
   <span class="pl-smi">game</span>.<span class="pl-e">player</span>.<span class="pl-e">gold</span> <span class="pl-k">=</span> <span class="pl-smi">game</span>.<span class="pl-e">player</span>.<span class="pl-e">gold</span> <span class="pl-k">+</span> <span class="pl-c1">1000</span>
 <span class="pl-k">end</span>)</pre></div>
@@ -428,28 +505,26 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>사건</th>
-<th>언제</th>
+<th>설명</th>
 <th>함수가 받는 표</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="사건"><code>"month_changed"</code></td>
-<td data-label="언제">달이 바뀐 뒤</td>
+<td data-label="설명">달이 바뀐 직후 한 번 옵니다. 게임이 행동력을 회복시키고 분기 정산을 하기 전입니다. 매달 하는 일에 쓰며, 분기마다 하려면 <code>month</code> 가 1·4·7·10인지 봅니다. 기재를 가진 무장마다 돌리려면 이 사건 대신 9절의 효과를 쓰세요</td>
 <td data-label="함수가 받는 표">
-<code>year</code>, <code>month</code>, <code>previous_year</code>, <code>previous_month</code>
-</td>
+<code>year</code>, <code>month</code> 새 연월, <code>previous_year</code>, <code>previous_month</code> 바뀌기 전 연월</td>
 </tr>
 <tr>
 <td data-label="사건"><code>"council_entered"</code></td>
-<td data-label="언제">평정에 들어간 뒤</td>
+<td data-label="설명">평정 화면에 들어간 뒤에 옵니다. 평정에서 쓸 값을 미리 맞춰 두는 데 씁니다</td>
 <td data-label="함수가 받는 표">
-<code>year</code>, <code>month</code>
-</td>
+<code>year</code>, <code>month</code> 지금 연월</td>
 </tr>
 <tr>
 <td data-label="사건"><code>"background"</code></td>
-<td data-label="언제">게임이 배경을 고를 때</td>
+<td data-label="설명">게임이 교류나 장면의 배경을 고를 때마다 옵니다. 함수가 돌려준 번호로 배경을 바꿀 수 있는 유일한 사건입니다. 화면을 그리는 도중이므로 가볍게 끝내세요</td>
 <td data-label="함수가 받는 표">아래 표</td>
 </tr>
 </tbody>
@@ -459,44 +534,51 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>값</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="값"><code>scene</code></td>
-<td data-label="뜻">
-<code>"talk"</code> 교류, <code>"scene"</code> 연의전·이벤트 장면, <code>"picture"</code> 그림 장면</td>
+<td data-label="설명">어떤 화면의 배경인지입니다. <code>"talk"</code> 은 무장과 교류하는 화면, <code>"scene"</code> 은 연의전과 사건 장면, <code>"picture"</code> 는 그림 장면입니다. 한 화면만 바꾸려면 맨 먼저 <code>if e.scene ~= "talk" then return end</code> 로 거르세요</td>
 </tr>
 <tr>
 <td data-label="값"><code>original</code></td>
-<td data-label="뜻">게임이 고른 배경 번호</td>
+<td data-label="설명">게임이 원래 쓰려던 배경 번호입니다. "이 배경일 때만 바꾼다" 는 조건에 씁니다</td>
 </tr>
 <tr>
 <td data-label="값"><code>alternate</code></td>
-<td data-label="뜻">교류의 두 번째 배경 묶음(33·34·36)인가</td>
+<td data-label="설명">교류 화면이 두 번째 배경 묶음(33, 34, 36)을 쓰는 경우면 <code>true</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="값"><code>month</code></td>
-<td data-label="뜻">달</td>
+<td data-label="설명">지금 달(1–12)입니다. 계절마다 다른 배경을 고를 때 씁니다</td>
 </tr>
 <tr>
 <td data-label="값"><code>background_count</code></td>
-<td data-label="뜻">쓸 수 있는 배경 수</td>
+<td data-label="설명">지금 쓸 수 있는 배경 수입니다. 게임 기본은 65이고, 배경을 더하는 모드가 <code>mod.json</code> 의 <code>backgroundCount</code> 로 늘립니다. 모드가 더한 배경 번호를 돌려주기 전에 이 값으로 그 배경이 있는지 확인하세요</td>
 </tr>
 <tr>
 <td data-label="값"><code>player_city</code></td>
-<td data-label="뜻">주인공 소속 도시 (없으면 빠짐)</td>
+<td data-label="설명">주인공이 소속된 도시의 번호입니다. 도시 자체가 아니라 숫자입니다. 소속 도시가 없으면 이 칸이 아예 없어 <code>nil</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="값"><code>officer</code></td>
-<td data-label="뜻">교류 상대 무장, 장면이면 주인공</td>
+<td data-label="설명">교류 화면이면 마주한 무장, 장면이면 주인공입니다. <code>e.officer.id</code> 처럼 2절의 값을 모두 읽을 수 있습니다</td>
 </tr>
 <tr>
-<td data-label="값">
-<code>role</code>, <code>rank</code>, <code>title</code>
-</td>
-<td data-label="뜻">그 무장의 직책, 관직, 군주 관작(1 황제 2 왕). <code>rank</code>·<code>title</code> 은 없으면 빠짐</td>
+<td data-label="값"><code>role</code></td>
+<td data-label="설명">
+<code>officer</code> 의 직책 번호입니다. 번호의 뜻은 10절을 보세요</td>
+</tr>
+<tr>
+<td data-label="값"><code>rank</code></td>
+<td data-label="설명">
+<code>officer</code> 의 관직 번호입니다. 관직이 없으면 <code>nil</code> 입니다</td>
+</tr>
+<tr>
+<td data-label="값"><code>title</code></td>
+<td data-label="설명">군주의 관작입니다. 1은 황제, 2는 왕입니다. 없으면 <code>nil</code> 이므로 <code>if e.title == 1 then</code> 처럼 비교하면 안전합니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -514,84 +596,83 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <th>칸</th>
 <th>꼴</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="칸"><code>id</code></td>
 <td data-label="꼴">글</td>
-<td data-label="뜻">생략하면 "모드 폴더 이름/효과 이름". 이름을 바꾸면 기재 연결이 끊기므로 <strong>꼭 고정</strong>
-</td>
+<td data-label="설명">기재와 효과를 이어 주는 고유 이름입니다. 플레이어가 기재에 효과를 넣으면 이 이름이 저장됩니다. 생략하면 "모드 폴더 이름/효과 이름" 이 되어, 나중에 폴더나 효과 이름을 바꿀 때 <strong>연결이 끊깁니다</strong>. 처음부터 정하고 바꾸지 마세요</td>
 </tr>
 <tr>
 <td data-label="칸"><code>description</code></td>
 <td data-label="꼴">글</td>
-<td data-label="뜻">
-<code>{value}</code> 는 칸의 값, <code>{param}</code> 은 보조값으로 바뀜</td>
+<td data-label="설명">기재 편집기의 효과 목록과 효과 칸에 보이는 설명입니다. <code>{value}</code> 자리에는 칸에 넣은 값, <code>{param}</code> 자리에는 보조값이 들어갑니다. <strong>반드시 적어야</strong> 하며 빠지면 효과가 등록되지 않습니다. 도시 수입 효과는 정산하는 달의 발동 대사로도 쓰입니다</td>
 </tr>
 <tr>
 <td data-label="칸"><code>turn_start</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">7절</td>
+<td data-label="설명">전투 턴이 시작될 때 부대마다 돕니다. 턴마다 회복하거나 주변 아군의 전의를 올리는 효과에 씁니다 (7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>unit_action_end</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">7절</td>
+<td data-label="설명">부대가 행동을 마쳤을 때 돕니다. 적을 격파하면 보상을 주는 효과에 씁니다 (7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>turn_end</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">7절</td>
+<td data-label="설명">그 턴의 모든 행동이 끝났을 때 돕니다. 턴 끝에 부상병을 되돌리는 효과에 씁니다 (7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>battle_stat</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">8절</td>
+<td data-label="설명">공격력, 이동, 선공, 상태이상 확률 같은 전투 수치를 계산할 때마다 돕니다. <code>e.kind</code> 로 무엇을 계산하는지 가려서 보정값을 돌려줍니다 (8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_receive</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">8절</td>
+<td data-label="설명">회복, 상태이상 해제, 전의 변화를 주는 전법을 이 부대가 받기 직전에 돕니다. 받을지 막을지 정합니다 (8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_uses</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">8절</td>
+<td data-label="설명">부대의 전법 목록을 만들 때 전법마다 돕니다. 전투 시작 때의 사용 횟수를 정합니다 (8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_environment</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">8절</td>
+<td data-label="설명">전법이 지형이나 날씨 때문에 막히는지 볼 때 돕니다. 그 제약을 풀 수 있습니다 (8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_area</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">8절</td>
+<td data-label="설명">전법이 맞는 칸의 범위를 정할 때 돕니다. 직선이나 주변 칸으로 넓힐 수 있습니다 (8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>month_changed</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">9절</td>
+<td data-label="설명">달이 바뀔 때 효과를 가진 무장마다 한 번 돕니다. 매달 또는 계절마다 도시나 무장의 값을 바꾸는 효과에 씁니다 (9절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>city_income</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">9절</td>
+<td data-label="설명">도시의 금·군량·병사 수입과 봉록·군량 지출을 계산할 때 돕니다. 새 금액을 돌려줍니다 (9절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>scheme</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">9절</td>
+<td data-label="설명">효과를 가진 무장이 파괴나 선동에 성공해 도시 값을 깎기 직전에 돕니다. 깎는 양을 늘리거나 줄입니다 (9절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>inspection_cost</code></td>
 <td data-label="꼴">함수</td>
-<td data-label="뜻">9절</td>
+<td data-label="설명">견문에 드는 행동력을 보여 주거나 뺄 때 돕니다. 비용을 늘리거나 줄입니다 (9절)</td>
 </tr>
 </tbody>
 </table></div>
+<p>한 효과에 여러 함수를 함께 넣어도 됩니다. 함수가 하나도 없으면 효과를 등록할 수 없습니다.</p>
 <p>함수가 아닌 값을 넣으면 <code>main.lua</code> 를 읽을 때 오류가 나고 모드가 켜지지 않습니다.</p>
 <p><strong>함수마다 받는 값이 다릅니다.</strong> 특히 <strong>보조값 <code>e.param</code> 은 8절(전투 판정) 함수에만</strong> 들어옵니다.</p>
 <div class="table" tabindex="0"><table>
@@ -627,21 +708,21 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>함수</th>
-<th>언제</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="함수"><code>turn_start</code></td>
-<td data-label="언제">전투 턴이 시작될 때, 효과를 가진 무장의 부대마다</td>
+<td data-label="설명">전투 턴이 시작될 때, 효과를 가진 무장이 있는 부대마다 돕니다. 아직 아무도 움직이지 않았으므로 그 턴 내내 미칠 전의 변화를 주기 좋습니다</td>
 </tr>
 <tr>
 <td data-label="함수"><code>unit_action_end</code></td>
-<td data-label="언제">부대 행동이 끝났을 때</td>
+<td data-label="설명">부대가 이동과 공격을 마쳤을 때 돕니다. <code>unit.destroyed</code> 로 이번 행동에 격파한 적이 있는지 볼 수 있습니다</td>
 </tr>
 <tr>
 <td data-label="함수"><code>turn_end</code></td>
-<td data-label="언제">전체 행동이 끝났을 때</td>
+<td data-label="설명">그 턴에 양편의 행동이 모두 끝났을 때 돕니다. 턴마다 회복하는 효과에 알맞습니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -652,54 +733,56 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="이름"><code>unit.id</code></td>
-<td data-label="뜻">부대 번호</td>
+<td data-label="설명">이 전투에서 부대를 구별하는 번호입니다. 무장 번호가 아닙니다. <code>battle.units()</code> 의 <code>u.id</code> 와 비교해 같은 부대인지 알 수 있습니다</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>unit.soldiers</code>, <code>unit.capacity</code>
-</td>
-<td data-label="뜻">지금 병력, 최대 병력</td>
+<td data-label="이름"><code>unit.soldiers</code></td>
+<td data-label="설명">지금 남은 병력입니다. 0이면 전멸한 부대입니다. 같은 함수 안에서 <code>heal</code> 로 회복한 뒤 다시 읽으면 늘어난 값이 나옵니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>unit.capacity</code></td>
+<td data-label="설명">부대의 최대 병력입니다. 회복은 이 수를 넘지 못합니다. 병력 비율은 <code>unit.soldiers / unit.capacity</code> 로 구합니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit.wounded</code></td>
-<td data-label="뜻">최대 병력 − 지금 병력. 전멸했으면 0</td>
+<td data-label="설명">최대 병력에서 지금 병력을 뺀 수, 곧 되돌릴 수 있는 병력입니다. 전멸한 부대는 회복 대상이 아니므로 0으로 나옵니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit.morale</code></td>
-<td data-label="뜻">전의</td>
+<td data-label="설명">부대의 지금 전의입니다. 직접 쓸 수 없으며 <code>unit:add_morale(n)</code> 으로 바꿉니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit.defending</code></td>
-<td data-label="뜻">수비측이면 <code>true</code>
-</td>
+<td data-label="설명">수비측 부대면 <code>true</code>, 공격측이면 <code>false</code> 입니다. 플레이어 편인지가 아니라 전투의 공격·수비 구분입니다</td>
 </tr>
 <tr>
 <td data-label="이름">
 <code>unit.x</code>, <code>unit.y</code>
 </td>
-<td data-label="뜻">전장 칸의 열, 행</td>
+<td data-label="설명">전장에서 부대가 선 칸의 열과 행입니다. 육각 칸이라 단순히 빼서는 거리가 나오지 않습니다. 거리는 <code>battle.units()</code> 의 <code>distance</code> 를 쓰세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit.destroyed</code></td>
-<td data-label="뜻">지난 전투 사건 뒤로 병력이 0이 된 적 부대 수. <code>unit_action_end</code> 에서는 이번 행동으로 격파한 수</td>
+<td data-label="설명">바로 앞 전투 사건 뒤로 병력이 0이 된 적 부대 수입니다. <code>unit_action_end</code> 에서는 이번 행동으로 격파한 수가 되므로 <code>if unit.destroyed &gt; 0 then</code> 으로 격파 보상을 만들 수 있습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit:heal(양[, 상한])</code></td>
-<td data-label="뜻">병력 회복. 소수점 버림, 상한 적용, 실제 회복량을 돌려줌</td>
+<td data-label="설명">병력을 회복하고 <strong>실제로 회복한 수</strong>를 돌려줍니다. 소수점은 버리고, 두 번째 값이 있으면 그 수를 넘지 않게 자릅니다. 최대 병력도 넘지 않습니다. 양이 0 이하이면 아무 일 없이 0을 돌려줍니다. 한 번에 65,535까지 됩니다. 회복했을 때만 대사를 띄우려면 <code>if unit:heal(500) &gt; 0 then return "대사" end</code> 로 씁니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit:restore_soldiers(양)</code></td>
-<td data-label="뜻">병력 회복(정수, 상한 없음). 실제 회복량을 돌려줌</td>
+<td data-label="설명">
+<code>heal</code> 의 기본형입니다. 소수점을 버려 주지 않아 정수가 아니거나 음수면 오류가 나고, 상한도 받지 않습니다. 특별한 까닭이 없으면 <code>heal</code> 을 쓰세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>unit:add_morale(n)</code></td>
-<td data-label="뜻">전의를 n 만큼 바꿈(음수면 깎음). 게임 연출이 뜨고 실제 바뀐 양을 돌려줌</td>
+<td data-label="설명">전의를 n 만큼 올리고, 음수면 내립니다. n 은 −100부터 100까지의 정수입니다. 부대의 전의 하한과 게임 최대치를 넘지 않으며, 부대 위에 전의가 오르내리는 연출이 뜹니다. <strong>실제로 바뀐 양</strong>을 돌려주므로 이미 최대면 0입니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -710,26 +793,25 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="이름"><code>e.id</code></td>
-<td data-label="뜻">효과를 발동한 기재 번호</td>
+<td data-label="설명">이 효과가 들어 있는 기재의 번호입니다. 같은 효과를 여러 기재에 넣었을 때 어느 기재에서 발동했는지 가릴 수 있습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.value</code></td>
-<td data-label="뜻">칸의 값 (<code>value</code> 와 같음)</td>
+<td data-label="설명">기재 칸에 넣은 값입니다. 함수의 두 번째 값 <code>value</code> 와 같으므로 보통은 <code>value</code> 를 쓰면 됩니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.unit</code></td>
-<td data-label="뜻">
-<code>unit</code> 과 같음</td>
+<td data-label="설명">효과를 가진 부대입니다. 함수의 첫 번째 값 <code>unit</code> 과 같습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e:show(글)</code></td>
-<td data-label="뜻">대사를 바로 띄움 (돌려주기 대신 쓸 수 있음)</td>
+<td data-label="설명">부대 대사를 그 자리에서 띄웁니다. 함수가 끝날 때 글을 돌려주는 것과 결과가 같으므로 둘 중 하나만 쓰세요. 둘 다 쓰면 대사가 두 번 요청됩니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -740,7 +822,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
@@ -748,26 +830,23 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <td data-label="이름">
 <code>id</code>, <code>soldiers</code>, <code>capacity</code>, <code>morale</code>, <code>x</code>, <code>y</code>, <code>defending</code>
 </td>
-<td data-label="뜻">위와 같음</td>
+<td data-label="설명">위 <code>unit</code> 의 같은 이름과 뜻이 같습니다. 다만 목록을 만든 순간의 값이라, 전의를 바꾼 뒤 새 값을 보려면 <code>battle.units()</code> 를 다시 불러야 합니다. <code>soldiers &gt; 0</code> 으로 살아 있는 부대만 고르세요</td>
 </tr>
 <tr>
 <td data-label="이름"><code>ally</code></td>
-<td data-label="뜻">효과 부대와 같은 편이면 <code>true</code>
-</td>
+<td data-label="설명">효과를 가진 부대와 같은 편이면 <code>true</code> 입니다. <strong>자기 자신도 <code>true</code></strong> 이므로 다른 아군만 고르려면 <code>u.ally and not u.self</code> 로 씁니다. 적은 <code>not u.ally</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>self</code></td>
-<td data-label="뜻">효과 부대 자신이면 <code>true</code>
-</td>
+<td data-label="설명">효과를 가진 부대 자신이면 <code>true</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>distance</code></td>
-<td data-label="뜻">효과 부대로부터 육각 칸 거리</td>
+<td data-label="설명">효과를 가진 부대에서 이 부대까지 육각 칸으로 몇 칸인지입니다. 자신은 0, 바로 옆은 1입니다. 중간의 지형이나 부대는 따지지 않습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>u:add_morale(n)</code></td>
-<td data-label="뜻">그 부대 전의 바꾸기. <strong>쌍점(<code>:</code>)으로 부를 것</strong>
-</td>
+<td data-label="설명">그 부대의 전의를 바꾸고 실제로 바뀐 양을 돌려줍니다. 적에게도 쓸 수 있어 <code>u:add_morale(-5)</code> 로 전의를 깎을 수 있습니다. n 은 −100부터 100까지입니다. 점이 아니라 <strong>쌍점(<code>:</code>)</strong> 으로 부르세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -791,74 +870,97 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="이름"><code>e.kind</code></td>
-<td data-label="뜻">무엇을 계산하는지 (8-2)</td>
+<td data-label="설명">게임이 지금 무엇을 계산하는지 나타내는 글입니다. <code>battle_stat</code> 하나로 여러 계산이 모두 들어오므로 <strong>맨 먼저 이것부터 비교</strong>하세요. 가리지 않고 숫자를 돌려주면 공격력뿐 아니라 이동이나 선공까지 함께 바뀝니다. 전체 목록은 8-2에 있습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.amount</code></td>
-<td data-label="뜻">게임이 계산한 원래 값</td>
+<td data-label="설명">게임이 자기 공식으로 구한 원래 값입니다. 비율로 올리려면 <code>return e.amount * value / 100</code> 처럼 <strong>늘어날 양만</strong> 돌려주세요. 소수점은 버려집니다</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>e.id</code>, <code>e.value</code>
-</td>
-<td data-label="뜻">기재 번호, 칸의 값</td>
+<td data-label="이름"><code>e.id</code></td>
+<td data-label="설명">이 효과가 들어 있는 기재의 번호입니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.value</code></td>
+<td data-label="설명">기재 칸에 넣은 값입니다. 함수의 두 번째 값 <code>value</code> 와 같습니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.param</code></td>
-<td data-label="뜻">칸의 보조값. <strong>넣지 않았으면 <code>nil</code></strong> → <code>(e.param or 기본값)</code> 꼴로 쓰세요</td>
+<td data-label="설명">기재 칸에 함께 넣은 보조값입니다. "전의 {param} 이상이면" 처럼 조건을 플레이어가 정하게 할 때 씁니다. 넣지 않았으면 <code>nil</code> 이라 그대로 비교하면 오류가 나므로 <code>(e.param or 90)</code> 처럼 기본값을 붙이세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.morale</code></td>
+<td data-label="설명">효과를 가진 내 부대의 지금 전의입니다</td>
 </tr>
 <tr>
 <td data-label="이름">
-<code>e.morale</code>, <code>e.soldiers</code>, <code>e.capacity</code>
+<code>e.soldiers</code>, <code>e.capacity</code>
 </td>
-<td data-label="뜻">내 부대 전의, 병력, 최대 병력</td>
+<td data-label="설명">내 부대의 지금 병력과 최대 병력입니다. 병력이 절반 아래일 때만 발동하려면 <code>e.soldiers * 2 &lt; e.capacity</code> 로 비교합니다</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>e.terrain</code>, <code>e.troop</code>
-</td>
-<td data-label="뜻">내 칸 지형, 내 병종 (10절)</td>
+<td data-label="이름"><code>e.terrain</code></td>
+<td data-label="설명">내 부대가 선 칸의 지형 번호입니다. 확인된 번호가 적으니 10절을 꼭 보세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.troop</code></td>
+<td data-label="설명">내 부대의 병종 번호입니다. 보병인지는 <code>e.troop &gt;= 1 and e.troop &lt;= 4</code> 로 봅니다 (10절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.defending</code></td>
-<td data-label="뜻">내가 수비측인가</td>
+<td data-label="설명">내 부대가 전투의 수비측이면 <code>true</code> 입니다. 지금 공격을 맞는 쪽인지를 뜻하지 않습니다. 맞는 계산인지는 <code>e.kind == "defense"</code> 로 가리세요</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>e.tactic</code>, <code>e.tactic_kind</code>
-</td>
-<td data-label="뜻">전법 번호, 계통. 일반 공격이면 0</td>
+<td data-label="이름"><code>e.tactic</code></td>
+<td data-label="설명">이번 계산에 쓰인 전법 번호입니다. 전법이 아닌 일반 공격이면 0이므로 <code>e.tactic &gt; 0</code> 으로 전법인지 알 수 있습니다 (10절)</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>e.allies</code>, <code>e.enemies</code>
-</td>
-<td data-label="뜻">살아 있는 아군(나 포함)·적군 부대 수</td>
+<td data-label="이름"><code>e.tactic_kind</code></td>
+<td data-label="설명">그 전법의 계통 번호입니다. "기병계 전법이면" 같은 조건에 씁니다. 일반 공격이면 0입니다 (10절)</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>e.weather</code>, <code>e.wind</code>, <code>e.wind_direction</code>
+<td data-label="이름"><code>e.allies</code></td>
+<td data-label="설명">병력이 남은 아군 부대 수입니다. <strong>자기 부대도 셉니다</strong>
 </td>
-<td data-label="뜻">날씨, 바람 세기 0–3, 풍향 (10절)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.enemies</code></td>
+<td data-label="설명">병력이 남은 적군 부대 수입니다. 수가 밀릴 때만 발동하려면 <code>e.enemies &gt; e.allies</code> 로 비교합니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.weather</code></td>
+<td data-label="설명">지금 전장의 날씨 번호입니다 (10절)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.wind</code></td>
+<td data-label="설명">바람 세기입니다. 0은 바람 없음, 3이 가장 셉니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.wind_direction</code></td>
+<td data-label="설명">풍향 번호입니다. 바람이 없으면 255입니다 (10절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.step_cost</code></td>
-<td data-label="뜻">평지 한 칸 이동 비용</td>
+<td data-label="설명">내 병종이 평지 한 칸을 가는 데 쓰는 이동 비용입니다. 이동을 "한 칸" 늘리려면 <code>"move"</code> 에서 <code>return e.step_cost</code> 를 돌려주면 됩니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.executing</code></td>
-<td data-label="뜻">실제 실행 중이면 <code>true</code> (예상 화면이면 <code>false</code> 또는 없음)</td>
+<td data-label="설명">실제로 실행하는 계산이면 <code>true</code> 입니다. 공격 전 예상 화면이나 AI 의 계산이면 <code>false</code> 이거나 <code>nil</code> 입니다. <strong>보정값은 이 값과 상관없이 늘 돌려주고</strong>, 대사만 이 값이 참일 때 붙이세요. 실행할 때만 보정하면 예상 화면과 결과가 어긋납니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>e.opponent</code></td>
-<td data-label="뜻">상대 부대. <code>tactic_receive</code> 에서는 이름이 <strong><code>e.caster</code></strong> (전법을 쓴 부대). 상대가 없는 계산이면 <code>nil</code>
-</td>
+<td data-label="설명">맞상대 부대입니다. 공격력을 계산할 때는 맞는 쪽, 방어력을 계산할 때는 때리는 쪽입니다. 상대가 없는 계산에서는 <code>nil</code> 이므로 <code>if e.opponent and e.opponent.morale &lt; 50 then</code> 처럼 먼저 있는지 확인하세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>e.caster</code></td>
+<td data-label="설명">
+<code>tactic_receive</code> 에서만 <code>e.opponent</code> 대신 들어오는, 전법을 쓴 부대입니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -868,7 +970,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th><code>e.kind</code></th>
-<th>무엇</th>
+<th>설명</th>
 <th>더 들어오는 값</th>
 <th>돌려줄 것</th>
 </tr>
@@ -876,201 +978,216 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tbody>
 <tr>
 <td data-label="e.kind"><code>"attack"</code></td>
-<td data-label="무엇">공격력</td>
+<td data-label="설명">내 부대가 때릴 때의 공격력입니다. 게임이 자기 공식과 기재 보정을 모두 더한 뒤에 옵니다. 공격 전 예상 화면과 AI 판단에도 쓰입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">더할 수 (음수면 깎음, 결과 최소 0)</td>
+<td data-label="돌려줄 것">더할 수. 음수면 깎고, 결과는 0 아래로 내려가지 않음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"defense"</code></td>
-<td data-label="무엇">방어력</td>
+<td data-label="설명">내 부대가 맞을 때의 방어력입니다. <code>e.opponent</code> 가 때리는 쪽이므로, 특정 전법에 강한 효과는 여기서 <code>e.tactic</code> 을 봅니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">더할 수</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"move"</code></td>
-<td data-label="무엇">이동 범위 (예산, 보통 60)</td>
+<td data-label="설명">이동할 수 있는 칸을 찾기 직전의 이동 예산입니다. 모든 병종이 보통 60을 받고 칸마다 비용을 씁니다. 그 한 번의 길 찾기에만 쓰입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">예산에 더할 수</td>
+<td data-label="돌려줄 것">예산에 더할 수. 평지 한 칸은 <code>e.step_cost</code>
+</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"move_cost"</code></td>
-<td data-label="무엇">칸 이동 비용</td>
-<td data-label="더 들어오는 값"><code>e.destination_terrain</code></td>
-<td data-label="돌려줄 것">비용에 더할 수</td>
+<td data-label="설명">자기 차례에 이웃 칸 하나로 들어가는 비용입니다. 특정 지형만 빨리 지나게 할 때 씁니다. 원래 갈 수 없는 지형은 열리지 않습니다</td>
+<td data-label="더 들어오는 값">
+<code>e.destination_terrain</code> 들어갈 칸의 지형</td>
+<td data-label="돌려줄 것">비용에 더할 수. 음수면 싸짐</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"initiative"</code></td>
-<td data-label="무엇">선공치 (행동 순서)</td>
+<td data-label="설명">행동 순서를 정하는 선공치입니다. 순서를 정렬하기 전에 옵니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">더할 수</td>
 </tr>
 <tr>
-<td data-label="e.kind">
-<code>"nearby_attack"</code>, <code>"nearby_defense"</code>
-</td>
-<td data-label="무엇">인접한 <strong>다른</strong> 부대의 공격·방어. <code>e.opponent</code> 가 보정받을 부대</td>
+<td data-label="e.kind"><code>"nearby_attack"</code></td>
+<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>의 공격력을 계산할 때 옵니다. 진형처럼 옆 부대를 돕거나 방해하는 효과에 씁니다. <code>e.opponent</code> 가 맞상대가 아니라 보정받을 부대이며, <code>e.defending == e.opponent.defending</code> 이면 아군입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">더할 수. 같은 편이 같은 기재를 여럿 가지면 절댓값이 가장 큰 하나만</td>
+<td data-label="돌려줄 것">그 부대에 더할 수. 같은 편이 같은 기재를 여럿 가지면 절댓값이 가장 큰 하나만 적용</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"nearby_defense"</code></td>
+<td data-label="설명">내 부대에 <strong>인접한 다른 부대</strong>가 맞을 때의 방어력을 계산할 때 옵니다. <code>e.opponent</code> 가 보정받을 부대입니다. 아군만 지키려면 <code>e.defending == e.opponent.defending</code> 을 확인하세요</td>
+<td data-label="더 들어오는 값"></td>
+<td data-label="돌려줄 것">그 부대에 더할 수. 같은 편이 같은 기재를 여럿 가지면 절댓값이 가장 큰 하나만 적용</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"daily_recovery"</code></td>
-<td data-label="무엇">하루치 자연 회복</td>
+<td data-label="설명">게임이 하루치 부대 효과를 적용할 때, 병력이 줄었지만 살아 있는 부대에 옵니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">회복할 병력</td>
+<td data-label="돌려줄 것">회복할 병력. 최대 병력을 넘지 않음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"burn_damage"</code></td>
-<td data-label="무엇">염상으로 잃을 병력</td>
+<td data-label="설명">내 부대가 염상으로 병력을 잃기 직전입니다. <code>e.amount</code> 는 잃을 병력입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">더할 수, <code>false</code> 면 막음</td>
+<td data-label="돌려줄 것">잃을 양에 더할 수. <code>false</code> 면 병력을 잃지 않음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"burn_morale"</code></td>
-<td data-label="무엇">염상으로 잃을 전의</td>
+<td data-label="설명">염상으로 전의를 잃기 직전입니다. 병력 피해와 따로 오므로 불을 완전히 막으려면 둘 다 <code>false</code> 를 돌려주세요</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">더할 수, <code>false</code> 면 막음</td>
+<td data-label="돌려줄 것">잃을 양에 더할 수. <code>false</code> 면 전의를 잃지 않음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_hit"</code></td>
-<td data-label="무엇">전법이 불붙을 수 있는 칸에 명중</td>
+<td data-label="설명">내 전법의 주 효과가 불이 붙을 수 있는 칸에 명중했을 때입니다. <code>e.opponent</code> 가 맞은 부대입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>"ignite"</code> 면 불 붙임</td>
+<code>"ignite"</code> 면 그 칸에 불을 붙임</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_range"</code></td>
-<td data-label="무엇">전법 최대 사거리</td>
+<td data-label="설명">내 전법이 닿는 최대 거리입니다. 최소 사거리는 바뀌지 않습니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">더할 칸 수</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_immunity"</code></td>
-<td data-label="무엇">상대 기재가 내 전법을 무효화</td>
+<td data-label="설명">상대의 기재가 내 전법을 무효로 만들려 할 때입니다. 전의 저하 무효 같은 다른 면역에는 오지 않습니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 무효 판정 넘김</td>
+<code>true</code> 면 무효 판정을 무시하고 맞힘</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_equipment"</code></td>
-<td data-label="무엇">편성 안 된 병기 전법</td>
+<td data-label="설명">부대에 편성하지 않은 병기 전법마다 옵니다. 병기 없이도 그 전법을 쓰게 할 때 씁니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
 <code>true</code> 면 1회로 목록에 추가</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_grant"</code></td>
-<td data-label="무엇">목록에 없는 일반 전법</td>
+<td data-label="설명">부대의 목록에 없는 일반 전법마다 옵니다. 모든 전법이 차례로 들어오므로 <code>e.tactic</code> 으로 줄 전법을 꼭 고르세요</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">양수면 그 횟수로 추가</td>
+<td data-label="돌려줄 것">양수면 그 횟수로 목록에 추가</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_siege_unit_power"</code></td>
-<td data-label="무엇">병기 전법의 부대 대상 위력</td>
+<td data-label="설명">병기 전법이 건물이 아닌 부대를 때릴 때의 위력입니다. 결과가 양수가 되면 원래 건물만 노리던 전법도 적 부대를 고를 수 있습니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">더할 수</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_deployment"</code></td>
-<td data-label="무엇">병종·함선·배치 제한에 막힘</td>
+<td data-label="설명">병종, 함선, 육상·수상 배치가 맞지 않아 전법을 못 쓸 때입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.condition</code> (3 병종, 4 함선 종류, 6 육상·수상)</td>
+<code>e.condition</code>: 3 병종, 4 함선 종류, 6 육상·수상 배치</td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 제한 건너뜀</td>
+<code>true</code> 면 그 제한을 건너뜀. 남은 제한은 다시 물음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_self_target"</code></td>
-<td data-label="무엇">아군 대상 전법 최소 사거리</td>
+<td data-label="설명">아군에게 쓰는 전법이 자기 자신을 고를 수 있는지 볼 때입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 0 (자신에게 사용)</td>
+<code>true</code> 면 최소 사거리가 0이 되어 자신에게도 쓸 수 있음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_extinguish"</code></td>
-<td data-label="무엇">상태이상 해제 범위의 아군 칸</td>
+<td data-label="설명">상태이상을 푸는 내 전법의 범위에 아군이 있을 때입니다. <code>e.opponent</code> 가 그 아군입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 불과 염상을 끔</td>
+<code>true</code> 면 그 칸의 불과 부대의 염상도 끔</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_receive"</code></td>
-<td data-label="무엇">받는 전법 (<code>tactic_receive</code> 함수로 옴)</td>
-<td data-label="더 들어오는 값"><code>e.caster</code></td>
+<td data-label="설명">전법의 회복·해제·전의 효과를 받기 직전입니다. <code>battle_stat</code> 이 아니라 <code>tactic_receive</code> 함수로 옵니다. 한 전법이 여러 효과를 주면 효과마다 따로 옵니다</td>
+<td data-label="더 들어오는 값">
+<code>e.caster</code> 전법을 쓴 부대</td>
 <td data-label="돌려줄 것">
-<code>false</code> 면 받지 않음</td>
+<code>false</code> 면 그 효과를 받지 않음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_uses"</code></td>
-<td data-label="무엇">전법 시작 횟수 (<code>tactic_uses</code> 함수로 옴)</td>
+<td data-label="설명">전투 시작 때 전법을 몇 번 쓸 수 있는지입니다. <code>tactic_uses</code> 함수로 옵니다. <code>e.amount</code> 가 원래 횟수입니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">숫자 = 상한, <code>return n, true</code> = 시작 횟수를 n으로 지정</td>
+<td data-label="돌려줄 것">숫자만 주면 <strong>상한</strong>이라 줄이기만 함. 늘리려면 <code>return n, true</code> 로 횟수를 지정. 지정이 여럿이면 가장 낮은 값</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_environment"</code></td>
-<td data-label="무엇">지형·날씨 제약 (<code>tactic_environment</code> 함수로 옴)</td>
+<td data-label="설명">전법의 주 공격에 지형·날씨 조건이 있을 때입니다. <code>tactic_environment</code> 함수로 옵니다. 거리, 대상, 남은 횟수 제한은 그대로입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.condition</code> (9, 25–29)</td>
+<code>e.condition</code> 조건 번호 (9, 25–29)</td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 제약 해제</td>
+<code>true</code> 면 그 조건을 풂</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"tactic_area"</code></td>
-<td data-label="무엇">효과 범위 (<code>tactic_area</code> 함수로 옴)</td>
+<td data-label="설명">전법이 맞는 칸의 모양입니다. <code>tactic_area</code> 함수로 옵니다. <code>e.amount</code> 는 원래 범위 번호입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.secondary</code> (상태이상 해제 범위 조회면 <code>true</code>)</td>
+<code>e.secondary</code> 는 상태이상 해제 범위를 묻는 중이면 <code>true</code>
+</td>
 <td data-label="돌려줄 것">
-<code>"through_target"</code>, <code>"around_target"</code>, <code>e.secondary</code> 일 때 <code>"around_secondary"</code>
+<code>"through_target"</code> 목표부터 직선 세 칸, <code>"around_target"</code> 목표와 둘레 여섯 칸. <code>e.secondary</code> 일 때는 <code>"around_secondary"</code>
 </td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"status_chance"</code></td>
-<td data-label="무엇">상태이상 확률</td>
+<td data-label="설명">내 공격이 명중했을 때 상태이상이 걸릴 확률입니다. 예상 화면에도 나옵니다. 상대의 면역은 그대로 적용됩니다</td>
 <td data-label="더 들어오는 값">
-<code>e.status</code>, <code>e.ambush</code> (복병이면 <code>true</code>)</td>
-<td data-label="돌려줄 것">확률에 더할 수 (0–100으로 잘림)</td>
+<code>e.status</code> 상태 번호, <code>e.ambush</code> 복병 기습이면 <code>true</code>
+</td>
+<td data-label="돌려줄 것">확률에 더할 수. 0–100으로 잘리며, 확정은 <code>100 - e.amount</code>
+</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"status_receive"</code></td>
-<td data-label="무엇">내가 공황·저지·혼란을 받음</td>
+<td data-label="설명">내 부대가 공황·저지·혼란에 걸리거나 기간이 늘어나기 직전입니다</td>
 <td data-label="더 들어오는 값">
-<code>e.status</code>, <code>e.source</code> (<code>"direct"</code>, <code>"trap"</code>, <code>"self_triggered"</code>, <code>"battle_event"</code>)</td>
+<code>e.status</code>, 그리고 경로인 <code>e.source</code>: <code>"direct"</code> 직접 공격, <code>"trap"</code> 함정, <code>"self_triggered"</code> 자체 유발, <code>"battle_event"</code> 전투 사건</td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 막음</td>
+<code>true</code> 면 막음. <code>"direct"</code> 만 막으면 침착, 모두 막으면 절대침착과 같은 범위</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"normal_attack_range"</code></td>
-<td data-label="무엇">근접 일반 공격 사거리</td>
+<td data-label="설명">근접 부대의 일반 공격이 닿는 거리입니다. 원래 1칸입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 두 칸 공격</td>
+<code>true</code> 면 두 칸 떨어진 적도 공격</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"repeat_attack"</code></td>
-<td data-label="무엇">공격·전법 실행 직후</td>
+<td data-label="설명">공격이나 전법의 실행이 끝난 직후입니다. <code>e.tactic</code> 은 방금 쓴 전법이고 일반 공격이면 0입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 한 번 더 공격</td>
+<code>true</code> 면 이번 차례에 공격·전법을 한 번 더 쓸 수 있음</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"ambush_detection"</code></td>
-<td data-label="무엇">내 복병이 간파당함</td>
+<td data-label="설명">내 복병이 상대에게 간파당했을 때입니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 그래도 실행</td>
+<code>true</code> 면 간파를 무시하고 기습</td>
 </tr>
 <tr>
-<td data-label="e.kind">
-<code>"trap_preview"</code>, <code>"trap_detection"</code>
-</td>
-<td data-label="무엇">함정 예측·간파 (수비측 총대장·참군만)</td>
+<td data-label="e.kind"><code>"trap_preview"</code></td>
+<td data-label="설명">수비측이 놓은 함정을 상대가 미리 알아챌 때입니다. 수비측 총대장과 참군의 기재만 봅니다</td>
 <td data-label="더 들어오는 값"></td>
 <td data-label="돌려줄 것">
-<code>true</code> 면 무시</td>
+<code>true</code> 면 알아채지 못하게 함</td>
+</tr>
+<tr>
+<td data-label="e.kind"><code>"trap_detection"</code></td>
+<td data-label="설명">함정이 발동하는 순간 간파당할 때입니다. 보는 기재는 위와 같습니다</td>
+<td data-label="더 들어오는 값"></td>
+<td data-label="돌려줄 것">
+<code>true</code> 면 간파를 무시</td>
 </tr>
 <tr>
 <td data-label="e.kind"><code>"trap_morale"</code></td>
-<td data-label="무엇">함정 전의 감소량</td>
+<td data-label="설명">함정이 깎는 전의입니다. 보는 기재는 위와 같습니다</td>
 <td data-label="더 들어오는 값"></td>
-<td data-label="돌려줄 것">더할 수 (여럿이면 가장 큰 값)</td>
+<td data-label="돌려줄 것">깎는 양에 더할 수. 여럿이면 가장 큰 값</td>
 </tr>
 </tbody>
 </table></div>
@@ -1109,7 +1226,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th><code>e</code></th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
@@ -1117,25 +1234,25 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <td data-label="e">
 <code>e.id</code>, <code>e.value</code>
 </td>
-<td data-label="뜻">기재 번호, 칸의 값</td>
+<td data-label="설명">효과가 들어 있는 기재의 번호와, 기재 칸에 넣은 값입니다. <code>e.value</code> 는 함수의 두 번째 값 <code>value</code> 와 같습니다</td>
 </tr>
 <tr>
 <td data-label="e">
 <code>e.year</code>, <code>e.month</code>
 </td>
-<td data-label="뜻">새 연월</td>
+<td data-label="설명">바뀐 <strong>뒤의</strong> 연도와 달입니다. 계절마다 한 번만 하려면 <code>if e.month % 3 ~= 1 then return end</code> 로 1·4·7·10월만 남깁니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.role</code></td>
-<td data-label="뜻">직책 번호</td>
+<td data-label="설명">그 무장의 직책 번호입니다. 군사일 때만 발동하려면 <code>e.role &gt;= 4 and e.role &lt;= 6</code> 으로 봅니다 (10절)</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.city</code></td>
-<td data-label="뜻">소속 도시 (방문 중이어도 소속 도시). 소속이 없으면 불리지 않음</td>
+<td data-label="설명">그 무장이 소속된 도시입니다. 다른 도시를 방문 중이어도 소속 도시가 들어옵니다. 번호가 아니라 도시라서 <code>e.city.commerce</code> 처럼 바로 읽고 쓸 수 있습니다. 소속 도시가 없는 무장에게는 함수가 불리지 않습니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.governor</code></td>
-<td data-label="뜻">그 도시 태수인가</td>
+<td data-label="설명">그 무장이 <code>e.city</code> 의 태수면 <code>true</code> 입니다. 한 도시에 태수는 한 명이므로 "태수일 때만" 조건을 걸면 도시마다 한 번만 발동합니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -1150,27 +1267,43 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th><code>e</code></th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="e"><code>e.kind</code></td>
-<td data-label="뜻">
-<code>"gold"</code>, <code>"grain"</code>, <code>"troops"</code> (수입), <code>"salary"</code> (무장 한 명 봉록), <code>"grain_upkeep"</code> (7월 병사 군량)</td>
+<td data-label="설명">어떤 계산인지입니다. <code>"gold"</code> 금 수입, <code>"grain"</code> 군량 수입, <code>"troops"</code> 병사 수입, <code>"salary"</code> 도시 무장 <strong>한 명</strong>의 봉록, <code>"grain_upkeep"</code> 7월에 병사가 먹는 군량입니다. 앞의 셋은 값이 클수록 이득이지만 뒤의 둘은 지출이라 <strong>작을수록</strong> 이득입니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.amount</code></td>
-<td data-label="뜻">게임이 계산한 값</td>
+<td data-label="설명">게임이 계산한 금액이나 양입니다. 바꾼 <strong>최종값</strong>을 돌려주세요. 20% 늘리려면 <code>return e.amount * 1.2</code> 입니다. 더할 양만 돌려주면 수입이 그 양으로 줄어듭니다. 소수점은 버려집니다</td>
+</tr>
+<tr>
+<td data-label="e"><code>e.city</code></td>
+<td data-label="설명">수입을 계산하는 도시입니다. 값을 읽기만 하고 바꾸지 마세요</td>
+</tr>
+<tr>
+<td data-label="e"><code>e.governor</code></td>
+<td data-label="설명">효과를 가진 무장이 이 도시의 태수면 <code>true</code> 입니다</td>
+</tr>
+<tr>
+<td data-label="e"><code>e.role</code></td>
+<td data-label="설명">효과를 가진 무장의 직책 번호입니다. 4–6이 군사입니다 (10절)</td>
+</tr>
+<tr>
+<td data-label="e"><code>e.settling</code></td>
+<td data-label="설명">실제로 수입을 치르는 정산이면 <code>true</code>, 도시 화면·평정의 예상치나 AI 의 계산이면 <code>false</code> 입니다. 보통은 가리지 않아야 화면의 예상치와 실제 수입이 같습니다</td>
 </tr>
 <tr>
 <td data-label="e">
-<code>e.id</code>, <code>e.value</code>, <code>e.role</code>, <code>e.governor</code>, <code>e.city</code>
+<code>e.id</code>, <code>e.value</code>
 </td>
-<td data-label="뜻">위와 같음. 직책 4–6 이 군사</td>
+<td data-label="설명">기재 번호와 기재 칸의 값입니다</td>
 </tr>
 </tbody>
 </table></div>
+<p>금·봉록·병사는 1·4·7·10월에, 군량과 병사 군량은 7월에 정산합니다. 정산하는 달로 넘어갈 때는 발동 화면을 띄울지 알아보려고 <code>e.amount</code> 를 1000으로 넣어 한 번 더 부르며, 이때 <code>e.settling</code> 은 <code>nil</code> 입니다.</p>
 <ul>
 <li>같은 효과를 가진 무장이 한 도시에 여럿이면 <strong>가장 크게 바꾼 하나만</strong> 적용. 다른 효과끼리는 더해짐.</li>
 <li>여러 스레드에서 자주 불립니다. 도시 값을 바꾸거나 대사를 돌려주지 마세요.</li>
@@ -1181,51 +1314,52 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th><code>e</code></th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="e"><code>e.kind</code></td>
-<td data-label="뜻">
-<code>"sabotage"</code> 파괴(방어), <code>"incite"</code> 선동(치안)</td>
+<td data-label="설명">실행한 계략입니다. <code>"sabotage"</code> 는 도시의 방어를 깎는 파괴, <code>"incite"</code> 는 치안을 깎는 선동입니다. 가리지 않으면 두 계략 모두에 걸립니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.amount</code></td>
-<td data-label="뜻">게임이 깎으려는 양 (양수)</td>
+<td data-label="설명">게임이 깎으려는 양입니다. 깎는 양인데도 <strong>양수</strong>로 들어옵니다. 절반 더 깎으려면 <code>return e.amount / 2</code> 처럼 더할 양만 돌려줍니다. 음수를 돌려주면 덜 깎습니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.city</code></td>
-<td data-label="뜻">대상 도시</td>
+<td data-label="설명">계략을 당하는 도시입니다. 계략을 건 무장의 도시가 아닙니다</td>
 </tr>
 <tr>
 <td data-label="e">
 <code>e.id</code>, <code>e.value</code>
 </td>
-<td data-label="뜻">기재 번호, 칸의 값</td>
+<td data-label="설명">기재 번호와 기재 칸의 값입니다</td>
 </tr>
 </tbody>
 </table></div>
+<p>함수의 <code>officer</code> 는 계략을 실행한 무장입니다.</p>
 <h3 id="inspection_cost--functionofficer-value-e"><a href="#inspection_cost--functionofficer-value-e"><code>inspection_cost = function(officer, value, e)</code></a></h3>
 <p>견문 행동력을 표시·차감할 때. <strong>비용에 더할 정수를 돌려줍니다</strong> (최종 최소 0).</p>
 <div class="table" tabindex="0"><table>
 <thead>
 <tr>
 <th><code>e</code></th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="e"><code>e.action</code></td>
-<td data-label="뜻">견문 명령 번호 (2, 12, 22, 32, 42)</td>
+<td data-label="설명">어떤 견문인지 나타내는 번호로 2, 12, 22, 32, 42 가운데 하나입니다. 가리지 않으면 모든 견문에 걸립니다</td>
 </tr>
 <tr>
 <td data-label="e"><code>e.amount</code></td>
-<td data-label="뜻">게임이 계산한 행동력</td>
+<td data-label="설명">게임이 계산한 원래 행동력입니다. 5 줄이려면 <code>return -5</code>, 공짜로 하려면 <code>return -e.amount</code> 를 돌려줍니다. <strong>정수만</strong> 돌려줘야 하므로 비율로 줄일 때는 <code>return -math.floor(e.amount * value / 100)</code> 로 쓰세요</td>
 </tr>
 </tbody>
 </table></div>
+<p>기재 번호 <code>e.id</code> 와 <code>e.value</code> 는 들어오지 않습니다. 칸의 값은 함수의 두 번째 값 <code>value</code> 로 받으세요.</p>
 <div class="highlight highlight-source-lua"><pre tabindex="0"><span class="pl-c1">effect</span> <span class="pl-s"><span class="pl-pds">"</span>재정가<span class="pl-pds">" </span></span>{
   <span class="pl-smi">id</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>s8.lua-effect.user.treasurer<span class="pl-pds">"</span></span>,
   <span class="pl-smi">description</span> <span class="pl-k">=</span> <span class="pl-s"><span class="pl-pds">"</span>태수일 경우 소속 도시 금 수입 {value}% 증가<span class="pl-pds">"</span></span>,
@@ -1248,7 +1382,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <td data-label="표">지형 <code>terrain</code>
 </td>
-<td data-label="번호">칸 값 그대로. 확인된 것: 11 강, 12 호수, 16 도하구. 게임 효과 185번의 번호(8 강 … 11 도하구 12 암석)와 다르다. 나머지는 아직 확인 안 됨</td>
+<td data-label="번호">칸 값 그대로입니다. <strong>확인된 것은 11 강, 12 호수, 16 도하구뿐</strong>이고 나머지는 아직 확인하지 못했습니다. 게임 효과 185번의 번호(8 강 … 11 도하구, 12 암석)와 다르니 섞어 쓰지 마세요. 다른 지형의 번호를 알아보려면 그 칸에 부대를 세우고 <code>log(e.terrain)</code> 으로 확인하세요</td>
 </tr>
 <tr>
 <td data-label="표">병종 <code>troop</code>
@@ -1258,12 +1392,12 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <td data-label="표">전법 계통 <code>tactic_kind</code>
 </td>
-<td data-label="번호">1 보병계, 2 기병계, 3 궁병계, 4 함선계, 5 군략계, 6 보조계, 7 둔갑계, 8 병기계</td>
+<td data-label="번호">1 보병계, 2 기병계, 3 궁병계, 4 함선계, 5 군략계, 6 보조계, 7 둔갑계, 8 병기계. 일반 공격은 0</td>
 </tr>
 <tr>
 <td data-label="표">전법 번호 <code>tactic</code>
 </td>
-<td data-label="번호">게임 효과 157번과 같은 번호 (1 강격 … 21 열화 … 40 상병). 일반 공격 0</td>
+<td data-label="번호">1 강격, 2 난격, 3 교란, 4 맹돌, 5 창금, 6 연격, 7 돌격, 8 급습, 9 기사, 10 차현, 11 제사, 12 난사, 13 화시, 14 원사, 15 시람, 16 화전, 17 난전, 18 연환, 19 돌관, 20 폭선, 21 열화, 22 격류, 23 낙석, 24 요격, 25 동토, 26 분기, 27 고무, 28 매성, 29 치료, 30 천계, 31 풍변, 32 천변, 33 요술, 34 환술, 35 낙뢰, 40 상병. 게임 효과 157번과 같은 번호이며 일반 공격은 0</td>
 </tr>
 <tr>
 <td data-label="표">날씨 <code>weather</code>
@@ -1278,7 +1412,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <td data-label="표">직책 <code>role</code>
 </td>
-<td data-label="번호">4–6 군사</td>
+<td data-label="번호">1 군주, 2 도독, 3 태수, 4–6 군사, 7 일반, 8 두령, 9 동지, 10 재야</td>
 </tr>
 </tbody>
 </table></div>
@@ -1288,7 +1422,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <li>
 <strong>정수만.</strong> 무장·도시 값에 <code>1.5</code> 를 넣으면 오류입니다. 나눗셈은 <code>math.floor(...)</code> 로 감싸세요.</li>
 <li>
-<strong>범위 밖은 잘림.</strong> 무력 300 → 255, 금 −1 → 0. 넘쳐서 0부터 다시 돌지 않습니다.</li>
+<strong>범위를 벗어나면 대개 잘립니다.</strong> 무력 300 → 255, 금 −1 → 0. 넘쳐서 0부터 다시 돌지 않습니다. 다만 <strong>도시 값은 3절 표의 범위보다 크게 쓰면 잘리지 않고 오류</strong>입니다. 치안은 100, 반란은 255, 개발·상업·방어·기술과 그 상한은 65,535까지입니다.</li>
 <li>
 <strong>없는 이름은 오류.</strong> <code>me.nope</code> 은 <code>nil</code> 이 아니라 오류입니다. 오류 문구에 <code>main.lua:(줄,칸)</code> 과 쓸 수 있는 이름 목록이 붙습니다.</li>
 <li>
@@ -1332,44 +1466,44 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <tr>
 <th>항목</th>
 <th>번호1</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="항목"><code>state.active</code></td>
-<td data-label="번호1"></td>
-<td data-label="뜻">풍운을 쓰는 중이면 1</td>
+<td data-label="번호1">없음</td>
+<td data-label="설명">풍운이 설치되어 켜져 있으면 1입니다. 다른 항목이 0일 때 "값이 0" 인지 "풍운이 없음" 인지 가리는 데 씁니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>state.night</code></td>
-<td data-label="번호1"></td>
-<td data-label="뜻">도시 화면이 야간이면 1</td>
+<td data-label="번호1">없음</td>
+<td data-label="설명">주인공이 보는 도시 화면이 야간이면 1입니다. 부를 때마다 바로 확인합니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>city.building</code></td>
 <td data-label="번호1">도시</td>
-<td data-label="뜻">공사 중인 칸이 있으면 1</td>
+<td data-label="설명">그 도시의 건설 칸 다섯 개 가운데 하나라도 공사 중이면 1입니다. 어느 칸인지는 <code>slot.building</code> 으로 찾습니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>city.unique</code></td>
 <td data-label="번호1">도시</td>
-<td data-label="뜻">고유 시설이 있으면 1</td>
+<td data-label="설명">그 도시에 고유 시설이 있으면 1입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>city.schemes</code></td>
 <td data-label="번호1">도시</td>
-<td data-label="뜻">적용 중인 비책 수</td>
+<td data-label="설명">지금 그 도시에 효과가 미치는 비책의 개수입니다. 아군이 건 이로운 비책과 적이 건 해로운 비책을 함께 셉니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>city.campaign</code></td>
 <td data-label="번호1">도시</td>
-<td data-label="뜻">그 도시의 지방에서 전역이 진행 중이면 1</td>
+<td data-label="설명">그 도시가 있는 <strong>지방</strong>에서 전역이 벌어지고 있으면 1입니다. 도시의 주인이 참여하지 않아도 1입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>city.fighting</code></td>
 <td data-label="번호1">도시</td>
-<td data-label="뜻">그 전역에 도시의 세력도 참여 중이면 1</td>
+<td data-label="설명">그 지방의 전역에 도시의 주인 세력도 참여하고 있으면 1입니다. 주력과 원군을 모두 셉니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -1379,41 +1513,41 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>항목</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="항목"><code>slot.line</code></td>
-<td data-label="뜻">칸에 있는 시설 번호</td>
+<td data-label="설명">그 칸에 있는 시설의 번호입니다. 비어 있으면 0입니다. 고유 시설이 있는 도시는 1번 칸이 200입니다. 번호의 뜻은 아래 풍운 번호표에 있습니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>facility.slot</code></td>
-<td data-label="뜻">그 시설이 있는 칸 번호. 증축하지 않은 기존 시설은 0</td>
+<td data-label="설명">그 시설이 들어 있는 칸 번호(1–5)입니다. 없으면 0입니다. 농촌이나 시장 같은 기존 시설은 도시에 있어도 <strong>증축하지 않았으면 칸을 차지하지 않아 0</strong>이므로, 있는지는 <code>facility.tier</code> 로 보세요</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>slot.tier</code>, <code>facility.tier</code>
 </td>
-<td data-label="뜻">완공 단계. 증축하지 않은 기존 시설은 <code>facility.tier</code> 가 1</td>
+<td data-label="설명">공사가 끝난 단계입니다. 아직 완공한 적이 없으면 0입니다. 기존 시설은 증축하지 않아도 <code>facility.tier</code> 가 1이고, 고유 시설도 1입니다. "농정소가 있으면" 은 <code>mod_p.wind("facility.tier", city.id, 103) &gt; 0</code> 으로 봅니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>slot.building</code>, <code>facility.building</code>
 </td>
-<td data-label="뜻">공사 중이면 1</td>
+<td data-label="설명">지금 공사 중이면 1입니다. 완공한 시설을 다음 단계로 올리는 공사도 1입니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>slot.target</code>, <code>facility.target</code>
 </td>
-<td data-label="뜻">공사 중인 단계</td>
+<td data-label="설명">지금 공사가 끝나면 이르게 될 단계입니다. 공사 중이 아니면 0입니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>slot.progress</code>, <code>facility.progress</code>
 </td>
-<td data-label="뜻">공사 진척 0–100</td>
+<td data-label="설명">지금 공사가 얼마나 되었는지를 0–100으로 나타냅니다. 필요한 공사량에 대한 비율이며 남은 달 수가 아닙니다. 공사 중이 아니면 0입니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -1423,33 +1557,33 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>항목</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="항목"><code>title.id</code></td>
-<td data-label="뜻">장착한 위명 번호. 없으면 0</td>
+<td data-label="설명">지금 <strong>장착한</strong> 위명의 번호입니다. 장착하지 않았으면 0입니다. 개방만 하고 장착하지 않은 위명은 <code>title.has</code> 로 확인합니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>title.lineage</code></td>
-<td data-label="뜻">장착한 위명의 계통 번호</td>
+<td data-label="설명">장착한 위명의 계통 번호입니다. 1 장군, 2 무관, 3 군사, 4 관리, 5 협객, 6 상인이고 장착하지 않았으면 0입니다. "무관 계통이면" 처럼 넓게 조건을 걸 때 씁니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>title.rank</code></td>
-<td data-label="뜻">장착한 위명의 단계 1–4</td>
+<td data-label="설명">장착한 위명이 계통 안에서 몇 단계인지입니다. 1이 처음, 4가 가장 높으며 장착하지 않았으면 0입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>title.points</code></td>
-<td data-label="뜻">보유 명성</td>
+<td data-label="설명">위명을 여는 데 쓰고 <strong>남은</strong> 풍운의 명성포인트입니다. 게임의 문명·무명과 다른 값입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>title.count</code></td>
-<td data-label="뜻">개방한 위명 수</td>
+<td data-label="설명">지금까지 개방한 위명의 수입니다. 장착했는지는 따지지 않습니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>title.has</code></td>
-<td data-label="뜻">번호2의 위명을 개방했으면 1</td>
+<td data-label="설명">번호2에 넣은 위명을 개방했으면 1입니다. 예를 들어 <code>mod_p.wind("title.has", me.id, 212)</code> 는 천하무쌍을 개방했는지 묻습니다</td>
 </tr>
 </tbody>
 </table></div>
@@ -1459,7 +1593,7 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>항목</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
@@ -1467,40 +1601,41 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <td data-label="항목">
 <code>force.on</code>, <code>cityscheme.on</code>
 </td>
-<td data-label="뜻">비책의 효과를 받는 중이면 1</td>
+<td data-label="설명">그 세력이나 도시가 비책의 효과를 받고 있으면 1입니다. 누가 걸었는지, 이로운지 해로운지는 가리지 않습니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>force.hurt</code>, <code>cityscheme.hurt</code>
 </td>
-<td data-label="뜻">다른 세력이 건 비책을 받는 중이면 1</td>
+<td data-label="설명">받고 있는 비책 가운데 <strong>다른 세력이 건 것</strong>이 있으면 1입니다. 적의 비책에 당하는 중인지 볼 때 씁니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>force.cast</code>, <code>cityscheme.cast</code>
 </td>
-<td data-label="뜻">이 세력이 건 비책, 이 도시에서 건 비책이 남아 있으면 1</td>
+<td data-label="설명">그 세력이 건 비책, 또는 그 도시에서 실행한 비책의 효과가 아직 남아 있으면 1입니다. 자기 세력에 건 것도 셉니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>force.attack</code>, <code>cityscheme.attack</code>
 </td>
-<td data-label="뜻">그중 다른 세력에 건 것이 있으면 1</td>
+<td data-label="설명">위의 건 비책 가운데 다른 세력을 대상으로 한 것이 있으면 1입니다. 자기 세력을 돕는 비책만 있으면 0입니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>force.months</code>, <code>cityscheme.months</code>
 </td>
-<td data-label="뜻">받는 비책의 남은 개월</td>
+<td data-label="설명">받고 있는 비책이 몇 달 남았는지입니다. <strong>이번 달도 셉니다</strong>. 그래서 1이면 이번 달이 마지막입니다. 받는 비책이 없으면 0입니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>force.caster</code>, <code>cityscheme.caster</code>
 </td>
-<td data-label="뜻">받는 비책을 건 세력 번호</td>
+<td data-label="설명">받고 있는 비책을 건 세력의 번호입니다. 자기 세력이 걸었으면 자기 번호가 나오고, 받는 비책이 없으면 0입니다</td>
 </tr>
 </tbody>
 </table></div>
+<p>수탈·오합·구재·점량지책은 비책을 걸 때 정한 도시에만 미치고, 나머지는 대상 세력이 <strong>지금</strong> 가진 도시 모두에 미칩니다.</p>
 <p>남은 개월과 건 세력은 가장 오래 남는 비책 기준입니다.</p>
 <h3 id="전역"><a href="#전역">전역</a></h3>
 <p>번호1은 세력입니다.</p>
@@ -1508,31 +1643,31 @@ battle.units() (전투 효과 안에서만)</a></li></ul></li><li><a href="#8-�
 <thead>
 <tr>
 <th>항목</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="항목"><code>campaign.on</code></td>
-<td data-label="뜻">전역에 참여 중이면 1</td>
+<td data-label="설명">그 세력이 전역에 주력이나 원군으로 참여하고 있으면 1입니다. 나머지 항목은 모두 이 값이 1일 때만 뜻이 있습니다</td>
 </tr>
 <tr>
 <td data-label="항목">
 <code>campaign.attacking</code>, <code>campaign.defending</code>
 </td>
-<td data-label="뜻">공격 측, 방어 측이면 1 (원군 포함)</td>
+<td data-label="설명">전역을 건 공격 측이면 <code>attacking</code> 이, 막는 방어 측이면 <code>defending</code> 이 1입니다. 원군은 자기가 돕는 쪽으로 셉니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>campaign.helping</code></td>
-<td data-label="뜻">원군으로 참여 중이면 1</td>
+<td data-label="설명">주력이 아니라 원군으로 참여하고 있으면 1입니다. 전역의 주인공인 세력만 고르려면 <code>campaign.on</code> 이 1이고 이 값이 0인지 보세요</td>
 </tr>
 <tr>
 <td data-label="항목"><code>campaign.enemy</code></td>
-<td data-label="뜻">상대편 주력 세력 번호</td>
+<td data-label="설명">맞선 편의 주력 세력 번호입니다. 상대편 원군은 나오지 않습니다. 참여 중이 아니면 0입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>campaign.months</code></td>
-<td data-label="뜻">남은 개월</td>
+<td data-label="설명">전역이 끝나기까지 남은 달 수입니다. 참여 중이 아니면 0입니다</td>
 </tr>
 </tbody>
 </table></div>

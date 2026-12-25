@@ -127,63 +127,86 @@
 <thead>
 <tr>
 <th>이름</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td data-label="이름"><code>menu.add(위치, 이름, 함수)</code></td>
-<td data-label="뜻">메뉴 항목 추가. 위치: <code>"title_edit"</code>(시작 화면 편집), <code>"in_game_edit"</code>(게임 안 편집), <code>"function"</code>, <code>"palace"</code>
-</td>
-</tr>
-<tr>
 <td data-label="이름"><code>game.player</code></td>
-<td data-label="뜻">플레이어가 지금 조작하는 무장</td>
+<td data-label="설명">플레이어가 지금 조작하는 무장입니다. 주인공이 바뀌면 다음에 읽을 때 새 주인공이 나옵니다. 값을 바꾸려면 <code>game.player.gold = 5000</code> 처럼 씁니다. 세이브를 불러오기 전(시작 화면)에는 쓸 수 없습니다</td>
 </tr>
 <tr>
-<td data-label="이름">
-<code>game.officer(번호)</code>, <code>game.city(번호)</code>
-</td>
-<td data-label="뜻">번호로 무장·도시 얻기. 없으면 오류</td>
+<td data-label="이름"><code>game.officer(번호)</code></td>
+<td data-label="설명">번호로 무장 하나를 얻습니다. 번호는 <code>me.id</code> 로 읽은 값과 같습니다. 없는 번호면 <code>nil</code> 이 아니라 <strong>오류</strong>가 나므로, 여러 무장을 훑을 때는 번호를 세지 말고 <code>game.officers()</code> 를 쓰세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.city(번호)</code></td>
+<td data-label="설명">번호로 도시 하나를 얻습니다. 없는 번호면 오류입니다. 무장의 소속 도시는 <code>game.city(me.city_id)</code> 로 얻되, 소속이 없으면 <code>city_id</code> 가 0이므로 먼저 확인하세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.date</code></td>
+<td data-label="설명">지금 날짜입니다. <code>game.date.year</code>, <code>game.date.month</code> 로 읽습니다. 읽을 때마다 새 표를 주므로 표를 고쳐도 게임 날짜는 바뀌지 않습니다. 세이브를 불러오기 전에는 <code>nil</code> 입니다 (1.2.62부터)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.officers()</code></td>
+<td data-label="설명">지금 활동하는 무장 모두를 목록으로 줍니다. <code>for _, o in ipairs(game.officers()) do ... end</code> 로 훑습니다. 죽은 무장, 아직 나오지 않은 무장, 소속 도시가 없는 무장은 빠집니다. 재야 무장은 도시가 있으면 들어갑니다. 부를 때마다 모든 번호를 훑으므로 한 함수에서 여러 번 부르지 말고 변수에 담아 쓰세요 (1.2.62부터)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.cities()</code></td>
+<td data-label="설명">모든 도시를 번호 순서로 줍니다. 주인 없는 도시와 풍운이 더한 도시도 들어갑니다. 우리 도시만 고르려면 <code>city.force_id == game.player.force_id</code> 로 거르세요 (1.2.62부터)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.inspection_cost(무장번호, 견문번호)</code></td>
+<td data-label="설명">그 무장이 해당 견문을 할 때 드는 행동력입니다. 기재의 비용 보정이 반영된 최종값입니다. 견문 번호는 2, 12, 22, 32, 42만 받고 다른 번호는 오류입니다. 값을 바꾸려면 <a href="lua-api.html">사전</a> 9절의 <code>inspection_cost</code> 효과를 쓰세요</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호)</code></td>
+<td data-label="설명">도시 안 시설 하나의 민심을 0–100으로 읽습니다. 시설 번호는 1–10이고 벗어나면 오류입니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>game.district_sentiment(도시번호, 시설번호, 값)</code></td>
+<td data-label="설명">같은 함수에 세 번째 값을 주면 민심을 그 값으로 <strong>바꿉니다</strong>. 더하는 것이 아니므로 올리려면 먼저 읽어서 더하세요. 0보다 작으면 0, 100보다 크면 100이 됩니다. 돌려주는 값은 없습니다</td>
+</tr>
+<tr>
+<td data-label="이름"><code>menu.add(위치, 이름, 함수)</code></td>
+<td data-label="설명">게임 메뉴에 항목을 더하고, 누르면 함수를 실행합니다. <code>main.lua</code> 바깥쪽에서 한 번만 부르면 됩니다 (<a href="lua-api.html">사전</a> 4절)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>events.on("month_changed", 함수)</code></td>
-<td data-label="뜻">달이 바뀐 뒤. 인자: <code>year</code>, <code>month</code>, <code>previous_year</code>, <code>previous_month</code>
+<td data-label="설명">달이 바뀐 뒤. 인자: <code>year</code>, <code>month</code>, <code>previous_year</code>, <code>previous_month</code>
 </td>
 </tr>
 <tr>
 <td data-label="이름"><code>events.on("council_entered", 함수)</code></td>
-<td data-label="뜻">평정에 들어간 뒤. 인자: <code>year</code>, <code>month</code>
+<td data-label="설명">평정에 들어간 뒤. 인자: <code>year</code>, <code>month</code>
 </td>
 </tr>
 <tr>
 <td data-label="이름"><code>events.on("background", 함수)</code></td>
-<td data-label="뜻">게임이 배경을 고를 때. 배경 번호를 돌려주면 그 배경을, <code>nil</code> 이면 원래 배경을 씁니다. 인자: <code>scene</code>(<code>"talk"</code> 교류, <code>"scene"</code> 연의전·이벤트 장면), <code>original</code>, <code>alternate</code>(교류의 두 번째 배경 묶음 33·34·36), <code>month</code>, <code>officer</code>(교류 상대, 장면이면 주인공)와 그 <code>role</code>·<code>rank</code>·<code>title</code>(군주 관작: 1 황제, 2 왕), <code>player_city</code>(주인공 소속 도시). 장면 배경은 달 바뀜·평정 진입·교류 끝에 한꺼번에 다시 고릅니다. 예: <code>samples\season-bg</code>
+<td data-label="설명">게임이 배경을 고를 때. 배경 번호를 돌려주면 그 배경을, <code>nil</code> 이면 원래 배경을 씁니다. 인자: <code>scene</code>(<code>"talk"</code> 교류, <code>"scene"</code> 연의전·이벤트 장면), <code>original</code>, <code>alternate</code>(교류의 두 번째 배경 묶음 33·34·36), <code>month</code>, <code>officer</code>(교류 상대, 장면이면 주인공)와 그 <code>role</code>·<code>rank</code>·<code>title</code>(군주 관작: 1 황제, 2 왕), <code>player_city</code>(주인공 소속 도시). 장면 배경은 달 바뀜·평정 진입·교류 끝에 한꺼번에 다시 고릅니다. 예: <code>samples\season-bg</code>
 </td>
 </tr>
 <tr>
 <td data-label="이름"><code>effect "이름" { ... }</code></td>
-<td data-label="뜻">기재 효과 정의. 아래 "기재 효과" 참고</td>
+<td data-label="설명">기재 칸에 넣을 수 있는 효과를 만듭니다. 정의만으로는 아무 일도 없고, 기재 편집기에서 기재에 넣어야 작동합니다 (<a href="lua-api.html">사전</a> 6절)</td>
+</tr>
+<tr>
+<td data-label="이름"><code>battle.units()</code></td>
+<td data-label="설명">전투에 있는 양편 부대 모두의 목록입니다. <strong><a href="lua-api.html">사전</a> 7절 전투 턴 효과가 도는 동안에만</strong> 쓸 수 있고, 메뉴·사건·내정 효과에서 부르면 오류입니다</td>
 </tr>
 <tr>
 <td data-label="이름"><code>mod_p.wind(항목, 번호1, 번호2)</code></td>
-<td data-label="뜻">풍운 모드의 값 읽기. 풍운이 없으면 0. 항목과 번호는 <a href="lua-api.html">Lua API 사전</a> 12절</td>
-</tr>
-<tr>
-<td data-label="이름">
-<code>game.date</code>, <code>game.officers()</code>, <code>game.cities()</code>
-</td>
-<td data-label="뜻">지금 날짜, 활동하는 무장 목록, 도시 목록</td>
+<td data-label="설명">풍운 모드의 건설·위명·비책·전역 상태를 읽습니다. 풍운이 없어도 오류 없이 0을 줍니다 (<a href="lua-api.html">사전</a> 12절)</td>
 </tr>
 <tr>
 <td data-label="이름">
 <code>save.get(이름, 기본값)</code>, <code>save.set(이름, 값)</code>
 </td>
-<td data-label="뜻">모드의 값을 세이브에 남기기. 자세한 규칙은 <a href="lua-api.html">Lua API 사전</a> 13절</td>
+<td data-label="설명">모드만의 값을 세이브 파일에 남기고 다시 읽습니다. 껐다 켜도 이어져야 하는 횟수나 설정에 씁니다 (<a href="lua-api.html">사전</a> 13절) (1.2.62부터)</td>
 </tr>
 <tr>
 <td data-label="이름"><code>log(글)</code></td>
-<td data-label="뜻">모드 폴더의 <code>lua.log</code> 에 한 줄</td>
+<td data-label="설명">모드 폴더의 <code>lua.log</code> 에 시각과 함께 한 줄 남깁니다. 숫자나 참·거짓을 바로 넣어도 됩니다. 함수가 불리는지, 값이 얼마인지 확인할 때 씁니다. 자주 불리는 전투 판정 함수에서는 쓰지 마세요</td>
 </tr>
 </tbody>
 </table></div>
@@ -195,65 +218,65 @@
 <thead>
 <tr>
 <th>칸</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td data-label="칸"><code>id</code></td>
+<td data-label="설명">기재와 효과를 이어 주는 고유 이름입니다. 플레이어가 기재에 효과를 넣으면 이 이름이 저장됩니다. 생략하면 "모드 폴더 이름/효과 이름" 이 되어, 나중에 폴더나 효과 이름을 바꿀 때 <strong>연결이 끊깁니다</strong>. 처음부터 정하고 바꾸지 마세요</td>
+</tr>
+<tr>
 <td data-label="칸"><code>description</code></td>
-<td data-label="뜻">기재 편집기의 효과 목록과 효과 칸에 보이는 설명. <code>{value}</code> 는 칸의 값으로 바뀝니다. 기재 설명에는 붙지 않습니다</td>
+<td data-label="설명">기재 편집기의 효과 목록과 효과 칸에 보이는 설명입니다. <code>{value}</code> 자리에는 칸에 넣은 값, <code>{param}</code> 자리에는 보조값이 들어갑니다. <strong>반드시 적어야</strong> 하며 빠지면 효과가 등록되지 않습니다. 도시 수입 효과는 정산하는 달의 발동 대사로도 쓰입니다</td>
 </tr>
 <tr>
 <td data-label="칸"><code>turn_start</code></td>
-<td data-label="뜻">전투 턴이 시작될 때, 그 효과를 가진 무장의 부대마다</td>
+<td data-label="설명">전투 턴이 시작될 때 부대마다 돕니다. 턴마다 회복하거나 주변 아군의 전의를 올리는 효과에 씁니다 (<a href="lua-api.html">사전</a> 7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>unit_action_end</code></td>
-<td data-label="뜻">부대 행동이 끝났을 때</td>
+<td data-label="설명">부대가 행동을 마쳤을 때 돕니다. 적을 격파하면 보상을 주는 효과에 씁니다 (<a href="lua-api.html">사전</a> 7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>turn_end</code></td>
-<td data-label="뜻">전체 행동이 끝났을 때</td>
-</tr>
-<tr>
-<td data-label="칸"><code>month_changed</code></td>
-<td data-label="뜻">달이 바뀔 때, 그 효과를 가진 무장마다 한 번(전투 밖 내정 효과)</td>
-</tr>
-<tr>
-<td data-label="칸"><code>city_income</code></td>
-<td data-label="뜻">게임이 도시의 수입(금·군량·병사)과 지출(봉록·병사 군량)을 계산할 때, 그 도시에 소속된 보유 무장마다</td>
+<td data-label="설명">그 턴의 모든 행동이 끝났을 때 돕니다. 턴 끝에 부상병을 되돌리는 효과에 씁니다 (<a href="lua-api.html">사전</a> 7절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>battle_stat</code></td>
-<td data-label="뜻">전투 부대의 공격력·방어력·이동 범위·염상 병력 피해를 계산할 때, 부대가 가진 기재의 효과 칸마다</td>
+<td data-label="설명">공격력, 이동, 선공, 상태이상 확률 같은 전투 수치를 계산할 때마다 돕니다. <code>e.kind</code> 로 무엇을 계산하는지 가려서 보정값을 돌려줍니다 (<a href="lua-api.html">사전</a> 8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_receive</code></td>
-<td data-label="뜻">전법이 병력을 회복하거나 상태이상을 해제하거나 전의를 바꾸기 직전, 받는 부대에서 효과를 가진 첫 무장으로</td>
+<td data-label="설명">회복, 상태이상 해제, 전의 변화를 주는 전법을 이 부대가 받기 직전에 돕니다. 받을지 막을지 정합니다 (<a href="lua-api.html">사전</a> 8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_uses</code></td>
-<td data-label="뜻">부대의 전법 목록을 만들 때, 전법과 기재의 효과 칸마다</td>
+<td data-label="설명">부대의 전법 목록을 만들 때 전법마다 돕니다. 전투 시작 때의 사용 횟수를 정합니다 (<a href="lua-api.html">사전</a> 8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_environment</code></td>
-<td data-label="뜻">전법의 주 공격에 지형·날씨 제약이 있을 때, 쓰는 부대가 가진 기재의 효과 칸마다</td>
+<td data-label="설명">전법이 지형이나 날씨 때문에 막히는지 볼 때 돕니다. 그 제약을 풀 수 있습니다 (<a href="lua-api.html">사전</a> 8절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>tactic_area</code></td>
-<td data-label="뜻">전법의 주 효과 범위를 정할 때, 쓰는 부대가 가진 기재의 효과 칸마다</td>
+<td data-label="설명">전법이 맞는 칸의 범위를 정할 때 돕니다. 직선이나 주변 칸으로 넓힐 수 있습니다 (<a href="lua-api.html">사전</a> 8절)</td>
+</tr>
+<tr>
+<td data-label="칸"><code>month_changed</code></td>
+<td data-label="설명">달이 바뀔 때 효과를 가진 무장마다 한 번 돕니다. 매달 또는 계절마다 도시나 무장의 값을 바꾸는 효과에 씁니다 (<a href="lua-api.html">사전</a> 9절)</td>
+</tr>
+<tr>
+<td data-label="칸"><code>city_income</code></td>
+<td data-label="설명">도시의 금·군량·병사 수입과 봉록·군량 지출을 계산할 때 돕니다. 새 금액을 돌려줍니다 (<a href="lua-api.html">사전</a> 9절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>scheme</code></td>
-<td data-label="뜻">계략(파괴·선동)이 도시 값을 깎기 직전, 실행한 무장이 효과를 가졌을 때</td>
+<td data-label="설명">효과를 가진 무장이 파괴나 선동에 성공해 도시 값을 깎기 직전에 돕니다. 깎는 양을 늘리거나 줄입니다 (<a href="lua-api.html">사전</a> 9절)</td>
 </tr>
 <tr>
 <td data-label="칸"><code>inspection_cost</code></td>
-<td data-label="뜻">견문 행동력을 표시하거나 차감할 때, 실행 무장이 효과를 가졌을 때</td>
-</tr>
-<tr>
-<td data-label="칸"><code>id</code></td>
-<td data-label="뜻">생략 가능. 아래 주의 참고</td>
+<td data-label="설명">견문에 드는 행동력을 보여 주거나 뺄 때 돕니다. 비용을 늘리거나 줄입니다 (<a href="lua-api.html">사전</a> 9절)</td>
 </tr>
 </tbody>
 </table></div>
@@ -453,64 +476,62 @@
 <thead>
 <tr>
 <th>항목</th>
-<th>뜻</th>
+<th>설명</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td data-label="항목"><code>id</code></td>
-<td data-label="뜻">모드 식별자. 켜기·끄기, 의존·충돌 선언이 이 값을 씁니다</td>
+<td data-label="설명">모드를 구별하는 고유 이름입니다. 켜기·끄기 상태, 다른 모드의 의존·충돌 선언, Lua <code>save</code> 의 저장 칸이 모두 이 값을 씁니다. 배포한 뒤에 바꾸면 <strong>다른 모드로 취급</strong>되어 세이브에 남긴 값도 이어지지 않습니다. <code>작성자.모드이름</code> 처럼 남과 겹치지 않게 지으세요</td>
 </tr>
 <tr>
 <td data-label="항목"><code>name</code></td>
-<td data-label="뜻">환경설정 → 모드 탭에 보이는 이름</td>
+<td data-label="설명">환경설정 → 모드 탭에 보이는 이름입니다. 플레이어에게만 보이는 글이라 언제든 바꿔도 됩니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>author</code></td>
-<td data-label="뜻">선택. 작성자. 환경설정 → 모드 탭의 설명에 보입니다</td>
+<td data-label="설명">선택. 작성자 이름입니다. 환경설정 → 모드 탭의 설명에 보입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>version</code></td>
-<td data-label="뜻">
-<code>x.y.z</code>. 같은 <code>id</code> 가 여럿이면 높은 판, 같으면 JIT 판이 적용됩니다</td>
+<td data-label="설명">모드의 판입니다. <code>x.y.z</code> 꼴의 숫자로 적습니다. 같은 <code>id</code> 의 모드가 여러 폴더에 있으면 판이 높은 쪽 하나만 적용되고, 판까지 같으면 JIT 판이 적용됩니다. 새로 배포할 때마다 올리세요</td>
 </tr>
 <tr>
 <td data-label="항목"><code>apiVersion</code></td>
-<td data-label="뜻">새 모드의 요구 규약은 <strong>23</strong>입니다. 규약 22용 모드는 23으로 고쳐 새 SDK로 다시 빌드합니다. 규약 21에서는 계절 배경 0.4.1, 출진 편성 미리보기 0.1.0, 기재 3슬롯 0.1.0의 기존 설치본을 지원합니다.</td>
+<td data-label="설명">새 모드의 요구 규약은 <strong>23</strong>입니다. 규약 22용 모드는 23으로 고쳐 새 SDK로 다시 빌드합니다. 규약 21에서는 계절 배경 0.4.1, 출진 편성 미리보기 0.1.0, 기재 3슬롯 0.1.0의 기존 설치본을 지원합니다.</td>
 </tr>
 <tr>
 <td data-label="항목"><code>runtime</code></td>
-<td data-label="뜻">
+<td data-label="설명">
 <code>jit</code>, <code>aot</code> 또는 <code>native</code>(7절)</td>
 </tr>
 <tr>
 <td data-label="항목"><code>entry</code></td>
-<td data-label="뜻">모드 DLL 파일 이름</td>
+<td data-label="설명">처음 불러올 모드 DLL 의 파일 이름입니다. Lua 모드는 늘 <code>S8.LuaHost.dll</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>type</code></td>
-<td data-label="뜻">
-<code>ScriptMod</code> 를 상속한 클래스의 전체 이름(JIT만)</td>
+<td data-label="설명">모드가 시작할 클래스입니다. <code>ScriptMod</code> 를 상속한 클래스를 이름 공간까지 붙여 <code>MyMod.GoldMod</code> 처럼 적습니다. JIT 모드에만 필요합니다. Lua 모드는 늘 <code>S8.LuaHost.LuaMod</code> 입니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>gameBuild</code></td>
-<td data-label="뜻">선택. 게임 실행 파일 빌드 값, 16진수 문자열(예 <code>"69A67ED1"</code>). 다르면 건너뜁니다</td>
+<td data-label="설명">선택. 게임 실행 파일 빌드 값, 16진수 문자열(예 <code>"69A67ED1"</code>). 다르면 건너뜁니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>dependencies</code></td>
-<td data-label="뜻">선택. <code>{"다른 모드 id": "최소 판"}</code>. 필요한 모드가 먼저 불립니다</td>
+<td data-label="설명">선택. 이 모드보다 먼저 있어야 하는 모드입니다. <code>{"다른 모드 id": "최소 판"}</code> 꼴로 적으면 그 모드가 먼저 불립니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>conflicts</code></td>
-<td data-label="뜻">선택. 같이 켤 수 없는 모드 <code>id</code> 배열. <code>mods.json</code> 순서가 앞선 쪽만 적용됩니다</td>
+<td data-label="설명">선택. 함께 켤 수 없는 모드의 <code>id</code> 배열입니다. 둘 다 켜져 있으면 <code>mods.json</code> 에서 순서가 앞선 쪽만 적용됩니다</td>
 </tr>
 <tr>
 <td data-label="항목"><code>gameFiles</code></td>
-<td data-label="뜻">선택. 모드가 켜져 있는 동안 바꿀 게임 자료 파일. 아래 참고</td>
+<td data-label="설명">선택. 모드가 켜져 있는 동안 바꿀 게임 자료 파일. 아래 참고</td>
 </tr>
 <tr>
 <td data-label="항목"><code>backgroundCount</code></td>
-<td data-label="뜻">선택. <code>gameFiles</code> 가 들어가 있을 때 게임이 받아들일 장면 배경 수(게임 기본 65, 65~255)</td>
+<td data-label="설명">선택. <code>gameFiles</code> 가 들어가 있을 때 게임이 받아들일 장면 배경 수(게임 기본 65, 65~255)</td>
 </tr>
 </tbody>
 </table></div>
